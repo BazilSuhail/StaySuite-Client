@@ -21,7 +21,7 @@
 
       <div v-else class="grid gap-6 grid-cols-1 md:grid-cols-2 xl:grid-cols-3">
         <div v-for="booking in bookings" :key="booking._id"
-          class="bg-white flex flex-col border rounded-lg overflow-hidden pb-4 hover:shadow-md transition duration-300 ease-in-out">
+          class="bg-white flex flex-col border border-gray-200 rounded-lg overflow-hidden pb-4 hover:shadow-md transition duration-300 ease-in-out">
           <div
             class="flex px-4 pt-3 bg-rose-700 items-center md:mb-0 mb-[15px] space-x-2 pb-[8px] border-b-[2px] border-rose-700">
             <div
@@ -89,7 +89,7 @@
     <!-- Guest Details Modal -->
 
     <div v-if="showModal"
-      class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center  px-[18px] sm:px-[95px] md:px-[145px] lg:px-[280px] xl:px-0 z-50">
+      class="fixed inset-0 bg-black/50 flex items-center justify-center  px-[18px] sm:px-[95px] md:px-[145px] lg:px-[280px] xl:px-0 z-50">
       <div class="bg-white rounded-lg shadow-lg p-6 w-full xl:w-[460px]" v-motion="{
         initial: { y: 900, opacity: 0, scale: 0 },
         enter: {
@@ -114,7 +114,7 @@
           </button>
 
           <div class="flex items-center pt-[5px] mb-4">
-            <div class="rounded-full flex-shrink-0 flex items-center justify-center">
+            <div class="rounded-full shrink-0 flex items-center justify-center">
               <Icon name="flowbite:user-circle-solid" class="text-gray-500 text-[50px]" />
             </div>
             <h2 class="text-xl font-semibold ml-4">{{ guestDetails.username }}</h2>
@@ -247,7 +247,8 @@ export default {
       modalLoading.value = true;
       try {
         const response = await axios.get(
-          `${import.meta.env.VITE_REACT_APP_API_BASE_URL}/air-bnb/manage-bookings/get-reservers-details/${userId}`
+          `${import.meta.env.VITE_REACT_APP_API_BASE_URL}/air-bnb/manage-bookings/get-reservers-details/${userId}`,
+          { headers: { Authorization: `Bearer ${localStorage.getItem('token')}` } }
         );
         guestDetails.value = response.data;
         showModal.value = true;

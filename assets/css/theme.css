@@ -1,0 +1,38 @@
+/* Shared design tokens ported from the drBeen site (plain CSS, not Tailwind,
+   so new components do not depend on the Tailwind version). */
+
+@import url('https://fonts.googleapis.com/css2?family=Questrial&display=swap');
+
+:root {
+  --paper: #e9edec;
+  --card: #ffffff;
+  --ph: #dfe4e3;
+  --line: #d8dedc;
+  --ink: #141414;
+  --dim: #5f6463;
+  --dark: #141414;
+  --on-dark: #f4f6f5;
+  --on-dark-dim: #b9bfbd;
+  --lime: #19c0e8;
+  --lime-soft: #d6f3fb;
+  --grey-soft: #e1e6e4;
+  --word: #3b403e;
+  --brand-deep: #0b3b47;
+  --brand: #0b7f99;
+  --brand-gradient: linear-gradient(135deg, #0b3b47 0%, #0b7f99 48%, #19c0e8 100%);
+  --danger: #b42318;
+  --font: 'Questrial', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fs-xs: 0.8125rem;
+  --fs-sm: clamp(0.9375rem, 0.9rem + 0.15vw, 1.0625rem);
+  --fs-md: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+  --fs-h3: clamp(1.55rem, 1rem + 1.5vw, 2.6rem);
+  --fs-h2: clamp(2.3rem, 1.3rem + 3.2vw, 4.6rem);
+  --fs-h1: clamp(2.9rem, min(1.3rem + 4.8vw, 9.5vh), 6.4rem);
+  --fs-lead: clamp(1.55rem, 0.95rem + 2.1vw, 3.1rem);
+  --gutter: clamp(20px, 5vw, 96px);
+  --max: 1440px;
+  --sec: clamp(96px, 5rem + 6vw, 200px);
+  --r-lg: clamp(24px, 1.2rem + 1.2vw, 38px);
+  --r-md: clamp(19px, 0.96rem + 0.72vw, 29px);
+  --shadow: 0 1px 2px #00000008, 0 4px 14px -6px #00000014;
+}

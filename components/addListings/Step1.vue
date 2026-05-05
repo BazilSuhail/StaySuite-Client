@@ -10,7 +10,7 @@
           name="name"
           v-model="formData.name"
           @input="handleChange"
-          class="w-full py-2 border-b border-gray-400 focus:outline-none mb-4"
+          class="w-full py-2 border-b border-gray-400 focus:outline-hidden mb-4"
         />
         <label>Description</label>
         <textarea
@@ -18,7 +18,7 @@
           placeholder="Write a short Description about your property ..."
           v-model="formData.summary"
           @input="handleChange"
-          class="w-full py-2 placeholder:text-[14px] appearance-none border-b border-gray-400 focus:outline-none mb-4"
+          class="w-full py-2 placeholder:text-[14px] appearance-none border-b border-gray-400 focus:outline-hidden mb-4"
         ></textarea>
         <label>Property Type</label>
         <input
@@ -26,18 +26,18 @@
           name="property_type"
           v-model="formData.property_type"
           @input="handleChange"
-          class="w-full py-2 border-b border-gray-400 focus:outline-none mb-4"
+          class="w-full py-2 border-b border-gray-400 focus:outline-hidden mb-4"
         />
         <div @click="isModalOpen = true" class="flex items-center mb-[20px] cursor-pointer">
           <div class="text-[17px] text-rose-800 font-[600]">Selected Category:</div>
-          <div class="bg-gradient-to-r text-[12px] ml-[20px] from-rose-600 to-rose-900 text-white px-[15px] py-[3px] rounded-lg">
+          <div class="bg-linear-to-r text-[12px] ml-[20px] from-rose-600 to-rose-900 text-white px-[15px] py-[3px] rounded-lg">
             {{ formData.category || 'Select a category' }}
           </div>
         </div>
       </div>
   
       <!-- Modal for Categories -->
-      <div v-if="isModalOpen" class="fixed inset-0 z-50 bg-black bg-opacity-50 flex justify-center items-center">
+      <div v-if="isModalOpen" class="fixed inset-0 z-50 bg-black/50 flex justify-center items-center">
         <div class="bg-white w-[85vw] md:max-w-3xl h-[70vh] overflow-y-auto flex flex-col no-scrollbar p-6 rounded-lg">
           <button @click="isModalOpen = false" class="text-[28px] ml-auto text-gray-700 hover:text-gray-400">
             <Icon name="fa:times" />
@@ -59,7 +59,7 @@
   
       <button
         @click="setCurrentStep(2)"
-        class="bg-gradient-to-r from-rose-600 to-rose-900 text-white ml-auto mt-[8px] px-[25px] py-[5px] rounded-lg"
+        class="bg-linear-to-r from-rose-600 to-rose-900 text-white ml-auto mt-[8px] px-[25px] py-[5px] rounded-lg"
       >
         Next
       </button>

@@ -8,7 +8,7 @@
                 listing stand out.
             </p>
         </div>
-        <div class="max-w-2xl overflow-hidden p-6 h-[460px] bg-white shadow border rounded-[25px]">
+        <div class="max-w-2xl overflow-hidden p-6 h-[460px] bg-white shadow-sm border border-gray-200 rounded-[25px]">
             <component :is="currentComponent" :form-data="formData" :set-form-data="setFormData"
                 :handle-change="handleChange" :set-current-step="setCurrentStep" :handle-submit="handleSubmit"
                 :handle-amenity-add="handleAmenityAdd" :handle-amenity-change="handleAmenityChange"

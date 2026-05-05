@@ -25,10 +25,10 @@
 
                 <div class="mt-[25px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-4">
                     <div v-for="listing in listings" :key="listing._id"
-                        class="border rounded-lg px-[25px] py-8 shadow-sm bg-white relative">
+                        class="border border-gray-200 rounded-lg px-[25px] py-8 shadow-xs bg-white relative">
                         <div class="flex items-center justify-between">
                             <div class="flex items-center">
-                                <img :src="listing.images.placePicture" alt="Listing Image" class="h-[50px] border w-[50px] rounded-lg" />
+                                <img :src="listing.images.placePicture" alt="Listing Image" class="h-[50px] border border-gray-200 w-[50px] rounded-lg" />
                                 <p class="ml-[8px]">
                                     <span class="text-lg font-semibold">{{ listing.name.slice(0, 18) }}{{ listing.name.length > 18 && "..." }}</span><br />
                                     <span class="text-[12px] font-[600] mt-[-4px] text-gray-500">{{ listing.address.suburb }}, {{listing.address.country }}</span>
@@ -55,7 +55,7 @@
                 </div>
 
                 <div v-if="showModal"
-                    class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
+                    class="fixed inset-0 flex items-center justify-center bg-black/50 z-50">
                     <div class="bg-white px-6 py-[15px] rounded-md shadow-md w-96">
                         <h3 class="text-xl text-red-700 font-[600] mb-1">Are you sure?</h3>
                         <p class="mb-8">Are you sure you want to delete this listing?</p>

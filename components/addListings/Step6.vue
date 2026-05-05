@@ -10,7 +10,7 @@
         placeholder="Enter image URL for Place Picture"
         v-model="formData.images.placePicture"
         @input="handleChange"
-        class="w-full py-2 border-b border-gray-400 focus:outline-none mb-4 placeholder:text-[14px]"
+        class="w-full py-2 border-b border-gray-400 focus:outline-hidden mb-4 placeholder:text-[14px]"
       />
       <label>Cover Picture</label>
       <input
@@ -19,7 +19,7 @@
         placeholder="Enter image URL for Cover Picture"
         v-model="formData.images.coverPicture"
         @input="handleChange"
-        class="w-full py-2 border-b border-gray-400 focus:outline-none mb-4 placeholder:text-[14px]"
+        class="w-full py-2 border-b border-gray-400 focus:outline-hidden mb-4 placeholder:text-[14px]"
       />
       <button
         @click="setCurrentStep(5)"
@@ -29,7 +29,7 @@
       </button>
       <button
         @click="setCurrentStep(7)"
-        class="bg-gradient-to-r from-rose-600 to-rose-900 text-white ml-auto mt-[8px] px-[25px] py-[5px] rounded-lg"
+        class="bg-linear-to-r from-rose-600 to-rose-900 text-white ml-auto mt-[8px] px-[25px] py-[5px] rounded-lg"
       >
         Next
       </button>

@@ -2,7 +2,7 @@
   <!-- Backdrop: Mobile + Desktop with blur, animated with vue-motion -->
   <div 
     v-motion="backdropAnimation"
-    class="fixed inset-0 z-[999] bg-black bg-opacity-60 backdrop-blur-[5px]"
+    class="fixed inset-0 z-[999] bg-black/60 backdrop-blur-[5px]"
     @click.self="closeModal">
   </div>
 
@@ -22,14 +22,14 @@
       <div class="mt-4">
         <div class="mb-[10px] pl-[6px] flex items-center border-[2px] border-gray-300 py-[4px] rounded-[12px]">
           <input type="text" placeholder="Search by title" v-model="title"
-            class="outline-none pl-[5px] text-[14px] w-full" />
+            class="outline-hidden pl-[5px] text-[14px] w-full" />
         </div>
 
         <div class="mb-6 grid grid-cols-2 gap-2">
           <input type="text" placeholder="Enter Country Name" v-model="country"
-            class="pl-[10px] pr-2 py-[4px] text-[13px] outline-none border-[2px] border-gray-300 rounded-[12px]" />
+            class="pl-[10px] pr-2 py-[4px] text-[13px] outline-hidden border-[2px] border-gray-300 rounded-[12px]" />
           <input type="text" placeholder="Enter Suburb of Country (optional*)" v-model="suburb"
-            class="pl-[10px] pr-2 py-[4px] text-[13px] outline-none border-[2px] border-gray-300 rounded-[12px]" />
+            class="pl-[10px] pr-2 py-[4px] text-[13px] outline-hidden border-[2px] border-gray-300 rounded-[12px]" />
         </div>
 
         <div class="mb-[45px]">
@@ -101,14 +101,14 @@
           <div @click="isCategoryModalOpen = true" class="flex items-center mb-[20px]">
             <div class="text-[17px] text-rose-800 font-[600]">Selected Category:</div>
             <div
-              class="bg-gradient-to-r text-[12px] ml-[20px] from-rose-600 to-rose-900 text-white px-[15px] py-[3px] rounded-lg">
+              class="bg-linear-to-r text-[12px] ml-[20px] from-rose-600 to-rose-900 text-white px-[15px] py-[3px] rounded-lg">
               {{ category || 'Select a category' }}
             </div>
           </div>
         </div>
 
         <div v-if="isCategoryModalOpen"
-          class="fixed inset-0 z-50 bg-black bg-opacity-50 flex items-start justify-center pt-16 px-2">
+          class="fixed inset-0 z-50 bg-black/50 flex items-start justify-center pt-16 px-2">
           <div
             class="bg-white w-full md:max-w-5xl max-h-[75vh] overflow-y-auto flex flex-col no-scrollbar p-6 rounded-2xl shadow-2xl">
             <div class="flex justify-between items-center mb-6">
@@ -121,7 +121,7 @@
             
             <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3">
               <div v-for="category in categories" :key="category.name"
-                class="flex flex-col items-center justify-center px-3 py-5 bg-gradient-to-br from-gray-50 to-gray-100 border-2 border-gray-200 rounded-xl shadow-sm cursor-pointer hover:from-rose-50 hover:to-rose-100 hover:border-rose-400 hover:shadow-lg transition duration-300 hover:scale-105"
+                class="flex flex-col items-center justify-center px-3 py-5 bg-linear-to-br from-gray-50 to-gray-100 border-2 border-gray-200 rounded-xl shadow-xs cursor-pointer hover:from-rose-50 hover:to-rose-100 hover:border-rose-400 hover:shadow-lg transition duration-300 hover:scale-105"
                 @click="handleCategoryClick(category.name)">
                 <Icon :name="category.icon" class="text-[28px] text-rose-600 mb-3" />
                 <span class="text-center text-[11px] font-[500] text-gray-800 leading-tight">{{ category.name }}</span>
@@ -156,14 +156,14 @@
         <div class="mt-4">
           <div class="mb-[10px] pl-[6px] flex items-center border-[2px] border-gray-300 py-[4px] rounded-[12px]">
             <input type="text" placeholder="Search by title" v-model="title"
-              class="outline-none pl-[5px] text-[14px] w-full" />
+              class="outline-hidden pl-[5px] text-[14px] w-full" />
           </div>
 
           <div class="mb-6 grid grid-cols-2 gap-2">
             <input type="text" placeholder="Enter Country Name" v-model="country"
-              class="pl-[10px] pr-2 py-[4px] text-[13px] outline-none border-[2px] border-gray-300 rounded-[12px]" />
+              class="pl-[10px] pr-2 py-[4px] text-[13px] outline-hidden border-[2px] border-gray-300 rounded-[12px]" />
             <input type="text" placeholder="Enter Suburb of Country (optional*)" v-model="suburb"
-              class="pl-[10px] pr-2 py-[4px] text-[13px] outline-none border-[2px] border-gray-300 rounded-[12px]" />
+              class="pl-[10px] pr-2 py-[4px] text-[13px] outline-hidden border-[2px] border-gray-300 rounded-[12px]" />
           </div>
 
           <div class="mb-[65px]">
@@ -235,7 +235,7 @@
             <div @click="isCategoryModalOpen = true" class="flex items-center mb-[20px]">
               <div class="text-[17px] text-rose-800 font-[600]">Selected Category:</div>
               <div
-                class="bg-gradient-to-r text-[12px] ml-[20px] from-rose-600 to-rose-900 text-white px-[15px] py-[3px] rounded-lg">
+                class="bg-linear-to-r text-[12px] ml-[20px] from-rose-600 to-rose-900 text-white px-[15px] py-[3px] rounded-lg">
                 {{ category || 'Select a category' }}
               </div>
             </div>
@@ -255,7 +255,7 @@
               
               <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3">
                 <div v-for="category in categories" :key="category.name"
-                  class="flex flex-col items-center justify-center px-3 py-5 bg-gradient-to-br from-gray-50 to-gray-100 border-2 border-gray-200 rounded-xl shadow-sm cursor-pointer hover:from-rose-50 hover:to-rose-100 hover:border-rose-400 hover:shadow-lg transition duration-300 hover:scale-105"
+                  class="flex flex-col items-center justify-center px-3 py-5 bg-linear-to-br from-gray-50 to-gray-100 border-2 border-gray-200 rounded-xl shadow-xs cursor-pointer hover:from-rose-50 hover:to-rose-100 hover:border-rose-400 hover:shadow-lg transition duration-300 hover:scale-105"
                   @click="handleCategoryClick(category.name)">
                   <Icon :name="category.icon" class="text-[28px] text-rose-600 mb-3" />
                   <span class="text-center text-[11px] font-[500] text-gray-800 leading-tight">{{ category.name }}</span>

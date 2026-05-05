@@ -1,6 +1,6 @@
 <template>
     <div class="bg-gray-50 flex px-4 flex-col justify-center pt-[110px] min-h-screen items-center">
-      <div class="max-w-[950px] p-6 bg-white border rounded-lg shadow-md">
+      <div class="max-w-[950px] p-6 bg-white border border-gray-200 rounded-lg shadow-md">
         <h3 class="text-[24px] mb-[15px] text-rose-600 font-[700] text-center">
           Edit Property Details Listing
         </h3>
@@ -16,7 +16,7 @@
                 type="text"
                 v-model="formData.name"
                 required
-                class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                class="w-full p-2 border border-gray-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-blue-500"
               />
             </div>
             <div>
@@ -27,7 +27,7 @@
               <textarea
                 v-model="formData.summary"
                 required
-                class="w-full h-[120px] p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                class="w-full h-[120px] p-2 border border-gray-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-blue-500"
               ></textarea>
             </div>
             <div>
@@ -39,7 +39,7 @@
                 type="text"
                 v-model="formData.property_type"
                 required
-                class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                class="w-full p-2 border border-gray-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-blue-500"
               />
             </div>
           </div>
@@ -53,7 +53,7 @@
               </label>
               <div
                 @click="isModalOpen = true"
-                class="mt-[8px] mb-[27px] bg-gradient-to-r text-[14px] text-center w-[95px] from-rose-600 to-rose-900 text-white py-[3px] rounded-[28px]"
+                class="mt-[8px] mb-[27px] bg-linear-to-r text-[14px] text-center w-[95px] from-rose-600 to-rose-900 text-white py-[3px] rounded-[28px]"
               >
                 {{ formData.category || "Select a category" }}
               </div>
@@ -67,7 +67,7 @@
                 type="number"
                 v-model="formData.price"
                 required
-                class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                class="w-full p-2 border border-gray-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-blue-500"
               />
             </div>
             <div>
@@ -79,7 +79,7 @@
                 type="number"
                 v-model="formData.bedrooms"
                 required
-                class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                class="w-full p-2 border border-gray-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-blue-500"
               />
             </div>
             <div>
@@ -91,7 +91,7 @@
                 type="number"
                 v-model="formData.bathrooms"
                 required
-                class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                class="w-full p-2 border border-gray-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-blue-500"
               />
             </div>
           </div>
@@ -107,7 +107,7 @@
                 type="text"
                 v-model="formData.maxGuests"
                 required
-                class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                class="w-full p-2 border border-gray-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-blue-500"
               />
             </div>
             <div>
@@ -119,7 +119,7 @@
                 type="text"
                 v-model="formData.address.street"
                 required
-                class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                class="w-full p-2 border border-gray-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-blue-500"
               />
             </div>
             <div>
@@ -131,7 +131,7 @@
                 type="text"
                 v-model="formData.address.suburb"
                 required
-                class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                class="w-full p-2 border border-gray-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-blue-500"
               />
             </div>
             <div>
@@ -143,7 +143,7 @@
                 type="text"
                 v-model="formData.address.country"
                 required
-                class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                class="w-full p-2 border border-gray-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-blue-500"
               />
             </div>
           </div>
@@ -158,7 +158,7 @@
               <input
                 type="text"
                 v-model="formData.amenities[index]"
-                class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                class="w-full p-2 border border-gray-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-blue-500"
               />
               <button @click="removeAmenity(index)" type="button" class="text-red-500 hover:text-red-700">
                 <Icon name="fa:trash-alt" />

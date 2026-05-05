@@ -7,14 +7,14 @@
           :value="url"
           :placeholder="`Enter image URL for Image ${index + 1}`"
           @input="updatePicture(index, $event.target.value)"
-          class="w-full p-2 border rounded mb-2 placeholder:text-[14px]"
+          class="w-full p-2 border rounded-sm mb-2 placeholder:text-[14px]"
         />
       </div>
       <p class="mt-[15px]"></p>
       <button
         v-if="formData.images.additionalPictures.length < 5"
         @click="addPicture"
-        class="bg-gradient-to-r from-rose-600 to-rose-900 text-white ml-auto mt-[8px] px-[25px] py-[5px] rounded-lg"
+        class="bg-linear-to-r from-rose-600 to-rose-900 text-white ml-auto mt-[8px] px-[25px] py-[5px] rounded-lg"
       >
         Add Picture
       </button>

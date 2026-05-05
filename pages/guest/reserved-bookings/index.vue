@@ -4,15 +4,15 @@
       <!-- Header Section -->
       <div class="mb-[40px]">
         <div class="flex items-center gap-3 mb-3">
-          <div class="w-[35px] h-[35px] rounded-full bg-gradient-to-br from-rose-600 to-rose-800 flex items-center justify-center text-white shadow-lg">
+          <div class="w-[35px] h-[35px] rounded-full bg-linear-to-br from-rose-600 to-rose-800 flex items-center justify-center text-white shadow-lg">
             <Icon name="fa6-solid:bookmark" class="text-[16px]" />
           </div>
-          <h1 class="text-[24px] md:text-[32px] font-[700] text-transparent bg-clip-text bg-gradient-to-r from-rose-600 to-red-600">
+          <h1 class="text-[24px] md:text-[32px] font-[700] text-transparent bg-clip-text bg-linear-to-r from-rose-600 to-red-600">
             My Reserved Bookings
           </h1>
         </div>
         <p class="text-gray-600 text-[14px] ml-[58px] font-[500]">{{ bookings.length }} active reservations</p>
-        <div class="h-[1px] bg-gradient-to-r from-rose-300 via-pink-300 to-transparent mt-[20px]"></div>
+        <div class="h-[1px] bg-linear-to-r from-rose-300 via-pink-300 to-transparent mt-[20px]"></div>
       </div>
 
       <!-- Loading State -->
@@ -29,7 +29,7 @@
             <p class="text-gray-600 font-[600] text-[16px] mb-2">No reservations yet</p>
             <p class="text-gray-500 text-[14px] mb-[25px]">Start exploring and make your first booking today</p>
             <NuxtLink to="/"
-              class="inline-block bg-gradient-to-r from-rose-600 to-rose-700 hover:from-rose-700 hover:to-red-700 text-white font-[600] px-[28px] py-[12px] rounded-full transition-all duration-300 shadow-lg hover:shadow-xl">
+              class="inline-block bg-linear-to-r from-rose-600 to-rose-700 hover:from-rose-700 hover:to-red-700 text-white font-[600] px-[28px] py-[12px] rounded-full transition-all duration-300 shadow-lg hover:shadow-xl">
               Explore Stays
             </NuxtLink>
           </div>
@@ -44,7 +44,7 @@
           <!-- Status Badge -->
           <div class="absolute top-4 right-4 z-10">
             <span
-              :class="['text-white text-[11px] font-[700] px-[12px] py-[6px] rounded-full backdrop-blur-sm transition-all', 
+              :class="['text-white text-[11px] font-[700] px-[12px] py-[6px] rounded-full backdrop-blur-xs transition-all', 
                 booking.status === 'approved' ? 'bg-emerald-600 shadow-lg shadow-emerald-600/30' : 
                 booking.status === 'pending' ? 'bg-amber-600 shadow-lg shadow-amber-600/30' : 
                 booking.status === 'confirmed' ? 'bg-blue-600 shadow-lg shadow-blue-600/30' : 
@@ -55,12 +55,12 @@
           </div>
 
           <!-- Header with Property Info -->
-          <div class="bg-gradient-to-br from-rose-600 to-rose-700 p-[24px] pt-[20px] text-white relative overflow-hidden">
+          <div class="bg-linear-to-br from-rose-600 to-rose-700 p-[24px] pt-[20px] text-white relative overflow-hidden">
             <div class="absolute top-0 right-0 w-[120px] h-[120px] bg-white/10 rounded-full -mr-[40px] -mt-[40px]"></div>
             
             <div class="relative z-10">
               <div class="flex items-start justify-between mb-[12px]">
-                <div class="w-[44px] h-[44px] rounded-[12px] bg-white/20 flex items-center justify-center text-white backdrop-blur-sm">
+                <div class="w-[44px] h-[44px] rounded-[12px] bg-white/20 flex items-center justify-center text-white backdrop-blur-xs">
                   <Icon name="fa6-solid:house-user" class="text-[20px]" />
                 </div>
               </div>
@@ -108,7 +108,7 @@
             </div>
 
             <!-- Guests Section -->
-            <div class="bg-gradient-to-br from-rose-50 to-pink-50 rounded-[12px] p-[14px] border border-rose-200">
+            <div class="bg-linear-to-br from-rose-50 to-pink-50 rounded-[12px] p-[14px] border border-rose-200">
               <p class="text-rose-700 text-[11px] font-[700] uppercase tracking-wide mb-[10px] flex items-center gap-1">
                 <Icon name="fa6-solid:users" class="text-[13px]" />
                 Guests
@@ -132,7 +132,7 @@
             </div>
 
             <!-- Amount Section -->
-            <div class="bg-gradient-to-r from-rose-600/10 to-red-600/10 rounded-[12px] p-[14px] border border-rose-300 flex items-center justify-between">
+            <div class="bg-linear-to-r from-rose-600/10 to-red-600/10 rounded-[12px] p-[14px] border border-rose-300 flex items-center justify-between">
               <div>
                 <p class="text-gray-700 text-[12px] font-[600] uppercase tracking-wide">Total Amount</p>
               </div>
@@ -143,7 +143,7 @@
 
             <!-- View Details Button -->
             <button @click="openModal(booking)"
-              class="w-full bg-gradient-to-r from-rose-600 to-rose-700 hover:from-rose-700 hover:to-red-700 text-white font-[600] py-[12px] rounded-[12px] transition-all duration-300 shadow-lg hover:shadow-xl flex items-center justify-center gap-2 group/btn">
+              class="w-full bg-linear-to-r from-rose-600 to-rose-700 hover:from-rose-700 hover:to-red-700 text-white font-[600] py-[12px] rounded-[12px] transition-all duration-300 shadow-lg hover:shadow-xl flex items-center justify-center gap-2 group/btn">
               <Icon name="fa6-solid:circle-info" class="text-[16px] group-hover/btn:scale-110 transition-transform" />
               View Details
             </button>
@@ -153,7 +153,7 @@
     </div>
 
     <!-- Premium Modal -->
-    <div v-if="showModal && selectedBooking" class="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+    <div v-if="showModal && selectedBooking" class="fixed inset-0 bg-black/60 backdrop-blur-xs flex items-center justify-center z-50 p-4">
       <div class="bg-white rounded-[24px] shadow-2xl w-full max-w-[520px] max-h-[90vh] overflow-y-auto"
         v-motion="{
           initial: { scale: 0.8, opacity: 0, y: 30 },
@@ -170,13 +170,13 @@
         }">
 
         <!-- Modal Header -->
-        <div class="bg-gradient-to-r from-rose-600 to-rose-700 p-[28px] text-white relative overflow-hidden">
+        <div class="bg-linear-to-r from-rose-600 to-rose-700 p-[28px] text-white relative overflow-hidden">
           <div class="absolute top-0 right-0 w-[150px] h-[150px] bg-white/10 rounded-full -mr-[60px] -mt-[60px]"></div>
           
           <div class="relative z-10 flex items-start justify-between">
             <div>
               <div class="flex items-center gap-3 mb-[12px]">
-                <div class="w-[48px] h-[48px] rounded-[14px] bg-white/20 flex items-center justify-center backdrop-blur-sm">
+                <div class="w-[48px] h-[48px] rounded-[14px] bg-white/20 flex items-center justify-center backdrop-blur-xs">
                   <Icon name="fa6-solid:bookmark" class="text-[22px]" />
                 </div>
                 <h2 class="text-[24px] font-[800]">Booking Details</h2>
@@ -225,7 +225,7 @@
           </div>
 
           <!-- Guests Section -->
-          <div class="bg-gradient-to-br from-rose-50 to-pink-50 rounded-[14px] p-[18px] border border-rose-200">
+          <div class="bg-linear-to-br from-rose-50 to-pink-50 rounded-[14px] p-[18px] border border-rose-200">
             <p class="text-rose-700 text-[12px] font-[700] uppercase tracking-wider mb-[14px]">
               <Icon name="fa6-solid:people-group" class="mr-[4px]" inline />
               Guests
@@ -247,7 +247,7 @@
           </div>
 
           <!-- Amount Section -->
-          <div class="bg-gradient-to-r from-emerald-50 to-emerald-100/50 rounded-[14px] p-[18px] border-2 border-emerald-300">
+          <div class="bg-linear-to-r from-emerald-50 to-emerald-100/50 rounded-[14px] p-[18px] border-2 border-emerald-300">
             <p class="text-emerald-700 text-[12px] font-[700] uppercase tracking-wider mb-[8px]">
               <Icon name="fa6-solid:hand-holding-dollar" class="mr-[4px]" inline />
               Total Amount
@@ -283,7 +283,7 @@
           <div v-if="selectedBooking.status === 'approved' && new Date(selectedBooking.checkOut) < new Date()"
             class="pt-[8px]">
             <button @click="finalizeBooking"
-              class="w-full bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white font-[700] py-[14px] rounded-[12px] transition-all duration-300 shadow-lg hover:shadow-xl flex items-center justify-center gap-2">
+              class="w-full bg-linear-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white font-[700] py-[14px] rounded-[12px] transition-all duration-300 shadow-lg hover:shadow-xl flex items-center justify-center gap-2">
               <Icon name="fa6-solid:circle-check" class="text-[18px]" />
               Finalize Booking
             </button>

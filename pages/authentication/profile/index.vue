@@ -9,12 +9,12 @@
         <div v-if="isEditing" class="lg:flex lg:space-x-8 lg:items-start max-w-5xl mx-auto">
             <!-- Left Section -->
             <div class="lg:w-1/3 mb-6 lg:mb-0">
-                <div class="flex justify-between py-6 p-[35px] bg-white rounded-[28px] shadow-sm">
+                <div class="flex justify-between py-6 p-[35px] bg-white rounded-[28px] shadow-xs">
                     <div class="flex flex-col justify-center items-center mb-4">
                         <img :src="`/Avatars/${selectedAvatar || userInfo.profilePicture}.jpg`" alt="Profile Avatar"
                             class="w-24 h-24 rounded-full border border-gray-300 shadow-md" />
                         <button type="button" @click="openAvatarModal"
-                            class="bg-blue-900 ml-[10px] text-white px-4 py-[2px] text-[12px] mt-[5px] rounded-md hover:bg-gray-600">
+                            class="bg-rose-800 ml-[10px] text-white px-4 py-[2px] text-[12px] mt-[5px] rounded-md hover:bg-gray-600">
                             Change Avatar
                         </button>
                         <h2 class="text-[25px] font-semibold">{{ userInfo.username }}</h2>
@@ -31,7 +31,7 @@
                     </div>
                 </div>
 
-                <div class="mt-8 p-6 border bg-white rounded-[24px]">
+                <div class="mt-8 p-6 border border-gray-200 bg-white rounded-[24px]">
                     <h3 class="text-[17px] font-semibold mb-4">Bazil's confirmed information status</h3>
                     <div class="flex items-center space-x-2 mb-2">
                         <Icon name="fa:check-circle" class="text-green-500" />
@@ -54,7 +54,7 @@
 
             <!-- Right Section -->
             <div class="lg:flex-1">
-                <div class="bg-white p-6 rounded-[22px] border">
+                <div class="bg-white p-6 rounded-[22px] border border-gray-200">
                     <div class="flex items-center justify-between mb-8">
                         <h3 class="text-[20px] font-semibold">About {{ userInfo.fullName.split(" ")[0] }}</h3>
                         <button @click="handleSubmit"
@@ -66,7 +66,7 @@
                 </div>
 
                 <div v-if="isAvatarModalOpen"
-                    class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50">
+                    class="fixed inset-0 flex items-center justify-center bg-black/50">
                     <div class="bg-white p-6 rounded-lg shadow-lg">
                         <h2 class="text-xl font-bold mb-4">Select an Avatar</h2>
                         <div class="grid grid-cols-3 lg:grid-cols-4 gap-4">
@@ -86,7 +86,7 @@
         <div v-else class="lg:flex lg:space-x-8 lg:items-start max-w-5xl mx-auto">
             <!-- Left Section -->
             <div class="lg:w-1/3 mb-6 lg:mb-0">
-                <div class="flex justify-between py-6 p-[35px] bg-white rounded-[28px] shadow-sm">
+                <div class="flex justify-between py-6 p-[35px] bg-white rounded-[28px] shadow-xs">
                     <div class="flex flex-col items-center justify-center">
                         <img :src="`/avatars/${selectedAvatar || userInfo.profilePicture}.jpg`" alt="Profile Avatar"
                             class="w-24 h-24 rounded-full border border-gray-300 shadow-md" />
@@ -111,7 +111,7 @@
                     </div>
                 </div>
 
-                <div class="mt-8 p-6 border bg-white rounded-[24px]">
+                <div class="mt-8 p-6 border border-gray-200 bg-white rounded-[24px]">
                     <h3 class="text-[17px] font-semibold mb-4">
                         {{ userInfo.username }}'s confirmed information status
                     </h3>
@@ -140,7 +140,7 @@
 
             <!-- Right Section -->
             <div class="lg:flex-1">
-                <div class="bg-white p-6 rounded-[22px] border">
+                <div class="bg-white p-6 rounded-[22px] border border-gray-200">
                     <div class="flex items-center justify-between mb-2">
                         <h3 class="text-[22px] sm:text-[24px] font-[600]"><span
                                 class="text-gray-500 text-[16px] sm:text-[18px]">About</span> {{
@@ -162,7 +162,7 @@
                     </p>
                 </div>
 
-                <div class="mt-8 bg-white p-6 rounded-[22px] border">
+                <div class="mt-8 bg-white p-6 rounded-[22px] border border-gray-200">
                     <h3 class="text-[17px] font-semibold underline underline-offset-2 mb-[4px]">Ask Me In:</h3>
                     <div class="list-disc list-inside space-y-2">
                         <p v-for="(language, index) in userInfo.languages" :key="index"
@@ -186,7 +186,7 @@
                         <p class="text-rose-900 font-[500]">Found Me at:</p>
                         <ul v-if="userInfo.socialLinks" class="list-none mt-[4px] ml-[35px] flex gap-[8px]">
                             <li v-if="userInfo.socialLinks.facebook"
-                                class="w-[28px] h-[28px] rounded-full text-white flex items-center justify-center overflow-hidden pt-[1px]  bg-blue-700">
+                                class="w-[28px] h-[28px] rounded-full text-white flex items-center justify-center overflow-hidden pt-[1px]  bg-rose-600">
                                 <NuxtLink :to="userInfo.socialLinks.facebook" target="_blank" rel="noopener noreferrer">
                                     <Icon name="fa:facebook" class="text-[14px]" />
                                 </NuxtLink>
@@ -198,7 +198,7 @@
                                 </a>
                             </li>
                             <li v-if="userInfo.socialLinks.linkedin"
-                                class="w-[28px] h-[28px] rounded-full text-white flex items-center justify-center overflow-hidden pt-[1px] pl-[1px]  bg-blue-700">
+                                class="w-[28px] h-[28px] rounded-full text-white flex items-center justify-center overflow-hidden pt-[1px] pl-[1px]  bg-rose-600">
                                 <a :href="userInfo.socialLinks.linkedin" target="_blank" rel="noopener noreferrer">
                                     <Icon name="fa6-brands:linkedin-in" class="text-[14px]" />
                                 </a>

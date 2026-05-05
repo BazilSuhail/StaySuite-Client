@@ -18,14 +18,14 @@
           <div v-if="!isHomePath" @click="isFiltersModalOpen = true"
             class="hidden cursor-pointer sm:flex items-center border-[2px] xl:mr-[-165px] z-90 rounded-full py-2 px-4 shadow-md">
             <p
-              class="bg-transparent flex-grow outline-none border-r-[2px] border-gray-200 px-[8px] font-[600] text-gray-700">
+              class="bg-transparent grow outline-hidden border-r-[2px] border-gray-200 px-[8px] font-[600] text-gray-700">
               Anywhere
             </p>
             <p
-              class="bg-transparent flex-grow outline-none border-r-[2px] border-gray-200 px-[8px] font-[600] text-[15px] text-gray-700">
+              class="bg-transparent grow outline-hidden border-r-[2px] border-gray-200 px-[8px] font-[600] text-[15px] text-gray-700">
               Any week
             </p>
-            <p class="bg-transparent flex-grow outline-none px-[8px] font-[600] text-[15px] text-gray-500">
+            <p class="bg-transparent grow outline-hidden px-[8px] font-[600] text-[15px] text-gray-500">
               Any Guests
             </p>
             <Icon name="ic:baseline-search" class="bg-red-500 text-white rounded-full p-[5.5px] ml-[6px] text-[28px]" />

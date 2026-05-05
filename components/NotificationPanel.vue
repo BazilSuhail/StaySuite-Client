@@ -1,7 +1,7 @@
 <template>
   <div v-if="isOpen" class="fixed inset-0 z-[1000]">
     <!-- Dark Overlay -->
-    <div @click="closePanel" class="fixed inset-0 bg-black bg-opacity-40 transition-opacity"></div>
+    <div @click="closePanel" class="fixed inset-0 bg-black/40 transition-opacity"></div>
 
     <!-- Sidebar Panel -->
     <div
@@ -66,11 +66,11 @@
                 <div
                   v-for="(notification, index) in notifications"
                   :key="`notification-${index}`"
-                  class="border-l-[4px] border-rose-600 bg-rose-50 rounded-r-[12px] px-[12px] py-[14px] flex flex-col hover:bg-rose-100 transition-colors duration-200 shadow-sm">
+                  class="border-l-[4px] border-rose-600 bg-rose-50 rounded-r-[12px] px-[12px] py-[14px] flex flex-col hover:bg-rose-100 transition-colors duration-200 shadow-xs">
                   <div class="flex items-start justify-between gap-[10px]">
                     <div class="flex items-center gap-[10px] flex-1">
                       <div
-                        class="w-[36px] h-[36px] rounded-full flex items-center justify-center text-[20px] bg-rose-200 text-rose-700 flex-shrink-0">
+                        class="w-[36px] h-[36px] rounded-full flex items-center justify-center text-[20px] bg-rose-200 text-rose-700 shrink-0">
                         <Icon name="material-symbols-light:calendar-add-on-outline" />
                       </div>
                       <div class="flex-1 min-w-0">
@@ -83,7 +83,7 @@
                       </div>
                     </div>
                     <span
-                      :class="`px-[8px] py-[4px] text-white rounded-full text-[10px] font-[600] whitespace-nowrap flex-shrink-0 ${getStatusClass(notification.UpdatedStatus)}`">
+                      :class="`px-[8px] py-[4px] text-white rounded-full text-[10px] font-[600] whitespace-nowrap shrink-0 ${getStatusClass(notification.UpdatedStatus)}`">
                       {{ notification.UpdatedStatus }}
                     </span>
                   </div>
@@ -122,7 +122,7 @@
                   <div class="flex items-start justify-between gap-[10px]">
                     <div class="flex items-center gap-[10px] flex-1">
                       <div
-                        class="w-[36px] h-[36px] rounded-full flex items-center justify-center text-[20px] bg-gray-200 text-gray-700 flex-shrink-0">
+                        class="w-[36px] h-[36px] rounded-full flex items-center justify-center text-[20px] bg-gray-200 text-gray-700 shrink-0">
                         <Icon name="material-symbols-light:calendar-add-on-outline" />
                       </div>
                       <div class="flex-1 min-w-0">
@@ -135,7 +135,7 @@
                       </div>
                     </div>
                     <span
-                      :class="`px-[8px] py-[4px] text-white rounded-full text-[10px] font-[600] whitespace-nowrap flex-shrink-0 ${getStatusClass(notification.UpdatedStatus)}`">
+                      :class="`px-[8px] py-[4px] text-white rounded-full text-[10px] font-[600] whitespace-nowrap shrink-0 ${getStatusClass(notification.UpdatedStatus)}`">
                       {{ notification.UpdatedStatus }}
                     </span>
                   </div>
@@ -173,11 +173,11 @@
                 <div
                   v-for="(notification, index) in notifications"
                   :key="`booking-${index}`"
-                  class="border-l-[4px] border-rose-600 bg-rose-50 rounded-r-[12px] px-[12px] py-[14px] flex flex-col hover:bg-rose-100 transition-colors duration-200 shadow-sm">
+                  class="border-l-[4px] border-rose-600 bg-rose-50 rounded-r-[12px] px-[12px] py-[14px] flex flex-col hover:bg-rose-100 transition-colors duration-200 shadow-xs">
                   <div class="flex items-start justify-between gap-[10px]">
                     <div class="flex items-center gap-[10px] flex-1">
                       <div
-                        class="w-[36px] h-[36px] rounded-full flex items-center justify-center text-[20px] bg-rose-200 text-rose-700 flex-shrink-0">
+                        class="w-[36px] h-[36px] rounded-full flex items-center justify-center text-[20px] bg-rose-200 text-rose-700 shrink-0">
                         <Icon name="ic:outline-bookmark-add" />
                       </div>
                       <div class="flex-1 min-w-0">
@@ -225,7 +225,7 @@
                   <div class="flex items-start justify-between gap-[10px]">
                     <div class="flex items-center gap-[10px] flex-1">
                       <div
-                        class="w-[36px] h-[36px] rounded-full flex items-center justify-center text-[20px] bg-gray-200 text-gray-700 flex-shrink-0">
+                        class="w-[36px] h-[36px] rounded-full flex items-center justify-center text-[20px] bg-gray-200 text-gray-700 shrink-0">
                         <Icon name="ic:baseline-collections-bookmark" />
                       </div>
                       <div class="flex-1 min-w-0">
@@ -266,7 +266,7 @@
     <!-- Booking Details Modal (Host Only) -->
     <div
       v-if="isModalOpen"
-      class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center px-[15px] z-[1100]">
+      class="fixed inset-0 bg-black/50 flex items-center justify-center px-[15px] z-[1100]">
       <div
         class="bg-white rounded-lg p-6 shadow-lg lg:w-[600px] sm:w-[450px] w-[100%] relative"
         v-motion="{
@@ -315,10 +315,10 @@
             <p class="text-[13px] text-gray-700 font-[500]">{{ bookingDetails?.listing?.property_type || 'N/A' }}</p>
           </div>
 
-          <div class="bg-gradient-to-r from-rose-50 to-pink-50 p-[14px] rounded-[10px] space-y-[10px]">
+          <div class="bg-linear-to-r from-rose-50 to-pink-50 p-[14px] rounded-[10px] space-y-[10px]">
             <p class="text-gray-700 text-[13px] font-[600] flex items-center gap-2">
               <label
-                class="w-[28px] h-[28px] text-[16px] bg-rose-600 flex justify-center items-center rounded-full text-white flex-shrink-0">
+                class="w-[28px] h-[28px] text-[16px] bg-rose-600 flex justify-center items-center rounded-full text-white shrink-0">
                 <Icon name="fa:calendar" class="text-[12px]" />
               </label>
               <span>
@@ -328,7 +328,7 @@
             </p>
             <p class="text-gray-700 text-[13px] font-[600] flex items-center gap-2">
               <label
-                class="w-[28px] h-[28px] text-[16px] bg-rose-600 flex justify-center items-center rounded-full text-white flex-shrink-0">
+                class="w-[28px] h-[28px] text-[16px] bg-rose-600 flex justify-center items-center rounded-full text-white shrink-0">
                 <Icon name="fa:calendar" class="text-[12px]" />
               </label>
               <span>
@@ -341,7 +341,7 @@
           <div class="bg-blue-50 p-[14px] rounded-[10px]">
             <p class="text-gray-600 text-[11px] uppercase tracking-wide font-[600] mb-[8px] flex items-center gap-2">
               <label
-                class="w-[24px] h-[24px] text-[14px] bg-blue-600 flex justify-center items-center rounded-full text-white flex-shrink-0">
+                class="w-[24px] h-[24px] text-[14px] bg-blue-600 flex justify-center items-center rounded-full text-white shrink-0">
                 <Icon name="fa:user" class="text-[12px]" />
               </label>
               Guests
@@ -463,8 +463,10 @@ export default {
     },
     async fetchBookingDetails(bookingId) {
       try {
+        const token = localStorage.getItem('token');
         const response = await axios.get(
-          `${import.meta.env.VITE_REACT_APP_API_BASE_URL}/air-bnb/manage-bookings/booking-details/${bookingId}`
+          `${import.meta.env.VITE_REACT_APP_API_BASE_URL}/air-bnb/manage-bookings/booking-details/${bookingId}`,
+          { headers: { Authorization: `Bearer ${token}` } }
         );
         this.bookingDetails = response.data;
         this.isModalOpen = true;

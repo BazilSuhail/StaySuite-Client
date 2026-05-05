@@ -9,7 +9,7 @@
       <!-- Left Column (Booking Form) -->
       <div class="flex-1 space-y-6 lg:col-span-4">
 
-        <div class="border rounded-lg p-4 space-y-2 bg-gray-50">
+        <div class="border border-gray-200 rounded-lg p-4 space-y-2 bg-gray-50">
           <h2 class="text-lg font-semibold">Request to book</h2>
           <p class="text-pink-600 flex items-center space-x-2">
             <Icon name="fa:shield" class="text-pink-600" />
@@ -18,7 +18,7 @@
         </div>
 
         <!-- Calendar Section -->
-       <div class="bg-gray-50 border rounded-lg py-[15px] xl:py-[25px] flex justify-center items-center">
+       <div class="bg-gray-50 border border-gray-200 rounded-lg py-[15px] xl:py-[25px] flex justify-center items-center">
         <div class="xl:scale-y-[1.1] scale-x-[1.1] xl:scale-x-[1.2]">
           <VDatePicker v-model="dateRange" v-model.range="dateRange" :disabled-dates="blockedDates" :allowed-dates="(date) => {
             return (
@@ -32,7 +32,7 @@
         <!-- Selected Dates Section -->
         <div class="space-y-4 ">
           <div class="p-[15px] bg-gray-50 border border-gray-300 rounded-lg">
-            <div class="flex justify-between items-center border-b pb-2">
+            <div class="flex justify-between items-center border-b border-gray-200 pb-2">
               <p class="text-sm text-gray-500">Date</p>
               <Icon name="fa:edit" class="text-gray-500 cursor-pointer" />
             </div>
@@ -51,21 +51,21 @@
 
           <!-- Guest Inputs -->
           <div class="space-y-4">
-            <div class="border rounded-lg p-4 space-y-2">
+            <div class="border border-gray-200 rounded-lg p-4 space-y-2">
               <label class="text-sm text-gray-500">Enter Number of Adults:</label>
               <input type="number" placeholder="Enter Number of Adults" v-model="guests.adults"
-                class="w-full border rounded-md p-2" />
+                class="w-full border border-gray-200 rounded-md p-2" />
               <label class="text-sm text-gray-500">Enter Number of Children:</label>
               <input type="number" placeholder="Enter Number of children" v-model="guests.children"
-                class="w-full border rounded-md p-2" />
+                class="w-full border border-gray-200 rounded-md p-2" />
               <label class="text-sm text-gray-500">Enter Number of Infants:</label>
               <input type="number" placeholder="Enter Number of Infants" v-model="guests.infants"
-                class="w-full border rounded-md p-2" />
+                class="w-full border border-gray-200 rounded-md p-2" />
             </div>
           </div>
 
           <!-- Price Details Section -->
-          <div class="border rounded-lg p-4 space-y-2 bg-gray-50">
+          <div class="border border-gray-200 rounded-lg p-4 space-y-2 bg-gray-50">
             <h3 class="text-lg font-semibold">Price details</h3>
             <div class="flex justify-between">
               <p>${{ listingPrice }} x {{ calculateNights() }} nights</p>
@@ -93,13 +93,13 @@
 
         <!-- Special Requests Section -->
         <div class="space-y-4">
-          <div class="border rounded-lg p-4 space-y-2">
+          <div class="border border-gray-200 rounded-lg p-4 space-y-2">
             <label class="text-sm text-gray-500">Special Requests</label>
             <textarea placeholder="Enter Your Request ..." v-model="specialRequests"
-              class="w-full border focus:border-none no-scrollbar rounded-md px-2 pt-2 pb-[150px]" />
+              class="w-full border border-gray-200 focus:border-none no-scrollbar rounded-md px-2 pt-2 pb-[150px]" />
           </div>
           <button @click="handleBooking" :disabled="!dateRange.start || !dateRange.end || !guests.adults" 
-            :class="(dateRange.start && dateRange.end && guests.adults) ? 'w-full rounded-md py-2 text-white bg-gradient-to-r text-[18px] from-pink-700 to-pink-900' : 'bg-rose-400 w-full text-red-200 rounded-md py-2'">
+            :class="(dateRange.start && dateRange.end && guests.adults) ? 'w-full rounded-md py-2 text-white bg-linear-to-r text-[18px] from-pink-700 to-pink-900' : 'bg-rose-400 w-full text-red-200 rounded-md py-2'">
             <span class="text-[17px] font-[600]">Continue</span>
           </button>
         </div>
@@ -113,7 +113,7 @@
 
         <div v-else-if="listingDetails" class="space-y-6">
           <!-- Listing Details -->
-          <div class="border rounded-lg p-4 bg-gray-50">
+          <div class="border border-gray-200 rounded-lg p-4 bg-gray-50">
             <div class="flex items-center">
               <img :src="listingDetails.images.coverPicture" :alt="listingDetails.name" class="w-[75px] h-[75px] rounded-lg mr-[15px]" />
               <div class="space-y-2">
@@ -131,7 +131,7 @@
           </div>
 
           <!-- Price Details -->
-          <div class="border rounded-lg p-4 space-y-2 bg-gray-50">
+          <div class="border border-gray-200 rounded-lg p-4 space-y-2 bg-gray-50">
             <h3 class="text-lg font-semibold">Price details</h3>
             <div class="flex justify-between">
               <p>${{ listingDetails.price }} x {{ calculateNights() }} nights</p>

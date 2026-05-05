@@ -50,7 +50,7 @@
             <form @submit.prevent="subscribe" class="mt-6">
               <div>
                 <label for="email" class="sr-only">Email</label>
-                <input v-model="email" type="email" id="email" placeholder="Enter your email" class="block w-full px-4 py-[4px] text-black placeholder-gray-500 transition-all duration-200 bg-gray-50 border border-gray-200 rounded-md focus:outline-none focus:border-blue-600 caret-blue-600" />
+                <input v-model="email" type="email" id="email" placeholder="Enter your email" class="block w-full px-4 py-[4px] text-black placeholder-gray-500 transition-all duration-200 bg-gray-50 border border-gray-200 rounded-md focus:outline-hidden focus:border-blue-600 caret-blue-600" />
               </div>
               <button type="submit" class="inline-flex items-center justify-center px-6 py-1 mt-3 font-semibold text-white transition-all text-[14px] duration-200 bg-rose-600 rounded-lg hover:bg-rose-700 focus:bg-rose-700">
                 Subscribe

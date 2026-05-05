@@ -39,7 +39,7 @@
         try {
           const token = localStorage.getItem('token');
           await axios.post(
-            `${import.meta.env.VITE_REACT_APP_API_BASE_URL}/air-bnb/manage-bookings/finalize-booking`,
+            `${import.meta.env.VITE_REACT_APP_API_BASE_URL}/air-bnb/reservation/finalize-booking`,
             { bookingId: booking._id },
             { headers: { Authorization: `Bearer ${token}` } }
           );

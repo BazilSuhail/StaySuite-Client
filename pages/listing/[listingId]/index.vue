@@ -15,7 +15,7 @@
     <Reviews v-if="showModal" :listingId="listingId" :ratingReviews="ratingReviews" @close="handleCloseReviews" />
 
     <div v-if="isListingPicturesModalOpen"
-      class="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50">
+      class="fixed inset-0 bg-black/50 flex justify-center items-center z-50">
       <div
         class="bg-white rounded-lg overflow-y-auto pb-[25px] no-scrollbar h-[80vh] w-[95vw] px-[8px] space-y-[8px] flex flex-col md:w-[90vw] mx-4 md:mx-auto shadow-lg"
         v-motion="{
@@ -76,7 +76,7 @@
         </div>
 
         <div
-          class="grid grid-cols-3 md:grid-cols-3 lg:grid-cols-5 border shadow-md px-[8px] md:px-[45px] py-[15px] rounded-[20px] space-y-2 md:space-y-0 md:flex-row md:items-center md:space-x-4">
+          class="grid grid-cols-3 md:grid-cols-3 lg:grid-cols-5 border border-gray-200 shadow-md px-[8px] md:px-[45px] py-[15px] rounded-[20px] space-y-2 md:space-y-0 md:flex-row md:items-center md:space-x-4">
           <div class="flex border-r-[2px] flex-col items-center justify-center">
             <Icon name="bi:trophy-fill" class="text-[22px] lg:text-[30px]" />
             <div class="mt-[5px] text-[10px] flex md:text-[15px] font-[500]">Guest <div class="ml-[4px]">Favourite</div>
@@ -191,7 +191,7 @@
           </div>
           <div>
             <button v-if="userRole === 'Guest'" @click="handleBooking(listingId)"
-              class="w-full py-2 bg-gradient-to-r from-pink-600 to-pink-800 text-white font-semibold rounded-lg">
+              class="w-full py-2 bg-linear-to-r from-pink-600 to-pink-800 text-white font-semibold rounded-lg">
               Reserve
             </button>
             <div v-else class="w-full flex flex-col">
@@ -228,7 +228,7 @@
           </div>
         </div>
 
-        <div className="border rounded-lg p-4 shadow-sm">
+        <div className="border border-gray-200 rounded-lg p-4 shadow-xs">
           <p className="text-pink-800 font-semibold">
             {{ listing.bookingsMade > 20 ? 'This is a rare find' : 'Seize this exclusive opportunity now.' }}
           </p>

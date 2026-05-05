@@ -21,7 +21,7 @@
       <!-- Show bookings -->
       <div v-else class="grid gap-6 mx-auto sm:grid-cols-2 lg:grid-cols-3">
         <div v-for="booking in bookings" :key="booking._id" @click="goToListing(booking.listingId)"
-          class="overflow-hidden mx-auto w-full cursor-pointer bg-white border rounded-xl hover:shadow-md transition duration-200">
+          class="overflow-hidden mx-auto w-full cursor-pointer bg-white border border-gray-200 rounded-xl hover:shadow-md transition duration-200">
           <img :src="booking.listingImage || 'https://via.placeholder.com/300'" alt="Booking" loading="lazy"
             class="h-[220px] w-full" />
           <h2 class="font-semibold ml-[18px] mt-[4px] text-[15px] md:text-[18px]">

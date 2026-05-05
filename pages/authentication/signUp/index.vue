@@ -1,159 +1,86 @@
 <template>
-  <main class="h-screen w-full md:pt-[75px] flex justify-center items-center bg-gray-100">
-    <div class="flex flex-col w-[90%] md:w-[500px] md:scale-[1] scale-[0.9]">
-      <!-- Logo Section -->
-      <div class="scale-[1.2] mb-[15px] flex mx-auto">
-        <img src="/logo.webp" alt="Connection Failed" class="w-[34px] h-[30px] mt-[4px]" />
-        <div class="text-rose-600 ml-[4px] md:text-[25px] text-[25px] font-[700]">
-          Stay<span class="text-red-400">Suite</span>
-        </div>
-      </div>
-      <p class="text-[15px] mb-[15px] text-center mt-[8px] text-gray-500 font-[400]">
-        Stay, Host, Explore. To start adventure <span class="text-rose-700 font-[600]">Register Now !!</span>
-      </p>
-
-      <!-- Form Section -->
-      <div class="py-[35px] px-[25px] flex flex-col bg-white rounded-xl">
-        <form @submit="handleSubmit" class="lg:px-[15px]">
-          <div class="flex mb-[8px] justify-center space-x-4">
-            <label
-              :class="['flex items-center w-[50%] text-rose-600 space-x-2 p-2 border-2 rounded-lg cursor-pointer', formData.role === 'Guest' ? 'border-rose-600 bg-rose-100' : 'border-gray-300']"
-              @click="handleRoleChange('Guest')">
-              <Icon name="lucide:user" class="w-5 h-5" />
-              <span class="text-rose-950 text-[17px]">Guest</span>
-            </label>
-            <label
-              :class="['flex items-center w-[50%] text-rose-600 space-x-2 p-2 border-2 rounded-lg cursor-pointer', formData.role === 'Host' ? 'border-rose-600 bg-rose-100' : 'border-gray-300']"
-              @click="handleRoleChange('Host')">
-              <Icon name="lucide:user" class="w-5 h-5" />
-              <span class="text-rose-950 text-[17px]">Host</span>
-            </label>
-          </div>
-
-          <!-- Name Input -->
-          <div class="relative mt-[25px] mb-6 flex items-center">
-            <div class="bg-rose-700 mr-2 rounded-full flex items-center justify-center w-[40px] h-[40px]">
-              <Icon name="lucide:user" class="text-gray-50 w-6 h-6" />
-            </div>
-            <div class="flex-1">
-              <label for="fullName" :class="[
-                'absolute left-12 text-gray-900 font-[600] text-[16px] transition-all duration-300',
-                focusField === 'fullName' || formData.fullName ? '-top-5 text-sm' : 'top-2'
-              ]">
-                Name
-              </label>
-              <input type="text" id="fullName" name="fullName" v-model="formData.fullName"
-                @focus="handleFocus('fullName')" @blur="handleBlur"
-                class="w-full py-3 bg-transparent text-gray-700 border-b-[2px] border-rose-800 focus:outline-none"
-                required />
-            </div>
-          </div>
-
-          <!-- Email Input -->
-          <div class="relative mt-4 mb-6 flex items-center">
-            <div class="bg-rose-700 mr-2 rounded-full flex items-center justify-center w-[40px] h-[40px]">
-              <Icon name="lucide:mail" class="text-gray-50 w-6 h-6" />
-            </div>
-            <div class="flex-1">
-              <label for="email" :class="[
-                'absolute left-12 text-gray-900 font-[600] text-[16px] transition-all duration-300',
-                focusField === 'email' || formData.email ? '-top-5 text-sm' : 'top-2'
-              ]">
-                Email
-              </label>
-              <input type="email" id="email" name="email" v-model="formData.email" @focus="handleFocus('email')"
-                @blur="handleBlur"
-                class="w-full py-3 bg-transparent text-gray-700 border-b-[2px] border-rose-800 focus:outline-none"
-                required />
-            </div>
-          </div>
-
-          <!-- Password Input -->
-          <div class="relative mt-4 mb-6 flex items-center">
-            <div class="bg-rose-700 mr-2 rounded-full flex items-center justify-center w-[40px] h-[40px]">
-              <Icon name="lucide:lock" class="text-gray-50 w-6 h-6" />
-            </div>
-            <div class="flex-1">
-              <label for="password" :class="[
-                'absolute left-12 text-gray-900 font-[600] text-[16px] transition-all duration-300',
-                focusField === 'password' || formData.password ? '-top-5 text-sm' : 'top-2'
-              ]">
-                Password
-              </label>
-              <input type="password" id="password" name="password" v-model="formData.password"
-                @focus="handleFocus('password')" @blur="handleBlur"
-                class="w-full py-3 bg-transparent text-gray-700 border-b-[2px] border-rose-800 focus:outline-none"
-                required />
-            </div>
-          </div>
-
-          <button type="submit"
-            class="hover:text-blue-100 hover:bg-blue-950 w-full my-[15px] bg-gradient-to-r from-pink-800 via-rose-700 to-pink-800 rounded-lg text-white font-[500] py-[12px] transition duration-300">
-            Sign Up
-          </button>
-        </form>
-
-        <div class="w-full flex px-[12px] md:px-[19px] items-center space-x-2">
-          <div class="w-[47%] h-[2px] bg-[#c5c5c5]"></div>
-          <p class="text-gray-500 w-[4%] text-[14px]">OR</p>
-          <div class="w-[47%] h-[2px] bg-[#c5c5c5]"></div>
-        </div>
-
-        <p class="mx-auto cursor-pointer mt-[18px] text-gray-500 font-medium">
-          Already Have An Account?
-          <span @click="navigateToSignIn" class="text-rose-700 ml-[8px] underline">Sign In</span>
-        </p>
-      </div>
+  <main ref="pageRef" class="auth-page">
+    <div class="auth-grid">
+      <AuthPanel data-animate eyebrow="Join StaySuite" title="Create your account" lead="Stay, host, explore. Your next adventure starts here.">
+        <p class="auth-switch">Stay, Host, Explore.</p>
+      </AuthPanel>
+      <section data-animate class="auth-card" aria-label="Create your account">
+        <NuxtLink to="/" class="auth-logo">
+          <img src="/logo.webp" alt="StaySuite" width="34" height="31" />
+          <span>StaySuite</span>
+        </NuxtLink>
+        <SignUpForm />
+      </section>
     </div>
   </main>
 </template>
+
 <script setup>
-import { ref } from 'vue'
-import { useRouter } from 'vue-router'
-import axios from 'axios'
-import { useAuthStore } from '@/store/auth'
+import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { gsap } from 'gsap'
+import AuthPanel from '~/components/auth/AuthPanel.vue'
+import SignUpForm from '~/components/auth/SignUpForm.vue'
 
-const router = useRouter()
-const { showToast } = useAuthStore()
+const pageRef = ref(null)
+let ctx
 
-const focusField = ref('')
-const loading = ref(false)
-const formData = ref({
-  fullName: '',
-  email: '',
-  password: '',
-  role: 'Guest',
+onMounted(() => {
+  window.scrollTo(0, 0)
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  ctx = gsap.context(() => {
+    gsap.from('[data-animate]', { y: 24, opacity: 0, duration: 0.6, ease: 'power2.out', stagger: 0.08 })
+  }, pageRef.value)
 })
 
-const handleFocus = (field) => {
-  focusField.value = field
-}
-
-const handleBlur = () => {
-  focusField.value = ''
-}
-
-const handleRoleChange = (role) => {
-  formData.value.role = role
-}
-
-const handleSubmit = async (e) => {
-  e.preventDefault()
-  try {
-    loading.value = true
-    await axios.post(
-      `${import.meta.env.VITE_REACT_APP_API_BASE_URL}/air-bnb/auth/register`,
-      formData.value
-    )
-    showToast('Registration successful! 😇')
-    router.push('/signIn')
-  } catch (error) {
-    loading.value = false
-    showToast('Registration failed! ' + (error.response?.data?.error || error.message))
-  }
-}
-
-const navigateToSignIn = () => {
-  router.push('/authentication/signIn')
-}
+onBeforeUnmount(() => ctx?.revert())
 </script>
+
+<style scoped>
+.auth-page {
+  min-height: 100vh;
+  padding: 96px 16px 32px;
+  background: var(--paper);
+  font-family: var(--font);
+  color: var(--ink);
+  display: flex;
+}
+.auth-grid {
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  gap: 16px;
+}
+.auth-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 32px 24px;
+}
+.auth-logo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 20px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+}
+.auth-switch {
+  margin-top: 16px;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.9);
+}
+@media (min-width: 768px) {
+  .auth-page { padding-top: 104px; }
+  .auth-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: 620px; }
+  .auth-card { padding: 40px; }
+}
+.auth-page {
+  --brand: #be123c;
+  --brand-deep: #881337;
+  --lime: #fb7185;
+  --brand-gradient: linear-gradient(135deg, #881337 0%, #be123c 48%, #fb7185 100%);
+}
+</style>

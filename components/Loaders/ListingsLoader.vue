@@ -6,8 +6,8 @@
       class="rounded-[16px] bg-white border border-rose-100 shadow-md overflow-hidden"
     >
       <!-- Image Skeleton -->
-      <div class="h-[260px] sm:h-[240px] lg:h-[200px] xl:h-[220px] bg-gradient-to-r from-gray-200 via-gray-100 to-gray-200 animate-pulse relative overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent animate-shimmer"></div>
+      <div class="h-[260px] sm:h-[240px] lg:h-[200px] xl:h-[220px] bg-linear-to-r from-gray-200 via-gray-100 to-gray-200 animate-pulse relative overflow-hidden">
+        <div class="absolute inset-0 bg-linear-to-r from-transparent via-white/40 to-transparent animate-shimmer"></div>
       </div>
 
       <!-- Content Skeleton -->
@@ -15,23 +15,23 @@
         
         <!-- Property Type & Category Row -->
         <div class="flex items-center justify-between gap-2">
-          <div class="h-[16px] bg-gradient-to-r from-gray-200 via-gray-100 to-gray-200 rounded-full w-[80px] animate-pulse"></div>
-          <div class="h-[20px] bg-gradient-to-r from-rose-100 via-rose-50 to-rose-100 rounded-full w-[70px] animate-pulse border border-rose-200"></div>
+          <div class="h-[16px] bg-linear-to-r from-gray-200 via-gray-100 to-gray-200 rounded-full w-[80px] animate-pulse"></div>
+          <div class="h-[20px] bg-linear-to-r from-rose-100 via-rose-50 to-rose-100 rounded-full w-[70px] animate-pulse border border-rose-200"></div>
         </div>
 
         <!-- Title Lines -->
         <div class="space-y-[6px]">
-          <div class="h-[14px] bg-gradient-to-r from-gray-200 via-gray-100 to-gray-200 rounded w-[95%] animate-pulse"></div>
-          <div class="h-[14px] bg-gradient-to-r from-gray-200 via-gray-100 to-gray-200 rounded w-[80%] animate-pulse"></div>
+          <div class="h-[14px] bg-linear-to-r from-gray-200 via-gray-100 to-gray-200 rounded-sm w-[95%] animate-pulse"></div>
+          <div class="h-[14px] bg-linear-to-r from-gray-200 via-gray-100 to-gray-200 rounded-sm w-[80%] animate-pulse"></div>
         </div>
 
         <!-- Location Line -->
-        <div class="h-[14px] bg-gradient-to-r from-gray-200 via-gray-100 to-gray-200 rounded w-[85%] animate-pulse"></div>
+        <div class="h-[14px] bg-linear-to-r from-gray-200 via-gray-100 to-gray-200 rounded-sm w-[85%] animate-pulse"></div>
 
         <!-- Price Row -->
         <div class="flex items-center justify-between pt-[6px] border-t border-rose-100">
-          <div class="h-[18px] bg-gradient-to-r from-gray-200 via-gray-100 to-gray-200 rounded w-[50px] animate-pulse"></div>
-          <div class="h-[14px] bg-gradient-to-r from-gray-200 via-gray-100 to-gray-200 rounded-full w-[16px] animate-pulse"></div>
+          <div class="h-[18px] bg-linear-to-r from-gray-200 via-gray-100 to-gray-200 rounded-sm w-[50px] animate-pulse"></div>
+          <div class="h-[14px] bg-linear-to-r from-gray-200 via-gray-100 to-gray-200 rounded-full w-[16px] animate-pulse"></div>
         </div>
       </div>
     </div>

@@ -32,7 +32,7 @@
       </button>
       <button
         @click="setCurrentStep(5)"
-        class="bg-gradient-to-r from-rose-600 to-rose-900 text-white ml-auto mt-[8px] px-[25px] py-[5px] rounded-lg"
+        class="bg-linear-to-r from-rose-600 to-rose-900 text-white ml-auto mt-[8px] px-[25px] py-[5px] rounded-lg"
       >
         Next
       </button>

@@ -7,7 +7,7 @@
         name="address.street"
         v-model="formData.address.street"
         @input="handleChange"
-        class="w-full py-2 border-b border-gray-400 focus:outline-none mb-4"
+        class="w-full py-2 border-b border-gray-400 focus:outline-hidden mb-4"
       />
       <label>Suburb</label>
       <input
@@ -15,7 +15,7 @@
         name="address.suburb"
         v-model="formData.address.suburb"
         @input="handleChange"
-        class="w-full py-2 border-b border-gray-400 focus:outline-none mb-4"
+        class="w-full py-2 border-b border-gray-400 focus:outline-hidden mb-4"
       />
       <label>Country</label>
       <input
@@ -23,7 +23,7 @@
         name="address.country"
         v-model="formData.address.country"
         @input="handleChange"
-        class="w-full py-2 border-b border-gray-400 focus:outline-none mb-4"
+        class="w-full py-2 border-b border-gray-400 focus:outline-hidden mb-4"
       />
       <button
         @click="setCurrentStep(2)"
@@ -33,7 +33,7 @@
       </button>
       <button
         @click="setCurrentStep(4)"
-        class="bg-gradient-to-r from-rose-600 to-rose-900 text-white ml-auto mt-[8px] px-[25px] py-[5px] rounded-lg"
+        class="bg-linear-to-r from-rose-600 to-rose-900 text-white ml-auto mt-[8px] px-[25px] py-[5px] rounded-lg"
       >
         Next
       </button>

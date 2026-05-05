@@ -10,7 +10,7 @@
 
         </div>
         <div
-        class="absolute top-0 right-0 h-full w-[90px] bg-gradient-to-l from-white via-white/30 to-transparent pointer-events-none" />
+        class="absolute top-0 right-0 h-full w-[90px] bg-linear-to-l from-white via-white/30 to-transparent pointer-events-none" />
     </div>
 
 </template>

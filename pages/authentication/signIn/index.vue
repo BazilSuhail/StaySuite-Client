@@ -1,119 +1,86 @@
 <template>
-  <main class="h-screen w-full md:pt-[75px] flex justify-center items-center bg-gray-100">
-    <div class="flex flex-col w-[90%] md:w-[500px] md:scale-[1] scale-[0.9]">
-      <div class="scale-[1.2]  mb-[15px] flex mx-auto">
-        <img src="/logo.webp" alt="Connection Failed" class="w-[34px] h-[31px] mt-[4px]" />
-        <div class="text-rose-600 ml-[4px] md:text-[25px] text-[25px] font-[700]">
-          Stay<span class="text-red-400">Suite</span>
-        </div>
-      </div>
-      <p class="text-[15px] mb-[15px] text-center mt-[8px] text-gray-500 font-[400]">
-        Stay, Host, Explore !! Your Next Adventure Starts Here.
-      </p>
-
-      <div class="py-[35px] px-[25px] flex flex-col bg-white rounded-xl">
-        <form @submit.prevent="handleSubmit" class="lg:px-[15px]">
-          <div class="relative mt-4 mb-6 flex items-center">
-            <div class="bg-rose-700 mr-2 rounded-full flex items-center justify-center w-[40px] h-[40px]">
-              <Icon name="bi:envelope" class="text-gray-50 text-[22px]" />
-            </div>
-            <div class="flex-1">
-              <label for="email" :class="[
-                'absolute left-12 text-gray-900 font-[600] text-[16px] transition-all duration-300',
-                focusField === 'email' || formData.email ? '-top-5 text-sm' : 'top-2'
-              ]">
-                Email
-              </label>
-              <input type="email" id="email" name="email" v-model="formData.email" @focus="handleFocus('email')"
-                @blur="handleBlur"
-                class="w-full py-3 bg-transparent text-gray-700 border-b-[2px] border-rose-800 focus:outline-none"
-                required />
-            </div>
-          </div>
-
-          <div class="relative mt-4 mb-6 flex items-center">
-            <div class="bg-rose-700 mr-2 rounded-full flex items-center justify-center w-[40px] h-[40px]">
-              <Icon name="bi:lock" class="text-gray-50 text-[22px]" />
-            </div>
-            <div class="flex-1">
-              <label for="password" :class="[
-                'absolute left-12 text-gray-900 font-[600] text-[16px] transition-all duration-300',
-                focusField === 'password' || formData.password ? '-top-5 text-sm' : 'top-2'
-              ]">
-                Password
-              </label>
-              <input type="password" id="password" name="password" v-model="formData.password"
-                @focus="handleFocus('password')" @blur="handleBlur"
-                class="w-full py-3 bg-transparent text-gray-700 border-b-[2px] border-rose-800 focus:outline-none"
-                required />
-            </div>
-          </div>
-
-          <button type="submit"
-            class="hover:text-blue-100 hover:bg-blue-950 w-full my-[15px] bg-gradient-to-r from-pink-800 via-rose-700 to-pink-800 rounded-lg text-white font-[500] py-[12px] transition duration-300">
-            Sign In
-          </button>
-        </form>
-
-        <div class="w-full flex px-[12px] md:px-[19px] items-center space-x-2">
-          <div class="w-[47%] h-[2px] bg-[#c5c5c5]"></div>
-          <p class="text-gray-500 w-[4%] text-[14px]">OR</p>
-          <div class="w-[47%] h-[2px] bg-[#c5c5c5]"></div>
-        </div>
-
-        <p class="mx-auto cursor-pointer mt-[18px] text-gray-500 font-medium">
-          Don't Have An Account?
-          <span @click="navigateToSignUp" class="text-rose-700 ml-[8px] underline">Sign Up</span>
-        </p>
-      </div>
+  <main ref="pageRef" class="auth-page">
+    <div class="auth-grid">
+      <AuthPanel data-animate eyebrow="Welcome back" title="Welcome back" lead="Sign in to pick up your trips, saved stays and bookings.">
+        <p class="auth-switch">Stay, Host, Explore.</p>
+      </AuthPanel>
+      <section data-animate class="auth-card" aria-label="Welcome back">
+        <NuxtLink to="/" class="auth-logo">
+          <img src="/logo.webp" alt="StaySuite" width="34" height="31" />
+          <span>StaySuite</span>
+        </NuxtLink>
+        <SignInForm />
+      </section>
     </div>
   </main>
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue';
-import { useRouter } from 'vue-router';
-import axios from 'axios';
-import { useAuthStore } from '@/store/auth';
+import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { gsap } from 'gsap'
+import AuthPanel from '~/components/auth/AuthPanel.vue'
+import SignInForm from '~/components/auth/SignInForm.vue'
 
-const { login, showToast } = useAuthStore();
-const router = useRouter();
-
-const focusField = ref('');
-const formData = ref({ email: 'bazil@gmail.com', password: '112233' });
-const loading = ref(false);
+const pageRef = ref(null)
+let ctx
 
 onMounted(() => {
-  window.scrollTo(0, 0);
-});
+  window.scrollTo(0, 0)
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  ctx = gsap.context(() => {
+    gsap.from('[data-animate]', { y: 24, opacity: 0, duration: 0.6, ease: 'power2.out', stagger: 0.08 })
+  }, pageRef.value)
+})
 
-const handleFocus = (field) => {
-  focusField.value = field;
-};
-
-const handleBlur = () => {
-  focusField.value = '';
-};
-
-const handleSubmit = async (e) => {
-  e.preventDefault();
-  loading.value = true;
-  try {
-    const response = await axios.post(
-      `${import.meta.env.VITE_REACT_APP_API_BASE_URL}/air-bnb/auth/login`,
-      formData.value
-    );
-
-    login(response.data.token);
-    showToast('Login successful! Navigating to profile.');
-    router.push('/authentication/profile');
-  } catch (error) {
-    loading.value = false;
-    showToast('Login failed, No Account Found 😢');
-  }
-};
-
-const navigateToSignUp = () => {
-  router.push('/authentication/signUp');
-};
+onBeforeUnmount(() => ctx?.revert())
 </script>
+
+<style scoped>
+.auth-page {
+  min-height: 100vh;
+  padding: 96px 16px 32px;
+  background: var(--paper);
+  font-family: var(--font);
+  color: var(--ink);
+  display: flex;
+}
+.auth-grid {
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  gap: 16px;
+}
+.auth-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 32px 24px;
+}
+.auth-logo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 20px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+}
+.auth-switch {
+  margin-top: 16px;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.9);
+}
+@media (min-width: 768px) {
+  .auth-page { padding-top: 104px; }
+  .auth-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: 620px; }
+  .auth-card { padding: 40px; }
+}
+.auth-page {
+  --brand: #be123c;
+  --brand-deep: #881337;
+  --lime: #fb7185;
+  --brand-gradient: linear-gradient(135deg, #881337 0%, #be123c 48%, #fb7185 100%);
+}
+</style>

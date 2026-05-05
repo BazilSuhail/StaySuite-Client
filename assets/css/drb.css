@@ -1,0 +1,337 @@
+/* DrBeen home page styles, imported by global.css (needs Tailwind's @theme/@utility scope). */
+/* ---------- Breakpoint variants (same conditions as the original @media blocks; ORDER MATTERS) ---------- */
+@custom-variant short {
+    @media (width >= 821px) and (height <= 760px) {
+        @slot;
+    }
+}
+@custom-variant mob {
+    @media (width <= 820px), (height <= 560px) and (orientation: landscape) {
+        @slot;
+    }
+}
+@custom-variant mobred {
+    @media (width <= 820px),
+        (height <= 560px) and (orientation: landscape),
+        (prefers-reduced-motion: reduce) {
+        @slot;
+    }
+}
+@custom-variant tab {
+    @media (width >= 600px) and (width <= 820px),
+        (width >= 600px) and (height <= 560px) and (orientation: landscape) {
+        @slot;
+    }
+}
+@custom-variant widered {
+    @media (width >= 821px) and (prefers-reduced-motion: reduce) {
+        @slot;
+    }
+}
+@custom-variant tabw {
+    @media (width >= 600px) and (width <= 820px) {
+        @slot;
+    }
+}
+@custom-variant phone {
+    @media (width <= 480px) {
+        @slot;
+    }
+}
+
+/* ---------- Theme colours (use as bg-paper, text-ink, border-line, ...) ---------- */
+@theme {
+    --color-paper: var(--paper);
+    --color-card: var(--card);
+    --color-ph: var(--ph);
+    --color-line: var(--line);
+    --color-ink: var(--ink);
+    --color-dim: var(--dim);
+    --color-dark: var(--dark);
+    --color-on-dark: var(--on-dark);
+    --color-on-dark-dim: var(--on-dark-dim);
+    --color-lime: var(--lime);
+    --color-lime-soft: var(--lime-soft);
+    --color-grey-soft: var(--grey-soft);
+    --color-word: var(--word);
+}
+
+@layer base {
+    /* Tokens already live in assets/css/theme.css (:root); only these two are new. */
+    .drb {
+        --frame: clamp(8px, 0.4rem + 0.5vw, 14px);
+        --nav-h: 1rem;
+        background: var(--paper);
+        color: var(--ink);
+        font: 400 var(--fs-md) / 1.5 var(--font);
+        -webkit-font-smoothing: antialiased;
+        overflow-x: clip;
+    }
+    .drb *,
+    .drb :before,
+    .drb :after {
+        box-sizing: border-box;
+    }
+    .drb * {
+        margin: 0;
+    }
+    .drb img,
+    .drb video {
+        max-width: 100%;
+        display: block;
+    }
+    .drb img {
+        height: auto;
+    }
+    .drb a {
+        color: inherit;
+        text-decoration: none;
+    }
+    .drb button {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        background: 0 0;
+        border: 0;
+        padding: 0;
+    }
+    .drb ul {
+        padding: 0;
+        list-style: none;
+    }
+    .drb figure {
+        margin: 0;
+    }
+    .drb :focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 3px;
+        border-radius: 7px;
+    }
+    .drb .how :focus-visible,
+    .drb .map :focus-visible {
+        outline-color: var(--lime);
+    }
+    .drb img.is-missing,
+    .drb video.is-missing {
+        visibility: hidden;
+    }
+
+    /* Entrance states: hidden until the app marks <html> as ready. */
+    html.js:not(.ready) .drb [data-in],
+    html.js:not(.ready) .drb [data-hcard],
+    html.js:not(.ready) .drb .ptag span,
+    html.js:not(.ready) .drb .hero-title .line > span {
+        opacity: 0;
+    }
+}
+
+/* global.css forces Poppins on every element (unlayered), so beat it here. */
+.drb,
+.drb * {
+    font-family: var(--font);
+}
+
+/* ---------- Fonts: Questrial from Google Fonts (loaded by the @import at the top) ---------- */
+
+/* ---------- Keyframes ---------- */
+@keyframes ring {
+    0% {
+        opacity: 0.55;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: scale(3.4);
+    }
+}
+@keyframes sheet-up {
+    from {
+        transform: translateY(100%);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+@keyframes veil-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* ---------- Range input pseudo-elements (cannot be expressed as element utilities) ---------- */
+@layer components {
+    .drb .range::-webkit-slider-runnable-track {
+        background: linear-gradient(
+            to right,
+            var(--ink) var(--p),
+            #00000021 var(--p)
+        );
+        border-radius: 119px;
+        height: 6px;
+    }
+    .drb .range::-webkit-slider-thumb {
+        appearance: none;
+        border: 7px solid var(--ink);
+        background: var(--lime);
+        width: 28px;
+        height: 28px;
+        transition: scale 0.2s var(--ease);
+        border-radius: 50%;
+        margin-top: -11px;
+        box-shadow: 0 2px 10px #00000038;
+    }
+    .drb .range:active::-webkit-slider-thumb {
+        scale: 1.15;
+    }
+    .drb .range:focus-visible::-webkit-slider-thumb {
+        outline: 2px solid var(--ink);
+        outline-offset: 3px;
+    }
+    .drb .range::-moz-range-track {
+        background: #00000021;
+        border-radius: 119px;
+        height: 6px;
+    }
+    .drb .range::-moz-range-progress {
+        background: var(--ink);
+        border-radius: 119px;
+        height: 6px;
+    }
+    .drb .range::-moz-range-thumb {
+        border: 7px solid var(--ink);
+        background: var(--lime);
+        border-radius: 50%;
+        width: 14px;
+        height: 14px;
+        box-shadow: 0 2px 10px #00000038;
+    }
+    .drb .range:focus-visible::-moz-range-thumb {
+        outline: 2px solid var(--ink);
+        outline-offset: 3px;
+    }
+}
+
+/* ---------- Shared component utilities ---------- */
+@utility wrap {
+    width: min(100% - 2 * var(--gutter), var(--max));
+    margin-inline: auto;
+}
+
+@utility h2 {
+    font-size: var(--fs-h2);
+    letter-spacing: -0.035em;
+    font-weight: 500;
+    line-height: 1;
+}
+
+@utility btn {
+    height: 50px;
+    font-size: var(--fs-sm);
+    white-space: nowrap;
+    border-radius: 14px;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 0 26px;
+    font-weight: 500;
+    transition:
+        background-color 0.25s,
+        color 0.25s;
+    display: inline-flex;
+    & svg {
+        transition: translate 0.25s var(--ease);
+    }
+    &:hover svg {
+        translate: 3px;
+    }
+}
+@utility btn-sm {
+    border-radius: 12px;
+    height: 40px;
+    padding: 0 18px;
+    font-size: 0.9375rem;
+}
+@utility btn-dark {
+    background: var(--ink);
+    color: var(--paper);
+    &:hover {
+        background: #333331;
+    }
+}
+@utility btn-light {
+    color: var(--ink);
+    background: #fffffff0;
+    &:hover {
+        background: var(--lime);
+    }
+}
+@utility btn-lime {
+    background: var(--lime);
+    color: var(--ink);
+    align-self: flex-start;
+    &:hover {
+        background: #4fcbee;
+    }
+}
+
+@utility chip {
+    white-space: nowrap;
+    border-radius: 999px;
+    align-items: center;
+    gap: 8px;
+    height: 34px;
+    padding: 0 14px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    display: inline-flex;
+    &:has(.chip-ic:last-child) {
+        padding-right: 5px;
+    }
+}
+@utility chip-lime {
+    background: var(--lime);
+    color: var(--ink);
+}
+@utility chip-dark {
+    background: var(--ink);
+    color: var(--on-dark);
+}
+@utility chip-glass {
+    color: var(--on-dark);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    background: #1414149e;
+}
+@utility chip-ic {
+    background: var(--card);
+    border-radius: 50%;
+    place-items: center;
+    width: 25px;
+    height: 25px;
+    display: grid;
+}
+
+@utility round {
+    border: 1px solid var(--line);
+    background: var(--card);
+    border-radius: 50%;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    transition:
+        background-color 0.25s,
+        border-color 0.25s,
+        opacity 0.25s;
+    display: grid;
+    &:hover:not(:disabled) {
+        border-color: var(--lime);
+        background: var(--lime);
+    }
+    &:disabled {
+        opacity: 0.35;
+        cursor: default;
+    }
+}

@@ -1,5 +1,5 @@
 <template>
-    <div class="min-h-screen mt-[75px] md:mt-[85px] bg-gradient-to-br from-white via-rose-50/30 to-pink-50/40">
+    <div class="min-h-screen mt-[75px] md:mt-[85px] bg-linear-to-br from-white via-rose-50/30 to-pink-50/40">
         <!-- Header Section -->
         <div v-if="results.length > 0" class="px-4 xl:px-[75px] py-[20px] border-b border-rose-100">
             <div class="flex items-center gap-2">
@@ -17,7 +17,7 @@
             class="mt-[100px] mb-[100px] w-full flex flex-col justify-center items-center"
         >
             <div class="mb-[30px]">
-                <div class="w-[100px] h-[100px] rounded-full bg-gradient-to-br from-rose-100 to-pink-100 flex items-center justify-center mx-auto mb-[20px] shadow-lg">
+                <div class="w-[100px] h-[100px] rounded-full bg-linear-to-br from-rose-100 to-pink-100 flex items-center justify-center mx-auto mb-[20px] shadow-lg">
                     <Icon name="fa6-solid:filter" class="text-rose-600 text-[48px]" />
                 </div>
             </div>
@@ -27,7 +27,7 @@
             </p>
             <router-link
                 to="/listing/search-listing"
-                class="bg-gradient-to-r from-rose-600 to-rose-700 hover:from-rose-700 hover:to-red-700 text-white font-[600] px-[24px] py-[12px] rounded-full transition-all duration-300 shadow-lg hover:shadow-xl flex items-center gap-2"
+                class="bg-linear-to-r from-rose-600 to-rose-700 hover:from-rose-700 hover:to-red-700 text-white font-[600] px-[24px] py-[12px] rounded-full transition-all duration-300 shadow-lg hover:shadow-xl flex items-center gap-2"
             >
                 <Icon name="fa6-solid:arrow-left" class="text-[14px]" />
                 Back to Listings
@@ -55,17 +55,17 @@
                     />
                     
                     <!-- Gradient Overlay -->
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <div class="absolute inset-0 bg-linear-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
 
                     <!-- Favorite Button -->
                     <button 
                         @click.stop="toggleFavorite(listing._id)"
-                        class="absolute top-3 right-3 w-[36px] h-[36px] rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center hover:bg-white hover:scale-110 transition-all duration-200 shadow-lg">
+                        class="absolute top-3 right-3 w-[36px] h-[36px] rounded-full bg-white/90 backdrop-blur-xs flex items-center justify-center hover:bg-white hover:scale-110 transition-all duration-200 shadow-lg">
                         <Icon name="fa6-solid:heart" class="text-[16px]" :class="isFavored(listing._id) ? 'text-rose-600' : 'text-gray-400'" />
                     </button>
 
                     <!-- Rating Badge -->
-                    <div v-if="listing.rating > 0" class="absolute bottom-3 left-3 bg-white/95 backdrop-blur-sm px-[10px] py-[5px] rounded-full flex items-center gap-1 shadow-lg">
+                    <div v-if="listing.rating > 0" class="absolute bottom-3 left-3 bg-white/95 backdrop-blur-xs px-[10px] py-[5px] rounded-full flex items-center gap-1 shadow-lg">
                         <Icon name="fa-solid:star" class="text-yellow-400 text-[13px]" />
                         <span class="text-[12px] font-[700] text-gray-900">{{ listing.rating }}</span>
                     </div>
@@ -81,7 +81,7 @@
                                 <Icon name="fa6-solid:door-open" class="text-[12px]" />
                                 {{ listing.property_type || listing.type }}
                             </p>
-                            <div class="bg-gradient-to-r from-rose-600/10 to-rose-700/10 text-rose-700 px-[8px] py-[3px] rounded-full text-[10px] font-[700] flex items-center gap-1 border border-rose-200">
+                            <div class="bg-linear-to-r from-rose-600/10 to-rose-700/10 text-rose-700 px-[8px] py-[3px] rounded-full text-[10px] font-[700] flex items-center gap-1 border border-rose-200">
                                 <Icon name="fa6-solid:tag" class="text-[11px]" />
                                 {{ listing.category.substring(0, 8) }}
                             </div>
@@ -93,7 +93,7 @@
 
                         <!-- Location -->
                         <p class="text-gray-600 text-[12px] font-[500] flex items-center gap-1">
-                            <Icon name="fa6-solid:location-dot" class="text-rose-500 text-[11px] flex-shrink-0" />
+                            <Icon name="fa6-solid:location-dot" class="text-rose-500 text-[11px] shrink-0" />
                             <span class="truncate">{{ listing.address.suburb }}, {{ listing.address.country }}</span>
                         </p>
                     </div>

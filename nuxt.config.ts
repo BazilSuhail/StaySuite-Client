@@ -9,12 +9,12 @@ export default defineNuxtConfig({
   devtools: { enabled: false },
   css: [
     '@/assets/global.css',
+    '@/assets/css/theme.css',
   ],
   
   postcss: {
     plugins: {
-      tailwindcss: {},
-      autoprefixer: {},
+      '@tailwindcss/postcss': {},
     },
   },
   plugins: [

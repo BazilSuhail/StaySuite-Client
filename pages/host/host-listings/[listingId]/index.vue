@@ -6,7 +6,7 @@
   </div>
 
   <div v-else class="bg-gray-50 flex px-4 flex-col justify-center pt-[110px] xl:px-[250px] min-h-screen items-center">
-    <div class="p-6 w-full bg-white border rounded-lg shadow-md">
+    <div class="p-6 w-full bg-white border border-gray-200 rounded-lg shadow-md">
       <h3 class="text-[20px] lg:text-[24px] mb-[8px] text-rose-600 font-[700] text-center">
         Edit Property Details Listing
       </h3>
@@ -20,7 +20,7 @@
               Name
             </label>
             <input type="text" v-model="formData.name" required
-              class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              class="w-full p-2 border border-gray-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-blue-500" />
           </div>
           <div>
             <label class="text-gray-600 mb-1 flex items-center">
@@ -28,7 +28,7 @@
               Summary
             </label>
             <textarea v-model="formData.summary" required
-              class="w-full h-[120px] p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+              class="w-full h-[120px] p-2 border border-gray-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-blue-500"></textarea>
           </div>
           <div>
             <label class="text-gray-600 mb-1 flex items-center">
@@ -36,7 +36,7 @@
               Property Type
             </label>
             <input type="text" v-model="formData.property_type" required
-              class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              class="w-full p-2 border border-gray-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-blue-500" />
           </div>
         </div>
 
@@ -48,7 +48,7 @@
               Category
             </label>
             <div @click="isModalOpen = true"
-              class="mt-[8px] mb-[27px] bg-gradient-to-r text-[14px] text-center w-[95px] from-rose-600 to-rose-900 text-white py-[3px] rounded-[28px]">
+              class="mt-[8px] mb-[27px] bg-linear-to-r text-[14px] text-center w-[95px] from-rose-600 to-rose-900 text-white py-[3px] rounded-[28px]">
               {{ formData.category || "Select a category" }}
             </div>
           </div>
@@ -58,7 +58,7 @@
               Price
             </label>
             <input type="number" v-model="formData.price" required
-              class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              class="w-full p-2 border border-gray-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-blue-500" />
           </div>
           <div>
             <label class="text-gray-600 mb-1 flex items-center">
@@ -66,7 +66,7 @@
               Bedrooms
             </label>
             <input type="number" v-model="formData.bedrooms" required
-              class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              class="w-full p-2 border border-gray-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-blue-500" />
           </div>
           <div>
             <label class="text-gray-600 mb-1 flex items-center">
@@ -74,7 +74,7 @@
               Bathrooms
             </label>
             <input type="number" v-model="formData.bathrooms" required
-              class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              class="w-full p-2 border border-gray-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-blue-500" />
           </div>
         </div>
 
@@ -86,7 +86,7 @@
               Max Accommodation
             </label>
             <input type="text" v-model="formData.maxGuests" required
-              class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              class="w-full p-2 border border-gray-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-blue-500" />
           </div>
           <div>
             <label class="text-gray-600 mb-1 flex items-center">
@@ -94,7 +94,7 @@
               Street
             </label>
             <input type="text" v-model="formData.address.street" required
-              class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              class="w-full p-2 border border-gray-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-blue-500" />
           </div>
           <div>
             <label class="text-gray-600 mb-1 flex items-center">
@@ -102,7 +102,7 @@
               Suburb
             </label>
             <input type="text" v-model="formData.address.suburb" required
-              class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              class="w-full p-2 border border-gray-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-blue-500" />
           </div>
           <div>
             <label class="text-gray-600 mb-1 flex items-center">
@@ -110,7 +110,7 @@
               Country
             </label>
             <input type="text" v-model="formData.address.country" required
-              class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              class="w-full p-2 border border-gray-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-blue-500" />
           </div>
         </div>
 
@@ -122,7 +122,7 @@
           </label>
           <div v-for="(amenity, index) in formData.amenities" :key="index" class="flex items-center space-x-2 mb-2">
             <input type="text" v-model="formData.amenities[index]"
-              class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              class="w-full p-2 border border-gray-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-blue-500" />
             <button @click="removeAmenity(index)" type="button" class="text-red-500 hover:text-red-700">
               <Icon name="ic:baseline-delete-outline" />
             </button>
@@ -142,7 +142,7 @@
               Place Picture URL
             </label>
             <input type="text" v-model="formData.images.placePicture"
-              class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              class="w-full p-2 border border-gray-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-blue-500" />
           </div>
 
           <!-- Cover Picture URL -->
@@ -152,7 +152,7 @@
               Cover Picture URL
             </label>
             <input type="text" v-model="formData.images.coverPicture"
-              class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              class="w-full p-2 border border-gray-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-blue-500" />
           </div>
 
           <!-- Additional Pictures -->
@@ -163,7 +163,7 @@
           </label>
           <div v-for="(url, index) in formData.images.additionalPictures" :key="index" class="space-y-2">
             <input type="text" v-model="formData.images.additionalPictures[index]" placeholder="Enter image URL"
-              class="w-full p-2 border rounded placeholder:text-[14px]" />
+              class="w-full p-2 border border-gray-200 rounded-sm placeholder:text-[14px]" />
           </div>
 
 

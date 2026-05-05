@@ -7,15 +7,15 @@
       <div class="grid w-full overflow-hidden gap-[6px] grid-cols-5 rounded-[25px]">
         <!-- Main image placeholder -->
         <div class="col-span-5 h-[250px] sm:h-[350px] md:h-[430px] md:col-span-3">
-          <div class="col-span-2 h-full animate-pulse-fast bg-gray-200 rounded "></div>
+          <div class="col-span-2 h-full animate-pulse-fast bg-gray-200 rounded-sm "></div>
         </div>
   
         <!-- Thumbnail grid placeholders (hidden on mobile) -->
         <div class="hidden h-[430px] col-span-2 md:grid grid-cols-2 grid-rows-2 gap-[6px]">
-          <div class="bg-gray-200 rounded animate-pulse-fast"></div>
-          <div class="bg-gray-200 rounded animate-pulse-fast"></div>
-          <div class="bg-gray-200 rounded animate-pulse-fast"></div>
-          <div class="bg-gray-200 rounded animate-pulse-fast"></div>
+          <div class="bg-gray-200 rounded-sm animate-pulse-fast"></div>
+          <div class="bg-gray-200 rounded-sm animate-pulse-fast"></div>
+          <div class="bg-gray-200 rounded-sm animate-pulse-fast"></div>
+          <div class="bg-gray-200 rounded-sm animate-pulse-fast"></div>
         </div>
       </div>
   
@@ -26,13 +26,13 @@
       <div class="w-full mt-[18px] grid lg:grid-cols-2">
         <!-- Left column (text placeholders) -->
         <div class="w-full lg:order-1 order-2 space-y-2">
-          <div class="h-[35px] animate-pulse-fast  bg-gray-200 rounded lg:w-[90%] lg:ml-[45px]"></div>
-          <div class="h-[35px] animate-pulse-fast  bg-gray-200 rounded lg:w-[90%] lg:ml-[45px]"></div>
-          <div class="h-[35px] animate-pulse-fast  bg-gray-200 rounded lg:w-[90%] lg:ml-[45px]"></div>
-          <div class="h-[35px] animate-pulse-fast  bg-gray-200 rounded lg:w-[90%] lg:ml-[45px]"></div>
-          <div class="h-[35px] animate-pulse-fast  bg-gray-200 rounded lg:w-[90%] lg:ml-[45px]"></div>
-          <div class="h-[35px] animate-pulse-fast  bg-gray-200 rounded lg:w-[90%] lg:ml-[45px]"></div>
-          <div class="h-[35px] animate-pulse-fast  bg-gray-200 rounded lg:w-[90%] lg:ml-[45px]"></div>
+          <div class="h-[35px] animate-pulse-fast  bg-gray-200 rounded-sm lg:w-[90%] lg:ml-[45px]"></div>
+          <div class="h-[35px] animate-pulse-fast  bg-gray-200 rounded-sm lg:w-[90%] lg:ml-[45px]"></div>
+          <div class="h-[35px] animate-pulse-fast  bg-gray-200 rounded-sm lg:w-[90%] lg:ml-[45px]"></div>
+          <div class="h-[35px] animate-pulse-fast  bg-gray-200 rounded-sm lg:w-[90%] lg:ml-[45px]"></div>
+          <div class="h-[35px] animate-pulse-fast  bg-gray-200 rounded-sm lg:w-[90%] lg:ml-[45px]"></div>
+          <div class="h-[35px] animate-pulse-fast  bg-gray-200 rounded-sm lg:w-[90%] lg:ml-[45px]"></div>
+          <div class="h-[35px] animate-pulse-fast  bg-gray-200 rounded-sm lg:w-[90%] lg:ml-[45px]"></div>
         </div>
   
         <!-- Right column (large placeholder) -->
