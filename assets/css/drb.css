@@ -273,7 +273,7 @@
     color: var(--ink);
     align-self: flex-start;
     &:hover {
-        background: #4fcbee;
+        background: var(--lime-hover, #4fcbee);
     }
 }
 

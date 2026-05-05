@@ -1,5 +1,5 @@
 <template>
-  <section class="band relative pb-[clamp(16px,2vw,28px)] lg:max-w-300 lg:mx-auto" aria-label="StaySuite" data-band>
+  <section class="band relative pb-[clamp(16px,2vw,28px)] lg:w-[90vw] lg:mx-auto" aria-label="StaySuite" data-band>
     <div class="band-marq flex items-center absolute inset-x-0 top-0 bottom-[clamp(16px,2vw,28px)] overflow-hidden" aria-hidden="true">
       <div class="band-track flex flex-none" data-marquee>
         <span v-for="n in 16" :key="n" :class="marqueeSpan">StaySuite</span>

@@ -14,7 +14,7 @@ const CHIP_GLASS_POS = 'chip chip-glass mpanel-chip z-[2] absolute [bottom:18px]
 </script>
 
 <template>
-  <section class="save wrap [padding-block:var(--sec)_calc(var(--sec)*.7)] lg:max-w-300 lg:mx-auto" id="save" aria-labelledby="save-title">
+  <section class="save wrap [padding-block:var(--sec)_calc(var(--sec)*.7)] lg:w-[90vw] lg:mx-auto" id="save" aria-labelledby="save-title">
     <div class="save-in" data-save>
       <div class="save-head text-center">
         <h2 class="h2" id="save-title" data-rise>How StaySuite works</h2>

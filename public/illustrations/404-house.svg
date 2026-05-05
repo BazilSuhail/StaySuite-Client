@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="A lost house with a question mark">
+  <circle cx="200" cy="150" r="130" fill="#e2e8f0"/>
+  <ellipse cx="200" cy="246" rx="120" ry="12" fill="#cbd5e1"/>
+  <circle cx="318" cy="66" r="16" fill="#fb7185"/>
+  <path d="M46 214 C 90 164, 112 252, 160 216" fill="none" stroke="#be123c" stroke-width="3" stroke-dasharray="6 8" stroke-linecap="round"/>
+  <rect x="136" y="128" width="128" height="104" rx="6" fill="#ffffff" stroke="#141414" stroke-width="4"/>
+  <path d="M118 136 L200 70 L282 136 Z" fill="#be123c" stroke="#141414" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="186" y="170" width="28" height="62" rx="4" fill="#881337"/>
+  <rect x="156" y="150" width="20" height="20" rx="3" fill="#fb7185" stroke="#141414" stroke-width="3"/>
+  <rect x="224" y="150" width="20" height="20" rx="3" fill="#fb7185" stroke="#141414" stroke-width="3"/>
+  <text x="72" y="104" font-family="Questrial, sans-serif" font-size="44" fill="#be123c">?</text>
+</svg>

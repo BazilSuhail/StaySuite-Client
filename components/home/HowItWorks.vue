@@ -1,6 +1,6 @@
 <template>
   <section
-    class="how [padding:0_var(--frame)] lg:max-w-300 lg:mx-auto"
+    class="how [padding:0_var(--frame)] lg:w-[90vw] lg:mx-auto"
     id="how"
     aria-labelledby="how-title"
   >

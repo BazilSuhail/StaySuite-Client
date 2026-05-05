@@ -1,8 +1,11 @@
 <script setup>
 import { useAuthStore } from '../store/auth';
 import Navbar from '../components/Navbar.vue';
-import { onMounted } from 'vue';
+import { computed, onMounted } from 'vue';
 import Footer from '../components/Footer.vue';
+
+const route = useRoute();
+const showChrome = computed(() => !['/authentication/signIn', '/authentication/signUp'].includes(route.path));
 
 const authStore = useAuthStore();
 
@@ -14,11 +17,11 @@ onMounted(() => {
 
 <template>
   <div>
-    <Navbar />
+    <Navbar v-if="showChrome" />
     <div>
       <slot />
     </div>
-    <Footer />
+    <Footer v-if="showChrome" />
 
   </div>
 </template>

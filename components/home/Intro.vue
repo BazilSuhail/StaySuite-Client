@@ -1,6 +1,6 @@
 <template>
   <section
-    class="intro wrap [padding-block:var(--sec)_calc(var(--sec)_*_.85)] lg:max-w-300 lg:mx-auto"
+    class="intro wrap [padding-block:var(--sec)_calc(var(--sec)_*_.85)] lg:w-[90vw] lg:mx-auto"
     aria-labelledby="intro-lead"
   >
     <p

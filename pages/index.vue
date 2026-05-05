@@ -52,6 +52,9 @@ useDrbMotion(root)
   --brand-deep: #881337;
   --lime: #fb7185;
   --lime-soft: #ffe4e6;
+  --lime-hover: #fda4af;
+  background: #f1f5f9;
+  display: flow-root; /* stops the hero's top margin collapsing out and leaving white above */
   --brand-gradient: linear-gradient(135deg, #881337 0%, #be123c 48%, #fb7185 100%);
 }
 </style>

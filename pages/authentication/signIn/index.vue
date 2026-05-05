@@ -81,6 +81,11 @@ onBeforeUnmount(() => ctx?.revert())
   --brand: #be123c;
   --brand-deep: #881337;
   --lime: #fb7185;
+  background: #f1f5f9;
   --brand-gradient: linear-gradient(135deg, #881337 0%, #be123c 48%, #fb7185 100%);
+}
+@media (min-width: 1024px) {
+  .auth-page { min-height: 100svh; padding: 24px 0; }
+  .auth-grid { width: 90vw; max-width: none; min-height: calc(100svh - 48px); }
 }
 </style>

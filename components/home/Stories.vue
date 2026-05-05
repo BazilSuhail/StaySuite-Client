@@ -1,5 +1,5 @@
 <template>
-  <section class="stories wrap pt-[var(--sec)] pb-[calc(var(--sec)_*_.5)] lg:max-w-300 lg:mx-auto" id="stories" aria-labelledby="stories-title">
+  <section class="stories wrap pt-[var(--sec)] pb-[calc(var(--sec)_*_.5)] lg:w-[90vw] lg:mx-auto" id="stories" aria-labelledby="stories-title">
     <div class="stories-head flex flex-wrap justify-between items-end gap-[16px_24px]">
       <h2 class="h2" id="stories-title" data-rise>What guests say</h2>
       <p class="flex items-center gap-[8px] text-[length:var(--fs-sm)]" data-rise><DrbIcon id="i-star" :size="16" /> Trusted by guests and hosts worldwide</p>

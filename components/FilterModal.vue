@@ -12,7 +12,7 @@
     <div 
       v-if="isDesktop"
       :class="`bg-white h-full overflow-y-auto no-scrollbar rounded-none w-[500px] px-6 pt-6 shadow-2xl pointer-events-auto`"
-      v-motion="desktopAnimation"
+      ref="desktopPanel"
     >
       <div class="flex justify-between items-center border-b pb-4">
         <h2 class="text-lg font-semibold">Filters</h2>
@@ -279,9 +279,10 @@
 </template>
 
 <script>
-import { ref, onMounted, computed } from "vue";
+import { ref, onMounted, computed, watch } from "vue";
 import { useRouter } from "vue-router";
 import { useAuthStore } from "../store/auth";
+import { gsap } from "gsap";
 
 export default {
   props: {
@@ -425,8 +426,15 @@ export default {
       toggleClose();
     };
 
+    // Desktop panel grows from the right edge leftwards; closing shrinks it back before emitting.
+    const desktopPanel = ref(null);
+    watch(desktopPanel, (el) => {
+      if (el) gsap.fromTo(el, { width: 0 }, { width: 500, duration: 0.55, ease: 'power3.out', clearProps: 'width' });
+    });
+
     const closeModal = () => {
-      toggleClose();
+      if (!desktopPanel.value) return toggleClose();
+      gsap.to(desktopPanel.value, { width: 0, duration: 0.4, ease: 'power3.in', onComplete: toggleClose });
     };
 
     const isInRange = (index) => {
@@ -452,6 +460,7 @@ export default {
       closeModal,
       isInRange,
       isDesktop,
+      desktopPanel,
       desktopAnimation,
       mobileAnimation,
       backdropAnimation,

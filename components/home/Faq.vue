@@ -1,5 +1,5 @@
 <template>
-  <section class="faq wrap pt-[calc(var(--sec)_*_.5)] pb-[var(--sec)] grid grid-cols-[1fr_1.45fr] items-start gap-[clamp(32px,5vw,96px)] mob:grid-cols-[1fr] lg:max-w-300 lg:mx-auto" id="faq" aria-labelledby="faq-title">
+  <section class="faq wrap pt-[calc(var(--sec)_*_.5)] pb-[var(--sec)] grid grid-cols-[1fr_1.45fr] items-start gap-[clamp(32px,5vw,96px)] mob:grid-cols-[1fr] lg:w-[90vw] lg:mx-auto" id="faq" aria-labelledby="faq-title">
     <div class="faq-intro grid justify-items-start gap-[18px] sticky top-[40px] mob:static">
       <h2 class="h2" id="faq-title" data-rise>Questions, answered</h2>
       <p class="max-w-[30ch] text-dim" data-rise>Can't find your answer? Send us a question and our team will reply within one working day.</p>

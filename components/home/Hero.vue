@@ -3,7 +3,7 @@ import { ref, onMounted } from 'vue'
 
 // Normalized (0 to 1) outline shared by the clip and the white border.
 const HERO_SHAPE =
-  'M 0.04,0 H 0.96 C 0.98,0 1,0.02 1,0.04 V 0.96 C 1,0.98 0.98,1 0.96,1 H 0.54 C 0.52,1 0.51,0.96 0.50,0.93 C 0.49,0.89 0.48,0.85 0.45,0.85 H 0.28 C 0.25,0.85 0.24,0.72 0.23,0.67 C 0.22,0.62 0.21,0.60 0.18,0.60 H 0.04 C 0.02,0.60 0,0.58 0,0.56 V 0.04 C 0,0.02 0.02,0 0.04,0 Z'
+  'M 0.04,0 H 0.94 C 0.98,0 1,0.02 1,0.06 V 0.92 C 1,0.98 0.98,1 0.94,1 H 0.62 C 0.55,1 0.49,0.94 0.49,0.84 C 0.49,0.74 0.49,0.66 0.49,0.60 C 0.49,0.50 0.40,0.42 0.28,0.42 C 0.15,0.42 0,0.40 0,0.26 V 0.06 C 0,0.02 0.02,0 0.04,0 Z'
 
 // Chosen on the client so phones never download the large file.
 const videoSrc = ref('')
@@ -16,7 +16,7 @@ onMounted(() => {
 
 <template>
   <section
-    class="hero relative max-w-300 mx-auto  mt-[calc(var(--frame)_*_2_+_var(--nav-h))] h-[calc(100svh_-_var(--frame)_*_3_-_var(--nav-h))] px-2 pt-8 flex flex-col justify-between select-none"
+    class="hero relative lg:w-[90vw] mx-auto  mt-[calc(var(--frame)_*_2_+_var(--nav-h))] h-[calc(100svh_-_var(--frame)_*_3_-_var(--nav-h))] px-2 flex flex-col justify-between select-none"
     id="top"
     aria-label="StaySuite"
   >

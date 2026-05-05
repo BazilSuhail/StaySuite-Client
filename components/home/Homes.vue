@@ -43,7 +43,7 @@ const HOMES = [
 </script>
 
 <template>
-  <section class="homes pb-[var(--sec)] lg:max-w-300 lg:mx-auto" id="homes" aria-labelledby="homes-title">
+  <section class="homes pb-[var(--sec)] lg:w-[90vw] lg:mx-auto" id="homes" aria-labelledby="homes-title">
     <div class="wrap homes-head flex justify-between items-end gap-[24px] mob:flex-col mob:items-start">
       <div>
         <h2 class="h2" id="homes-title" data-rise="">Fresh on StaySuite</h2>

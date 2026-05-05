@@ -1,18 +1,20 @@
 <template>
-  <header class="bg-white fixed w-full  z-50 top-0">
+  <header class="md:bg-transparent fixed w-full  z-50 top-0">
 
     <FiltersModal v-if="isFiltersModalOpen" v-model:onClose="isFiltersModalOpen" />
     <NotificationPanel :isOpen="isNotificationPanelOpen" @close="isNotificationPanelOpen = false" />
 
-    <nav class="hidden md:block">
+    <nav ref="desktopNav" class="hidden md:block">
       <div
-        :class="`${isHomePath ? 'border-white pt-4' : 'border-b-[3px] border-gray-100 py-4'} md:pb-[10px] mx-auto px-4 sm:px-6 md:px-[15px] lg:px-[35px] xl:px-[75px]`">
+        class="relative mt-4 mx-auto w-[calc(100%-2rem)] max-w-300 lg:w-[90vw] lg:max-w-none">
         <div class="flex justify-between items-center">
-          <div class="flex items-center">
-            <img src="/navbarLogo.webp" alt="" class="w-[44px] mr-[2px] mt-[2px]" />
-            <NuxtLink to="/" class="text-[26px] scale-x-[0.9] font-[700] text-red-500">
+          <div class="flex items-center gap-5 bg-white rounded-full shadow-[0_4px_20px_rgb(0,0,0,0.06)] pl-3 pr-5 py-2">
+            <img src="/navbarLogo.webp" alt="" class="w-[30px]" />
+            <NuxtLink to="/" class="text-[20px] font-[700] text-red-500">
               StaySuite
             </NuxtLink>
+            <NuxtLink to="/" class="hidden lg:block text-gray-500 font-[600] hover:text-gray-800">About</NuxtLink>
+            <NuxtLink to="/authentication/signIn" class="hidden lg:block text-gray-500 font-[600] hover:text-gray-800">Experiences</NuxtLink>
           </div>
 
           <div v-if="!isHomePath" @click="isFiltersModalOpen = true"
@@ -30,19 +32,10 @@
             </p>
             <Icon name="ic:baseline-search" class="bg-red-500 text-white rounded-full p-[5.5px] ml-[6px] text-[28px]" />
           </div>
-          <div v-else class="cursor-pointer flex items-center lg:ml-9 xl:ml-36">
-            <div @click="isFiltersModalOpen = true" class="block py-2 text-gray-500 font-[600] hover:text-gray-800">
-              Stays
-            </div>
-            <NuxtLink to="/authentication/signIn"
-              class="pl-[12px] block py-2 text-gray-500 font-[600] hover:text-gray-800">
-              Experiences
-            </NuxtLink>
-          </div>
 
           <client-only>
-            <div class="flex items-center space-x-4  z-[900]">
-              <span class="text-gray-400 font-[600] xl:block hidden text-md">StaySuite Your Home</span>
+            <div class="flex items-center gap-4 bg-white rounded-full shadow-[0_4px_20px_rgb(0,0,0,0.06)] pl-5 pr-3 py-2 z-[900]">
+              <button @click="isFiltersModalOpen = true" class="hidden lg:block text-gray-500 font-[600] hover:text-gray-800">Filters</button>
               <button v-if="user" @click="isNotificationPanelOpen = true"
                 class="hidden md:inline-flex items-center space-x-2 hover:text-black relative">
                 <Icon name="ic:baseline-notifications"
@@ -54,31 +47,20 @@
               </button>
               <div @click="toggleMenu"
                 class="flex items-center space-x-2 border rounded-full px-3 py-2 hover:shadow-lg transition-shadow">
-                <Icon name="material-symbols:menu" class="text-[24px] text-gray-500 sm:block hidden" />
+                <Icon name="material-symbols:menu" class="text-[20px] text-gray-500 sm:block hidden" />
                 <div
-                  class="w-[28px] h-[28px] bg-gray-400 border-[2px] border-gray-400 flex items-end justify-center rounded-full">
-                  <Icon name="fa:user" class="text-[22px] mb-[-3px] bg-white" />
+                  class="w-[24px] h-[24px] bg-gray-400 flex items-center justify-center rounded-full overflow-hidden">
+                  <Icon name="fa:user" class="text-[14px] text-white" />
                 </div>
               </div>
             </div>
           </client-only>
         </div>
 
+        <Transition :css="false" @enter="enterMenu" @leave="leaveMenu">
         <div v-if="isOpen" class="hidden md:block">
           <div @click="toggleMenu"
-            class="flex flex-col absolute z-[800] right-0 mr-[75px] w-[250px] bg-white rounded-lg border shadow-xl mt-5 p-4"
-            v-motion="{
-              initial: { y: -500, opacity: 0 },
-              enter: {
-                y: 0,
-                opacity: 1,
-                transition: {
-                  type: 'tween',
-                  duration: 400,
-                  ease: 'easeOut',
-                },
-              },
-            }">
+            class="flex flex-col absolute z-[800] right-0 mr-4 w-[min(320px,calc(100vw-2rem))] max-h-[70vh] overflow-y-auto bg-white rounded-2xl border shadow-md mt-5 p-4">
             <div>
               <div v-if="user">
                 <NuxtLink to="/authentication/profile"
@@ -137,6 +119,7 @@
             </div>
           </div>
         </div>
+        </Transition>
       </div>
     </nav>
 
@@ -158,20 +141,9 @@
       </div>
 
       <client-only>
+        <Transition :css="false" @enter="enterMenu" @leave="leaveMenu">
         <div v-if="isOpen" class="sm:hidden ">
-          <div class="flex flex-col bg-white rounded-lg shadow-md mt-2 p-4"
-           v-motion="{
-            initial: { x: -500, opacity: 0 },
-            enter: {
-              x: 0,
-              opacity: 1,
-              transition: {
-                type: 'tween',
-                duration: 400,
-                ease: 'easeOut',
-              },
-            },
-          }">
+          <div class="flex flex-col bg-white rounded-2xl shadow-md mt-2 p-4 max-h-[70vh] overflow-y-auto">
             <div v-if="user">
               <div v-if="userRole === 'Host'">
                 <NuxtLink to="/host/host-bookings" @click="toggleMenu"
@@ -224,6 +196,7 @@
             </div>
           </div>
         </div>
+        </Transition>
       </client-only>
 
       <div
@@ -239,15 +212,15 @@
             <div v-if="userRole === 'Host'" class="flex items-center">
               <NuxtLink to="/host/host-bookings"
                 :class="`flex flex-col items-center ${isActive('/host/host-bookings') ? 'text-rose-600' : 'text-gray-400'}`">
-                <Icon name="fa6-solid:clipboard-question" class="mb-[6px] text-[24px]" />
-                <span class="text-xs">Bookly</span>
+                <Icon name="fa6-solid:calendar-check" class="mb-[6px] text-[24px]" />
+                <span class="text-xs">Bookings</span>
               </NuxtLink>
             </div>
 
             <div v-else>
               <NuxtLink to="/guest/favouriteListing"
                 :class="`flex flex-col items-center ${isActive('/guest/favouriteListing') ? 'text-rose-600' : 'text-gray-400'}`">
-                <Icon name="material-symbols-light:bookmark-check-sharp" class="mb-[1px] scale-[1.2] text-[28px]" />
+                <Icon name="fa6-solid:heart" class="mb-[6px] text-[24px]" />
                 <span class="text-xs">Favourites</span>
               </NuxtLink>
             </div>
@@ -257,7 +230,7 @@
             <div v-if="userRole === 'Host'">
               <NuxtLink to="/host/host-listings"
                 :class="`flex flex-col items-center ${isActive('/host/host-listings') ? 'text-rose-600' : 'text-gray-400'}`">
-                <Icon name="material-symbols-light:dashboard-rounded" class="mb-[7px] scale-[1.3] text-[24px]" />
+                <Icon name="fa6-solid:gauge-high" class="mb-[6px] text-[24px]" />
                 <span class="text-xs">Dashboard</span>
               </NuxtLink>
             </div>
@@ -265,7 +238,7 @@
             <div v-else>
               <NuxtLink to="/guest/reserved-bookings"
                 :class="`flex flex-col items-center ${isActive('/guest/reserved-bookings') ? 'text-rose-600' : 'text-gray-400'}`">
-                <Icon name="material-symbols-light:add-photo-alternate" class="mb-[7px] scale-[1.34] text-[24px]" />
+                <Icon name="fa6-solid:calendar-days" class="mb-[6px] text-[24px]" />
                 <span class="text-xs">Bookings</span>
               </NuxtLink>
             </div>
@@ -287,7 +260,7 @@
           <div v-else>
             <NuxtLink to="/authentication/signUp" :class="`flex flex-col items-center ${isActive('/authentication/signUp') ? 'text-rose-600' : 'text-gray-400'
               }`">
-              <Icon name="fa6-solid:user-large" class="mb-[5px] text-[24px]" />
+              <Icon name="fa6-solid:user-plus" class="mb-[6px] text-[24px]" />
               <span class="text-xs">Register</span>
             </NuxtLink>
           </div>
@@ -295,7 +268,7 @@
           <div>
             <NuxtLink :to="user ? '/authentication/profile' : '/authentication/signIn'"
               :class="`flex flex-col items-center ${isActive(user ? '/authentication/profile' : '/authentication/signIn') ? 'text-rose-600' : 'text-gray-400'}`">
-              <Icon :name="user ? 'fa6-solid:user-large' : 'material-symbols-light:how-to-reg-rounded'" :class="user ? 'mb-[6px] text-[24px]' : 'mb-[6px] text-[24px] scale-[1.7]'" />
+              <Icon :name="user ? 'fa6-solid:user-large' : 'fa6-solid:right-to-bracket'" class="mb-[6px] text-[24px]" />
               <span class="text-xs">{{ user ? 'Profile' : 'JoinUs' }}</span>
             </NuxtLink>
           </div>
@@ -313,6 +286,7 @@ import { useAuthStore } from "../store/auth.js"
 import FiltersModal from '@/components/FilterModal.vue';
 import NotificationPanel from '@/components/NotificationPanel.vue';
 import { useRouter } from "vue-router";
+import { gsap } from "gsap";
 
 
 export default {
@@ -366,6 +340,8 @@ export default {
       isScrollingUp: true,
       prevScrollPosition: 0,
       isNotificationPanelOpen: false,
+      navHidden: false,
+      navLastY: 0,
       //showFilterModal: false,
     };
   },
@@ -405,17 +381,39 @@ export default {
       this.prevScrollPosition = currentScrollPos;
       this.scrollPosition = currentScrollPos;
     },
+    enterMenu(el, done) {
+      gsap.fromTo(el,
+        { y: -12, opacity: 0, scale: 0.96, transformOrigin: 'top right' },
+        { y: 0, opacity: 1, scale: 1, duration: 0.35, ease: 'power3.out', onComplete: done });
+    },
+    leaveMenu(el, done) {
+      gsap.to(el, { y: -8, opacity: 0, scale: 0.96, duration: 0.2, ease: 'power2.in', onComplete: done });
+    },
+    handleNavVisibility() {
+      // Hide the floating desktop pill on scroll down, show it on scroll up.
+      const y = window.scrollY;
+      const delta = y - this.navLastY;
+      if (Math.abs(delta) < 6) return;
+      this.navLastY = y;
+      const hide = delta > 0 && y > 120;
+      if (hide === this.navHidden) return;
+      this.navHidden = hide;
+      gsap.to(this.$refs.desktopNav, { yPercent: hide ? -150 : 0, duration: 0.45, ease: 'power3.out', overwrite: true });
+    },
     closeFilterModal() {
       this.isFiltersModalOpen = false;
     },
   },
   mounted() {
+    this.navLastY = window.scrollY;
     window.addEventListener('scroll', this.handleScroll);
     window.addEventListener('scroll', this.handleScrollDirection);
+    window.addEventListener('scroll', this.handleNavVisibility, { passive: true });
   },
-  beforeDestroy() {
+  beforeUnmount() {
     window.removeEventListener('scroll', this.handleScroll);
     window.removeEventListener('scroll', this.handleScrollDirection);
+    window.removeEventListener('scroll', this.handleNavVisibility);
   },
 };
 </script>
