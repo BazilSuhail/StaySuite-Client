@@ -84,7 +84,7 @@ const onSubmit = () => {
 
 .field input:focus-visible,
 .submit:focus-visible {
-  outline: 2px solid var(--lime);
+  outline: 2px solid #fb7185;
   outline-offset: 2px;
 }
 
@@ -96,13 +96,13 @@ const onSubmit = () => {
   height: 48px;
   border: 0;
   border-radius: 50%;
-  background: var(--brand);
+  background: #be123c;
   color: #fff;
   cursor: pointer;
 }
 
 .submit:hover {
-  background: var(--brand-deep);
+  background: #881337;
 }
 
 .error {

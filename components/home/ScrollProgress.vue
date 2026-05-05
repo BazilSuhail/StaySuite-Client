@@ -38,7 +38,7 @@ onBeforeUnmount(() => {
   right: 0;
   height: 3px;
   z-index: 1000;
-  background: var(--lime);
+  background: #fb7185;
   transform-origin: left;
   transform: scaleX(0);
   pointer-events: none;

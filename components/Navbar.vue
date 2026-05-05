@@ -8,13 +8,13 @@
       <div
         class="relative mt-4 mx-auto w-[calc(100%-2rem)] max-w-300 lg:w-[90vw] lg:max-w-none">
         <div class="flex justify-between items-center">
-          <div class="flex items-center gap-5 bg-white rounded-full shadow-[0_4px_20px_rgb(0,0,0,0.06)] pl-3 pr-5 py-2">
+          <div class="flex items-center gap-5 max-w-[500px] bg-white rounded-full shadow-[0_4px_20px_rgb(0,0,0,0.06)] pl-3 pr-5 py-2">
             <img src="/navbarLogo.webp" alt="" class="w-[30px]" />
             <NuxtLink to="/" class="text-[20px] font-[700] text-red-500">
               StaySuite
             </NuxtLink>
-            <NuxtLink to="/" class="hidden lg:block text-gray-500 font-[600] hover:text-gray-800">About</NuxtLink>
-            <NuxtLink to="/authentication/signIn" class="hidden lg:block text-gray-500 font-[600] hover:text-gray-800">Experiences</NuxtLink>
+            <NuxtLink to="/" class="hidden lg:block text-gray-500 font-normal hover:text-gray-800">About</NuxtLink>
+            <NuxtLink to="/authentication/signIn" class="hidden lg:block text-gray-500 font-normal hover:text-gray-800">Experiences</NuxtLink>
           </div>
 
           <div v-if="!isHomePath" @click="isFiltersModalOpen = true"
@@ -34,8 +34,8 @@
           </div>
 
           <client-only>
-            <div class="flex items-center gap-4 bg-white rounded-full shadow-[0_4px_20px_rgb(0,0,0,0.06)] pl-5 pr-3 py-2 z-[900]">
-              <button @click="isFiltersModalOpen = true" class="hidden lg:block text-gray-500 font-[600] hover:text-gray-800">Filters</button>
+            <div class="flex items-center gap-4 max-w-[500px] bg-white rounded-full shadow-[0_4px_20px_rgb(0,0,0,0.06)] pl-5 pr-3 py-2 z-[900]">
+              <button @click="isFiltersModalOpen = true" class="hidden lg:block text-gray-500 font-normal hover:text-gray-800">Filters</button>
               <button v-if="user" @click="isNotificationPanelOpen = true"
                 class="hidden md:inline-flex items-center space-x-2 hover:text-black relative">
                 <Icon name="ic:baseline-notifications"

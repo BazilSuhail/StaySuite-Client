@@ -107,6 +107,7 @@
         outline-offset: 3px;
         border-radius: 7px;
     }
+    /* Blue-by-default var(--lime)/var(--brand*) in this file resolve to rose only inside the home .drb scope (pages/index.vue); other pages still get blue, so values are left as-is. */
     .drb .how :focus-visible,
     .drb .map :focus-visible {
         outline-color: var(--lime);
@@ -273,6 +274,7 @@
     color: var(--ink);
     align-self: flex-start;
     &:hover {
+        /* Fallback #4fcbee (blue) is kept: --lime-hover is only defined on the home page, so other pages still use it. */
         background: var(--lime-hover, #4fcbee);
     }
 }

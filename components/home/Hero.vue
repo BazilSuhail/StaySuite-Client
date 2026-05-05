@@ -3,7 +3,7 @@ import { ref, onMounted } from 'vue'
 
 // Normalized (0 to 1) outline shared by the clip and the white border.
 const HERO_SHAPE =
-  'M 0.04,0 H 0.94 C 0.98,0 1,0.02 1,0.06 V 0.92 C 1,0.98 0.98,1 0.94,1 H 0.62 C 0.55,1 0.49,0.94 0.49,0.84 C 0.49,0.74 0.49,0.66 0.49,0.60 C 0.49,0.50 0.40,0.42 0.28,0.42 C 0.15,0.42 0,0.40 0,0.26 V 0.06 C 0,0.02 0.02,0 0.04,0 Z'
+  'M 0.028,0 H 0.972 A 0.028 0.06 0 0 1 1 0.06 V 0.94 A 0.028 0.06 0 0 1 0.972 1 H 0.498 A 0.028 0.06 0 0 1 0.47 0.94 V 0.66 A 0.028 0.06 0 0 0 0.442 0.6 H 0.028 A 0.028 0.06 0 0 1 0 0.54 V 0.06 A 0.028 0.06 0 0 1 0.028 0 Z'
 
 // Chosen on the client so phones never download the large file.
 const videoSrc = ref('')
@@ -16,7 +16,7 @@ onMounted(() => {
 
 <template>
   <section
-    class="hero relative lg:w-[90vw] mx-auto  mt-[calc(var(--frame)_*_2_+_var(--nav-h))] h-[calc(100svh_-_var(--frame)_*_3_-_var(--nav-h))] px-2 flex flex-col justify-between select-none"
+    class="hero relative lg:w-[90vw] mx-auto  mt-[calc(var(--frame)_*_2_+_var(--nav-h))] h-[calc(100svh_-_var(--frame)_*_3_-_var(--nav-h))] px-2 pt-8 flex flex-col justify-between select-none"
     id="top"
     aria-label="StaySuite"
   >
@@ -141,33 +141,33 @@ onMounted(() => {
       </div>
 
       <!-- Bottom-left heading (outside the notch cutout) -->
-      <div class="relative mt-aut o -mt-20 sm:mt-0 px-1 pb-2 z-20 pointer-events-none md:absolute md:mt-0 md:px-0 md:pb-0 md:-bottom-2">
+      <div class="relative mt-aut o -mt-20 sm:mt-0 px-1 pb-2 z-20 pointer-events-none md:absolute md:mt-0 md:px-0 md:pb-0 md:-bottom-2 md:left-0 md:max-w-[32rem] max-w-full">
         <div class="pointer-events-auto">
           <div class="flex flex-col  gap-3 mb-4" data-in>
             <span class=" bg-[#e11d48] whitespace-nowrap  text-white text-sm px-4 py-1.5 rounded-full shadow-[0_0_15px_rgba(251,113,133,0.15)] w-fit">
               Stays worldwide
             </span>
-            <span class="text-xs sm:text-sm flex flex-wrap whitespace-nowrap text-slate-900 font-[600] tracking-wide">
+            <span class="text-[11px] sm:text-xs flex flex-wrap whitespace-nowrap text-slate-900 font-[600] tracking-wide">
               Search · Book · <br class="md:hidden" />
               Arrive · Relax
             </span>
           </div>
           <h1 class="hero-title tracking-tight text-slate-900 leading-[1.08]" data-lines>
-            <span class="text-3xl sm:text-5xl font-normal text-black block overflow-hidden [margin-bottom:-.07em] [padding-bottom:.07em]">
+            <span class="text-[clamp(1.5rem,3.4vw,2.1rem)] font-normal text-black block overflow-hidden [margin-bottom:-.07em] [padding-bottom:.07em]">
               <span class="block">
                 <span class="text-[#be123c]">Find</span> the stay
               </span>
             </span>
-            <span class="text-6xl sm:text-7xl font-semibold text-black xl:text-8xl block overflow-hidden [margin-bottom:-.07em] [padding-bottom:.07em]">
+            <span class="text-[clamp(2.5rem,5vw,3.75rem)] font-semibold text-black block overflow-hidden [margin-bottom:-.07em] [padding-bottom:.07em]">
               <span>
                 that feels <span class=" text-[#fb7185]">yours</span>
               </span>
             </span>
           </h1>
           <div class="flex flex-wrap items-center gap-3 mt-4" data-in>
-            <NuxtLink to="/staysuite" class="btn btn-dark">Explore stays</NuxtLink>
-            <NuxtLink to="/authentication/signUp" class="btn btn-light">List your property</NuxtLink>
-            <NuxtLink to="/listing/search-listing" class="btn btn-light">Search stays</NuxtLink>
+            <NuxtLink to="/staysuite" class="btn btn-dark !text-xs sm:!text-[13px]">Explore stays</NuxtLink>
+            <NuxtLink to="/authentication/signUp" class="btn btn-light !text-xs sm:!text-[13px]">List your property</NuxtLink>
+            <NuxtLink to="/listing/search-listing" class="btn btn-light !text-xs sm:!text-[13px]">Search stays</NuxtLink>
           </div>
         </div>
       </div>

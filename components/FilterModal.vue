@@ -7,11 +7,11 @@
   </div>
 
   <!-- Modal: Desktop slides right-to-left, Mobile slides bottom-to-top -->
-  <div class="fixed inset-0 z-[1000] pointer-events-none flex md:items-start md:justify-end items-end justify-center md:justify-start">
+  <div class="fixed inset-0 z-[1000] pointer-events-none flex md:items-start md:justify-end items-end justify-center">
     <!-- Desktop Modal -->
     <div 
       v-if="isDesktop"
-      :class="`bg-white h-full overflow-y-auto no-scrollbar rounded-none w-[500px] px-6 pt-6 shadow-2xl pointer-events-auto`"
+      :class="`bg-white h-[calc(100%-2rem)] my-4 mr-4 overflow-y-auto no-scrollbar rounded-2xl w-[500px] px-6 pt-6 shadow-2xl pointer-events-auto`"
       ref="desktopPanel"
     >
       <div class="flex justify-between items-center border-b pb-4">

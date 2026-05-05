@@ -34,7 +34,7 @@
 }
 
 .ring {
-  border: 2px solid var(--lime);
+  border: 2px solid #fb7185;
 }
 
 .ring-a {
@@ -58,7 +58,7 @@
   height: 260px;
   right: -80px;
   bottom: -120px;
-  background: var(--lime);
+  background: #fb7185;
   opacity: 0.12;
 }
 
