@@ -1,7 +1,7 @@
 <template>
   <section class="bg-white pb-10 px-4">
     <h2 class="text-4xl font-bold text-center text-gray-900 mb-16">
-      Explore Featured <span class="text-transparent bg-clip-text bg-gradient-to-r from-rose-600 to-pink-600">Properties</span>
+      Explore Featured <span class="text-transparent bg-clip-text bg-gradient-to-r from-rose-600 to-rose-700">Properties</span>
     </h2>
 
     <!-- Gallery Container -->

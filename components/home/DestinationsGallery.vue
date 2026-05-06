@@ -9,7 +9,7 @@
         class="text-center mb-16"
       >
         <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-          Trending <span class="text-transparent bg-clip-text bg-gradient-to-r from-rose-600 to-pink-600">Destinations</span>
+          Trending <span class="text-transparent bg-clip-text bg-gradient-to-r from-rose-600 to-rose-700">Destinations</span>
         </h2>
         <p class="text-xl text-gray-600">Discover the most popular properties worldwide</p>
       </div>

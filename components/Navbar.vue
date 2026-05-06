@@ -17,21 +17,6 @@
             <NuxtLink to="/authentication/signIn" class="hidden lg:block text-gray-500 font-normal hover:text-gray-800">Experiences</NuxtLink>
           </div>
 
-          <div v-if="!isHomePath" @click="isFiltersModalOpen = true"
-            class="hidden cursor-pointer sm:flex items-center border-[2px] xl:mr-[-165px] z-90 rounded-full py-2 px-4 shadow-md">
-            <p
-              class="bg-transparent grow outline-hidden border-r-[2px] border-gray-200 px-[8px] font-[600] text-gray-700">
-              Anywhere
-            </p>
-            <p
-              class="bg-transparent grow outline-hidden border-r-[2px] border-gray-200 px-[8px] font-[600] text-[15px] text-gray-700">
-              Any week
-            </p>
-            <p class="bg-transparent grow outline-hidden px-[8px] font-[600] text-[15px] text-gray-500">
-              Any Guests
-            </p>
-            <Icon name="ic:baseline-search" class="bg-red-500 text-white rounded-full p-[5.5px] ml-[6px] text-[28px]" />
-          </div>
 
           <client-only>
             <div class="flex items-center gap-4 max-w-[500px] bg-white rounded-full shadow-[0_4px_20px_rgb(0,0,0,0.06)] pl-5 pr-3 py-2 z-[900]">
@@ -167,7 +152,7 @@
               </div>
             </div>
 
-            <NuxtLink to="/footer/privacy-policy" @click="toggleMenu"
+            <NuxtLink to="/privacy-policy" @click="toggleMenu"
               class="pl-[12px] block py-2 text-gray-700 hover:bg-gray-100 rounded-lg">
               <Icon name="fa6-solid:shield-halved" class="mr-2 text-[16px] align-[-2px]" />Privacy Policy
             </NuxtLink>

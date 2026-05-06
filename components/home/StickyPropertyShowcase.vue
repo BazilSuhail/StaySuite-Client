@@ -11,7 +11,7 @@
       >
         <div>
           <h2 class="text-5xl font-bold text-gray-900 mb-6 leading-tight">
-            Find Your Perfect <span class="text-transparent bg-clip-text bg-gradient-to-r from-rose-600 to-pink-600">Stay</span>
+            Find Your Perfect <span class="text-transparent bg-clip-text bg-gradient-to-r from-rose-600 to-rose-700">Stay</span>
           </h2>
           <p class="text-xl text-gray-600 mb-8 leading-relaxed">
             Browse thousands of unique properties verified by our team. From budget-friendly apartments to luxury villas, find the perfect home for your next adventure.

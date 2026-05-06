@@ -1,7 +1,7 @@
 <template>
   <section class="bg-white pb-20  px-4">
     <h2 class="text-4xl font-bold text-center text-gray-900 mb-16">
-      Why Choose <span class="text-transparent bg-clip-text bg-gradient-to-r from-rose-600 to-pink-600">StaySuite</span>
+      Why Choose <span class="text-transparent bg-clip-text bg-gradient-to-r from-rose-600 to-rose-600">StaySuite</span>
     </h2>
 
     <div class="max-w-6xl mx-auto">
@@ -22,7 +22,7 @@
               class="w-full text-left p-6 rounded-xl transition-all duration-300 flex items-start gap-4"
               :class="
                 activeTab === tab.id
-                  ? 'bg-gradient-to-r from-rose-600 to-pink-600 text-white shadow-lg'
+                  ? 'bg-gradient-to-r from-rose-600 to-rose-600 text-white shadow-lg'
                   : 'bg-gray-100 text-gray-900 hover:bg-gray-200'
               "
               @click="activeTab = tab.id"
@@ -63,7 +63,7 @@
       </div>
 
       <!-- Additional Info under tabs (desktop) -->
-      <div class="hidden md:block mt-8 p-6 bg-gradient-to-r from-rose-50 to-pink-50 rounded-xl border border-rose-200">
+      <div class="hidden md:block mt-8 p-6 bg-gradient-to-r from-rose-50 to-rose-50 rounded-xl border border-rose-200">
         <p class="text-gray-700 leading-relaxed">{{ currentTabData.description }}</p>
       </div>
     </div>

@@ -1,7 +1,7 @@
 <template>
   <section class="pb-20 md:pb-40 px-4">
     <h2 class="text-4xl font-bold text-center text-gray-900 mb-16">
-      Trending <span class="text-transparent bg-clip-text bg-gradient-to-r from-rose-600 to-pink-600">Properties</span>
+      Trending <span class="text-transparent bg-clip-text bg-gradient-to-r from-rose-600 to-rose-700">Properties</span>
     </h2>
 
     <div class="w-full max-w-6xl mx-auto">
@@ -18,7 +18,7 @@
             <p class="text-lg text-white/90 mb-4">{{ properties[currentIndex].location }}</p>
             <div class="flex items-center gap-4">
               <div class="flex items-center gap-1">
-                <Icon name="fa6-solid:star" class="text-yellow-400" />
+                <Icon name="fa6-solid:star" class="text-rose-400" />
                 <span class="font-semibold">{{ properties[currentIndex].rating }}</span>
               </div>
               <span class="text-2xl font-bold text-rose-400">${{ properties[currentIndex].price }}<span class="text-lg text-white/80">/night</span></span>

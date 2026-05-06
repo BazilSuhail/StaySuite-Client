@@ -1,5 +1,5 @@
 <template>
-    <section class="py-[15px] border-t-[2px] border-gray-200 bg-white sm:pt-16 lg:pt-24">
+    <section class="py-[15px] border-t-[2px] border-gray-200 sm:pt-16 lg:pt-24">
       <div class="px-4 mx-auto sm:px-6 lg:px-8 xl:mx-[60px]">
         <div class="grid grid-cols-2 md:col-span-3 lg:grid-cols-6 gap-y-16 gap-x-12">
           <!-- Logo and Description -->
@@ -83,18 +83,18 @@
   
   // Company links
   const companyLinks = [
-    { text: 'About', url: '/footer/privacy-policy' },
-    { text: 'Features', url: '/footer/privacy-policy' },
-    { text: 'Works', url: '/footer/privacy-policy' },
-    { text: 'Career', url: '/footer/privacy-policy' },
+    { text: 'About', url: '/privacy-policy' },
+    { text: 'Features', url: '/privacy-policy' },
+    { text: 'Works', url: '/privacy-policy' },
+    { text: 'Career', url: '/privacy-policy' },
   ];
   
   // Help links
   const helpLinks = [
-    { text: 'Customer Support', url: '/footer/privacy-policy' },
-    { text: 'Delivery Details', url: '/footer/privacy-policy' },
-    { text: 'Terms & Conditions', url: '/footer/privacy-policy' },
-    { text: 'Privacy Policy', url: '/footer/privacy-policy' },
+    { text: 'Customer Support', url: '/faq' },
+    { text: 'Delivery Details', url: '/privacy-policy' },
+    { text: 'Terms & Conditions', url: '/terms' },
+    { text: 'Privacy Policy', url: '/privacy-policy' },
   ];
   
   // Newsletter email

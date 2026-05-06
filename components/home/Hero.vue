@@ -33,7 +33,7 @@ onMounted(() => {
 
         <div
           class="relative w-full h-full overflow-hidden transition-all duration-300"
-          style="clip-path: url(#customHeroShape); background-color: #e5ecef"
+          style="clip-path: url(#customHeroShape); background-color: #f1f5f9"
         >
           <!-- Hero media layer (parallax target) -->
           <div class="hero-layer absolute inset-0 overflow-hidden" data-hero-layer>

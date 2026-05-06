@@ -5,7 +5,7 @@ import { onMounted, onUnmounted, ref } from 'vue';
 const props = defineProps({
   colorStops: {
     type: Array,
-    default: () => ['#e0115f', '#ff4d4d', '#fbceb1'] 
+    default: () => ['#e11d48', '#ff4d4d', '#fb7185'] 
   },
   amplitude: { type: Number, default: 1.0 },
   blend: { type: Number, default: 0.5 },

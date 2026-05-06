@@ -6,6 +6,7 @@ import Footer from '../components/Footer.vue';
 
 const route = useRoute();
 const showChrome = computed(() => !['/authentication/signIn', '/authentication/signUp'].includes(route.path));
+const showFooter = showChrome;
 
 const authStore = useAuthStore();
 
@@ -21,7 +22,7 @@ onMounted(() => {
     <div>
       <slot />
     </div>
-    <Footer v-if="showChrome" />
+    <Footer v-if="showFooter" />
 
   </div>
 </template>

@@ -1,7 +1,7 @@
 <template>
   <section class="py-20 md:py-28 px-4 bg-white relative overflow-hidden">
     <!-- Background decoration -->
-    <div class="absolute top-1/2 right-0 w-96 h-96 bg-pink-50 rounded-full translate-x-1/2 -translate-y-1/2 opacity-50"></div>
+    <div class="absolute top-1/2 right-0 w-96 h-96 bg-rose-50 rounded-full translate-x-1/2 -translate-y-1/2 opacity-50"></div>
 
     <div class="max-w-7xl mx-auto relative z-10">
       <!-- Section Title -->
@@ -12,7 +12,7 @@
         class="text-center mb-16"
       >
         <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-          Loved by <span class="text-transparent bg-clip-text bg-gradient-to-r from-rose-600 to-pink-600">Travelers</span>
+          Loved by <span class="text-transparent bg-clip-text bg-gradient-to-r from-rose-600 to-rose-700">Travelers</span>
         </h2>
         <p class="text-xl text-gray-600 max-w-2xl mx-auto">
           Read authentic reviews from our guests
@@ -36,7 +36,7 @@
                 v-for="i in 5"
                 :key="i"
                 name="fa6-solid:star"
-                class="text-yellow-400 text-lg"
+                class="text-rose-400 text-lg"
               />
             </div>
 
@@ -50,7 +50,7 @@
 
             <!-- Author Info -->
             <div class="flex items-center gap-4">
-              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-rose-400 to-pink-400 flex items-center justify-center text-white font-bold text-lg">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-rose-400 to-rose-500 flex items-center justify-center text-white font-bold text-lg">
                 {{ testimonial.initials }}
               </div>
               <div>

@@ -1,5 +1,5 @@
 <template>
-  <section class="py-20 md:py-28 px-4 bg-gradient-to-r from-rose-600 to-pink-600 relative overflow-hidden">
+  <section class="py-20 md:py-28 px-4 bg-gradient-to-r from-rose-600 to-rose-700 relative overflow-hidden">
     <!-- Decorative elements -->
     <div class="absolute top-0 left-1/4 w-96 h-96 bg-white/10 rounded-full -translate-x-1/2 -translate-y-1/2"></div>
     <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-white/10 rounded-full translate-x-1/2 translate-y-1/2"></div>
