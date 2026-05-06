@@ -3,7 +3,7 @@ import { ref, onMounted } from 'vue'
 
 // Normalized (0 to 1) outline shared by the clip and the white border.
 const HERO_SHAPE =
-  'M 0.028,0 H 0.972 A 0.028 0.06 0 0 1 1 0.06 V 0.94 A 0.028 0.06 0 0 1 0.972 1 H 0.498 A 0.028 0.06 0 0 1 0.47 0.94 V 0.66 A 0.028 0.06 0 0 0 0.442 0.6 H 0.028 A 0.028 0.06 0 0 1 0 0.54 V 0.06 A 0.028 0.06 0 0 1 0.028 0 Z'
+  'M 0.028,0 H 0.972 A 0.028 0.06 0 0 1 1 0.06 V 0.94 A 0.028 0.06 0 0 1 0.972 1 H 0.388 A 0.028 0.06 0 0 1 0.36 0.94 V 0.66 A 0.028 0.06 0 0 0 0.332 0.6 H 0.028 A 0.028 0.06 0 0 1 0 0.54 V 0.06 A 0.028 0.06 0 0 1 0.028 0 Z'
 
 // Chosen on the client so phones never download the large file.
 const videoSrc = ref('')

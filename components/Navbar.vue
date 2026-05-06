@@ -46,7 +46,7 @@
                 </div>
               </button>
               <div @click="toggleMenu"
-                class="flex items-center space-x-2 border rounded-full px-3 py-2 hover:shadow-lg transition-shadow">
+                class="flex items-center gap-2 rounded-full pl-3 pr-1.5 py-1.5 bg-gray-50 hover:shadow-md transition-shadow">
                 <Icon name="material-symbols:menu" class="text-[20px] text-gray-500 sm:block hidden" />
                 <div
                   class="w-[24px] h-[24px] bg-gray-400 flex items-center justify-center rounded-full overflow-hidden">
@@ -60,16 +60,16 @@
         <Transition :css="false" @enter="enterMenu" @leave="leaveMenu">
         <div v-if="isOpen" class="hidden md:block">
           <div @click="toggleMenu"
-            class="flex flex-col absolute z-[800] right-0 mr-4 w-[min(320px,calc(100vw-2rem))] max-h-[70vh] overflow-y-auto bg-white rounded-2xl border shadow-md mt-5 p-4">
+            class="flex flex-col absolute z-[800] right-0 mr-4 w-[min(320px,calc(100vw-2rem))] max-h-[70vh] overflow-y-auto bg-white rounded-2xl ring-1 ring-gray-100 shadow-xl mt-4 p-3">
             <div>
               <div v-if="user">
                 <NuxtLink to="/authentication/profile"
                   class="pl-[12px] block py-2 text-gray-700 hover:bg-gray-100 rounded-lg">
-                  Profile
+                  <Icon name="fa6-solid:user" class="mr-2 text-[16px] align-[-2px]" />Profile
                 </NuxtLink>
                 <button @click="handleLogout()"
                   class="px-[12px] text-start text-white pb-[2px] bg-rose-500 my-[8px] hover:bg-rose-200 hover:text-rose-700 rounded-lg">
-                  Logout
+                  <Icon name="fa6-solid:right-from-bracket" class="mr-2 text-[16px] align-[-2px]" />Logout
                 </button>
 
                 <div class="w-full bg-gray-200 h-[2px] my-2"></div>
@@ -77,11 +77,11 @@
               <div v-else>
                 <NuxtLink to="/authentication/signUp"
                   class="pl-[12px] block py-2 text-gray-700 hover:bg-gray-100 rounded-lg">
-                  Sign up
+                  <Icon name="fa6-solid:user-plus" class="mr-2 text-[16px] align-[-2px]" />Sign up
                 </NuxtLink>
                 <NuxtLink to="/authentication/signIn"
                   class="pl-[12px] block py-2 text-rose-600 font-[600] hover:bg-gray-100 rounded-lg">
-                  Log in
+                  <Icon name="fa6-solid:right-to-bracket" class="mr-2 text-[16px] align-[-2px]" />Log in
                 </NuxtLink>
               </div>
 
@@ -90,29 +90,29 @@
                 <div v-if="userRole === 'Host'">
                   <NuxtLink to="/host/host-listings"
                     class="pl-[12px] block py-2 text-gray-700 hover:bg-gray-100 rounded-lg">
-                    Host Listing
+                    <Icon name="fa6-solid:house" class="mr-2 text-[16px] align-[-2px]" />Host Listing
                   </NuxtLink>
                   <NuxtLink to="/host/host-bookings"
                     class="pl-[12px] block py-2 text-gray-700 hover:bg-gray-100 rounded-lg">
-                    Host Bookings
+                    <Icon name="fa6-solid:calendar-check" class="mr-2 text-[16px] align-[-2px]" />Host Bookings
                   </NuxtLink>
                   <NuxtLink to="/host/add-listing"
                     class="pl-[12px] block py-2 text-gray-700 hover:bg-gray-100 rounded-lg">
-                    Add Listing
+                    <Icon name="fa6-solid:square-plus" class="mr-2 text-[16px] align-[-2px]" />Add Listing
                   </NuxtLink>
                 </div>
                 <div v-else>
                   <NuxtLink to="/guest/favouriteListing"
                     class="pl-[12px] block py-2 text-gray-700 hover:bg-gray-100 rounded-lg">
-                    Favourites
+                    <Icon name="fa6-solid:heart" class="mr-2 text-[16px] align-[-2px]" />Favourites
                   </NuxtLink>
                   <NuxtLink to="/guest/reserved-bookings"
                     class="pl-[12px] block py-2 text-gray-700 hover:bg-gray-100 rounded-lg">
-                    Reserved Bookings
+                    <Icon name="fa6-solid:calendar-days" class="mr-2 text-[16px] align-[-2px]" />Reserved Bookings
                   </NuxtLink>
                   <NuxtLink to="/guest/reservations-history"
                     class="pl-[12px] block py-2 text-gray-700 hover:bg-gray-100 rounded-lg">
-                    Past Experiences
+                    <Icon name="fa6-solid:clock-rotate-left" class="mr-2 text-[16px] align-[-2px]" />Past Experiences
                   </NuxtLink>
                 </div>
               </div>
@@ -148,28 +148,28 @@
               <div v-if="userRole === 'Host'">
                 <NuxtLink to="/host/host-bookings" @click="toggleMenu"
                   class="pl-[12px] block py-2 text-gray-700 hover:bg-gray-100 rounded-lg">
-                  Host Bookings
+                  <Icon name="fa6-solid:calendar-check" class="mr-2 text-[16px] align-[-2px]" />Host Bookings
                 </NuxtLink>
                 <NuxtLink to="/host/add-listing" @click="toggleMenu"
                   class="pl-[12px] block py-2 text-gray-700 hover:bg-gray-100 rounded-lg">
-                  Add Listing
+                  <Icon name="fa6-solid:square-plus" class="mr-2 text-[16px] align-[-2px]" />Add Listing
                 </NuxtLink>
               </div>
               <div v-else>
                 <NuxtLink to="/guest/reservations-history" @click="toggleMenu"
                   class="pl-[12px] block py-2 text-gray-700 hover:bg-gray-100 rounded-lg">
-                  Bookings History
+                  <Icon name="fa6-solid:clock-rotate-left" class="mr-2 text-[16px] align-[-2px]" />Bookings History
                 </NuxtLink>
                 <NuxtLink to="/guest/reserved-bookings" @click="toggleMenu"
                   class="pl-[12px] block py-2 text-gray-700 hover:bg-gray-100 rounded-lg">
-                  Reserved Bookings
+                  <Icon name="fa6-solid:calendar-days" class="mr-2 text-[16px] align-[-2px]" />Reserved Bookings
                 </NuxtLink>
               </div>
             </div>
 
             <NuxtLink to="/footer/privacy-policy" @click="toggleMenu"
               class="pl-[12px] block py-2 text-gray-700 hover:bg-gray-100 rounded-lg">
-              Privacy Policy
+              <Icon name="fa6-solid:shield-halved" class="mr-2 text-[16px] align-[-2px]" />Privacy Policy
             </NuxtLink>
 
             <div class="w-full bg-gray-200 h-[2px] my-2"></div>
@@ -177,21 +177,21 @@
             <div v-if="user">
               <NuxtLink to="/authentication/profile" @click="toggleMenu"
                 class="pl-[12px] block py-2 text-gray-700 hover:bg-gray-100 rounded-lg">
-                Profile
+                <Icon name="fa6-solid:user" class="mr-2 text-[16px] align-[-2px]" />Profile
               </NuxtLink>
               <button @click="handleLogout"
                 class="pl-[12px] text-start block py-2 text-rose-600 hover:bg-rose-400 font-[600] rounded-lg">
-                Logout
+                <Icon name="fa6-solid:right-from-bracket" class="mr-2 text-[16px] align-[-2px]" />Logout
               </button>
             </div>
             <div v-else>
               <NuxtLink to="/authentication/signUp" @click="toggleMenu"
                 class="pl-[12px] block py-2 text-gray-700 hover:bg-gray-100 rounded-lg">
-                Sign up
+                <Icon name="fa6-solid:user-plus" class="mr-2 text-[16px] align-[-2px]" />Sign up
               </NuxtLink>
               <NuxtLink to="/authentication/signIn" @click="toggleMenu"
                 class="pl-[12px] block py-2 text-gray-700 hover:bg-gray-100 rounded-lg">
-                Log in
+                <Icon name="fa6-solid:right-to-bracket" class="mr-2 text-[16px] align-[-2px]" />Log in
               </NuxtLink>
             </div>
           </div>

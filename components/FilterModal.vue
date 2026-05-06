@@ -20,44 +20,31 @@
       </div>
 
       <div class="mt-4">
-        <div class="mb-[10px] pl-[6px] flex items-center border-[2px] border-gray-300 py-[4px] rounded-[12px]">
+        <div class="mb-[10px] pl-[6px] flex items-center gap-2 border-[2px] border-gray-300 py-[4px] rounded-[12px]">
+          <Icon name="fa6-solid:magnifying-glass" class="text-gray-400 text-[14px] ml-1" />
           <input type="text" placeholder="Search by title" v-model="title"
-            class="outline-hidden pl-[5px] text-[14px] w-full" />
+            class="outline-hidden py-1.5 pr-3 text-[14px] w-full" />
         </div>
 
         <div class="mb-6 grid grid-cols-2 gap-2">
           <input type="text" placeholder="Enter Country Name" v-model="country"
-            class="pl-[10px] pr-2 py-[4px] text-[13px] outline-hidden border-[2px] border-gray-300 rounded-[12px]" />
+            class="px-3 py-2.5 text-[13px] outline-hidden border-[2px] border-gray-300 rounded-[12px]" />
           <input type="text" placeholder="Enter Suburb of Country (optional*)" v-model="suburb"
-            class="pl-[10px] pr-2 py-[4px] text-[13px] outline-hidden border-[2px] border-gray-300 rounded-[12px]" />
+            class="px-3 py-2.5 text-[13px] outline-hidden border-[2px] border-gray-300 rounded-[12px]" />
         </div>
 
         <div class="mb-[45px]">
           <h3 class="font-medium">Price Range</h3>
           <p class="text-[12px] mb-[15px] text-gray-500">Nightly prices before fees and taxes</p>
-          <div class="xl:pl-[12px] flex overflow-hidden rotate-180 scale-x-[-1] w-full mb-2">
-            <div v-for="(randomHeight, index) in heights" :key="index"
-              :class="`w-full ${isInRange(index) ? 'bg-pink-500' : 'bg-gray-300'}`"
-              :style="{ flex: '0 0 auto', width: `${barWidth}px`, marginRight: '1px', height: `${randomHeight}px` }"></div>
+          <div class="xl:pl-[12px] flex items-end gap-[2px] h-[90px] w-full mb-2">
+            <div v-for="(h, index) in heights" :key="index" class="flex-1 rounded-t-sm"
+              :class="isInRange(index) ? 'bg-pink-500' : 'bg-gray-300'" :style="{ height: `${h}%` }"></div>
           </div>
           <div class="flex justify-between mt-2">
             <span>${{ minPrice }}</span>
-            <span>${{ maxPrice }}+</span>
+            <span>${{ maxPrice }}{{ maxPrice >= 250 ? '+' : '' }}</span>
           </div>
-          <div class="relative mt-8">
-            <input type="range"
-              class="absolute w-full slider-thumb text-rose-700 appearance-none bg-transparent z-20 pointer-events-auto"
-              style="top: -15px"
-              min="10" max="250" v-model.number="minPrice" />
-            <div class="absolute inset-0 bg-gray-300 h-1 rounded-full" style="top: 0"></div>
-            <div class="absolute bg-pink-500 h-1 rounded-full"
-              :style="{ left: `${((minPrice - 10) / 240) * 100}%`, right: `${100 - ((maxPrice - 10) / 240) * 100}%`, top: 0 }">
-            </div>
-            <input type="range"
-              class="absolute w-full slider-thumb2 appearance-none bg-transparent z-20 pointer-events-auto"
-              style="top: 15px"
-              min="10" max="250" v-model.number="maxPrice" />
-          </div>
+          <PriceRange class="mt-6" v-model:min="minPrice" v-model:max="maxPrice" />
         </div>
 
         <div class="pt-[15px] mb-6 border-t-[2px] border-gray-300 border-b-[2px] pb-[28px]">
@@ -98,41 +85,19 @@
         </div>
 
         <div class="mb-6">
-          <div @click="isCategoryModalOpen = true" class="flex items-center mb-[20px]">
-            <div class="text-[17px] text-rose-800 font-[600]">Selected Category:</div>
-            <div
-              class="bg-linear-to-r text-[12px] ml-[20px] from-rose-600 to-rose-900 text-white px-[15px] py-[3px] rounded-lg">
-              {{ category || 'Select a category' }}
-            </div>
-          </div>
-        </div>
-
-        <div v-if="isCategoryModalOpen"
-          class="fixed inset-0 z-50 bg-black/50 flex items-start justify-center pt-16 px-2">
-          <div
-            class="bg-white w-full md:max-w-5xl max-h-[75vh] overflow-y-auto flex flex-col no-scrollbar p-6 rounded-2xl shadow-2xl">
-            <div class="flex justify-between items-center mb-6">
-              <h3 class="text-[20px] font-[700] text-rose-700">Choose Your Property Type</h3>
-              <button @click="isCategoryModalOpen = false"
-                class="text-[32px] text-gray-400 hover:text-rose-600 transition duration-200">
-                <Icon name="close-circle" />
-              </button>
-            </div>
-            
-            <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3">
-              <div v-for="category in categories" :key="category.name"
-                class="flex flex-col items-center justify-center px-3 py-5 bg-linear-to-br from-gray-50 to-gray-100 border-2 border-gray-200 rounded-xl shadow-xs cursor-pointer hover:from-rose-50 hover:to-rose-100 hover:border-rose-400 hover:shadow-lg transition duration-300 hover:scale-105"
-                @click="handleCategoryClick(category.name)">
-                <Icon :name="category.icon" class="text-[28px] text-rose-600 mb-3" />
-                <span class="text-center text-[11px] font-[500] text-gray-800 leading-tight">{{ category.name }}</span>
-              </div>
-            </div>
+          <h3 class="font-medium mb-3">Property Type</h3>
+          <div class="grid grid-cols-4 gap-1.5">
+            <button v-for="item in categories" :key="item.name" type="button" @click="category = item.name"
+              :class="['flex flex-col items-center justify-center px-1 py-2 border-2 rounded-xl transition duration-200', category === item.name ? 'border-rose-500 bg-rose-50 text-rose-700' : 'border-gray-200 bg-white text-gray-800 hover:border-rose-300']">
+              <Icon :name="item.icon" class="text-[18px] text-rose-600 mb-1" />
+              <span class="text-center text-[10px] font-[500] leading-tight">{{ item.name }}</span>
+            </button>
           </div>
         </div>
       </div>
 
       <div class="flex justify-between items-center mt-6 mb-[18px]">
-        <button class="text-gray-700 underline hover:text-black" @click="resetFilters">Clear all</button>
+        <button class="text-gray-700 underline hover:text-black" @click="resetFilters"><Icon name="fa6-solid:rotate-left" class="mr-1 align-[-2px]" />Clear all</button>
         <button
           class="bg-rose-700 flex items-center text-white font-[600] px-[15px] py-[3px] rounded-[20px] hover:bg-rose-900 duration-200"
           @click="logValues">
@@ -154,44 +119,31 @@
         </div>
 
         <div class="mt-4">
-          <div class="mb-[10px] pl-[6px] flex items-center border-[2px] border-gray-300 py-[4px] rounded-[12px]">
+          <div class="mb-[10px] pl-[6px] flex items-center gap-2 border-[2px] border-gray-300 py-[4px] rounded-[12px]">
+          <Icon name="fa6-solid:magnifying-glass" class="text-gray-400 text-[14px] ml-1" />
             <input type="text" placeholder="Search by title" v-model="title"
-              class="outline-hidden pl-[5px] text-[14px] w-full" />
+              class="outline-hidden py-1.5 pr-3 text-[14px] w-full" />
           </div>
 
           <div class="mb-6 grid grid-cols-2 gap-2">
             <input type="text" placeholder="Enter Country Name" v-model="country"
-              class="pl-[10px] pr-2 py-[4px] text-[13px] outline-hidden border-[2px] border-gray-300 rounded-[12px]" />
+              class="px-3 py-2.5 text-[13px] outline-hidden border-[2px] border-gray-300 rounded-[12px]" />
             <input type="text" placeholder="Enter Suburb of Country (optional*)" v-model="suburb"
-              class="pl-[10px] pr-2 py-[4px] text-[13px] outline-hidden border-[2px] border-gray-300 rounded-[12px]" />
+              class="px-3 py-2.5 text-[13px] outline-hidden border-[2px] border-gray-300 rounded-[12px]" />
           </div>
 
           <div class="mb-[65px]">
             <h3 class="font-medium">Price Range</h3>
             <p class="text-[12px] mb-[15px] text-gray-500">Nightly prices before fees and taxes</p>
-            <div class="xl:pl-[12px] flex overflow-hidden rotate-180 scale-x-[-1] w-full mb-2">
-              <div v-for="(randomHeight, index) in heights" :key="index"
-                :class="`w-full ${isInRange(index) ? 'bg-pink-500' : 'bg-gray-300'}`"
-                :style="{ flex: '0 0 auto', width: `${barWidth}px`, marginRight: '1px', height: `${randomHeight}px` }"></div>
+            <div class="xl:pl-[12px] flex items-end gap-[2px] h-[90px] w-full mb-2">
+              <div v-for="(h, index) in heights" :key="index" class="flex-1 rounded-t-sm"
+                :class="isInRange(index) ? 'bg-pink-500' : 'bg-gray-300'" :style="{ height: `${h}%` }"></div>
             </div>
             <div class="flex justify-between mt-2">
               <span>${{ minPrice }}</span>
-              <span>${{ maxPrice }}+</span>
+              <span>${{ maxPrice }}{{ maxPrice >= 250 ? '+' : '' }}</span>
             </div>
-            <div class="relative mt-8">
-              <input type="range"
-                class="absolute w-full slider-thumb text-rose-700 appearance-none bg-transparent z-20 pointer-events-auto"
-                style="top: -15px"
-                min="10" max="250" v-model.number="minPrice" />
-              <div class="absolute inset-0 bg-gray-300 h-1 rounded-full" style="top: 0"></div>
-              <div class="absolute bg-pink-500 h-1 rounded-full"
-                :style="{ left: `${((minPrice - 10) / 240) * 100}%`, right: `${100 - ((maxPrice - 10) / 240) * 100}%`, top: 0 }">
-              </div>
-              <input type="range"
-                class="absolute w-full slider-thumb2 appearance-none bg-transparent z-20 pointer-events-auto"
-                style="top: 15px"
-                min="10" max="250" v-model.number="maxPrice" />
-            </div>
+            <PriceRange class="mt-6" v-model:min="minPrice" v-model:max="maxPrice" />
           </div>
 
           <div class="pt-[15px] mb-6 border-t-[2px] border-gray-300 border-b-[2px] pb-[28px]">
@@ -232,41 +184,19 @@
           </div>
 
           <div class="mb-6">
-            <div @click="isCategoryModalOpen = true" class="flex items-center mb-[20px]">
-              <div class="text-[17px] text-rose-800 font-[600]">Selected Category:</div>
-              <div
-                class="bg-linear-to-r text-[12px] ml-[20px] from-rose-600 to-rose-900 text-white px-[15px] py-[3px] rounded-lg">
-                {{ category || 'Select a category' }}
-              </div>
-            </div>
-          </div>
-
-          <div v-if="isCategoryModalOpen"
-            class="fixed inset-0 z-50 items-start justify-center pt-16 px-2">
-            <div
-              class="bg-white w-full md:max-w-5xl max-h-[70vh] overflow-y-auto flex flex-col no-scrollbar p-6 rounded-2xl shadow-2xl">
-              <div class="flex justify-between items-center mb-6">
-                <h3 class="text-[20px] font-[700] text-rose-700">Choose Your Property Type</h3>
-                <button @click="isCategoryModalOpen = false"
-                  class="text-[32px] text-gray-400 hover:text-rose-600 transition duration-200">
-                  <Icon name="close-circle" />
-                </button>
-              </div>
-              
-              <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3">
-                <div v-for="category in categories" :key="category.name"
-                  class="flex flex-col items-center justify-center px-3 py-5 bg-linear-to-br from-gray-50 to-gray-100 border-2 border-gray-200 rounded-xl shadow-xs cursor-pointer hover:from-rose-50 hover:to-rose-100 hover:border-rose-400 hover:shadow-lg transition duration-300 hover:scale-105"
-                  @click="handleCategoryClick(category.name)">
-                  <Icon :name="category.icon" class="text-[28px] text-rose-600 mb-3" />
-                  <span class="text-center text-[11px] font-[500] text-gray-800 leading-tight">{{ category.name }}</span>
-                </div>
-              </div>
+            <h3 class="font-medium mb-3">Property Type</h3>
+            <div class="grid grid-cols-4 gap-1.5">
+              <button v-for="item in categories" :key="item.name" type="button" @click="category = item.name"
+                :class="['flex flex-col items-center justify-center px-1 py-2 border-2 rounded-xl transition duration-200', category === item.name ? 'border-rose-500 bg-rose-50 text-rose-700' : 'border-gray-200 bg-white text-gray-800 hover:border-rose-300']">
+                <Icon :name="item.icon" class="text-[18px] text-rose-600 mb-1" />
+                <span class="text-center text-[10px] font-[500] leading-tight">{{ item.name }}</span>
+              </button>
             </div>
           </div>
         </div>
 
         <div class="flex justify-between items-center mt-6 mb-[18px]">
-          <button class="text-gray-700 underline hover:text-black" @click="resetFilters">Clear all</button>
+          <button class="text-gray-700 underline hover:text-black" @click="resetFilters"><Icon name="fa6-solid:rotate-left" class="mr-1 align-[-2px]" />Clear all</button>
           <button
             class="bg-rose-700 flex items-center text-white font-[600] px-[15px] py-[3px] rounded-[20px] hover:bg-rose-900 duration-200"
             @click="logValues">
@@ -283,8 +213,10 @@ import { ref, onMounted, computed, watch } from "vue";
 import { useRouter } from "vue-router";
 import { useAuthStore } from "../store/auth";
 import { gsap } from "gsap";
+import PriceRange from "./PriceRange.vue";
 
 export default {
+  components: { PriceRange },
   props: {
     onClose: {
       required: true,
@@ -301,7 +233,8 @@ export default {
     const bathrooms = ref(0);
     const category = ref("Apartment");
     const isCategoryModalOpen = ref(false);
-    const heights = ref([]);
+    // Fixed histogram: one bar per $5 step from $10, so it no longer changes on every open.
+    const heights = Array.from({ length: 50 }, (_, i) => 30 + Math.round(35 * Math.abs(Math.sin(i * 0.7)) + 25 * Math.abs(Math.cos(i * 0.23))));
     const isDesktop = ref(false);
     const barWidth = ref(6.5);
     const containerWidth = ref(500);
@@ -376,20 +309,9 @@ export default {
       },
     };
 
-    const calculateBars = () => {
-      const container = isDesktop.value ? 500 : window.innerWidth - 48;
-      containerWidth.value = container;
-      const numBars = Math.floor((container - 12) / (barWidth.value + 1));
-      heights.value = Array.from({ length: numBars }, () => Math.floor(Math.random() * (80 - 10 + 1)) + 10);
-    };
-
     onMounted(() => {
-      calculateBars();
       checkScreenSize();
-      window.addEventListener('resize', () => {
-        checkScreenSize();
-        calculateBars();
-      });
+      window.addEventListener('resize', checkScreenSize);
     });
 
     const handleCategoryClick = (selectedCategory) => {

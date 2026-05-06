@@ -30,7 +30,7 @@ onMounted(() => {
 
 <template>
   <NuxtLayout>
-    <main class="min-h-[70vh] bg-slate-100 flex items-center justify-center px-6 py-16">
+    <main class="min-h-screen w-full bg-slate-100 flex items-center justify-center px-6 pt-28 pb-16">
       <div class="w-full max-w-xl flex flex-col items-center text-center">
         <img ref="art" src="/illustrations/404-house.svg" alt="" width="400" height="300"
           class="w-[min(360px,80vw)] h-auto" />
