@@ -32,7 +32,7 @@
               </button>
               <div @click="toggleMenu"
                 class="flex items-center gap-2 rounded-full pl-3 pr-1.5 py-1.5 bg-gray-50 hover:shadow-md transition-shadow">
-                <Icon name="material-symbols:menu" class="text-[20px] text-gray-500 sm:block hidden" />
+                <Icon name="material-symbols-light:menu" class="text-[20px] text-gray-500 sm:block hidden" />
                 <div
                   class="w-[24px] h-[24px] bg-gray-400 flex items-center justify-center rounded-full overflow-hidden">
                   <Icon name="fa:user" class="text-[14px] text-white" />
@@ -120,7 +120,7 @@
         </div>
         <div class="w-[15%] flex pl-[15px] justify-center">
           <div class="border-[2px] p-1 w-[45px] h-[45px] border-gray-300 rounded-full bg-gray-100">
-            <Icon name="material-symbols:list" @click="toggleMenu" class="text-gray-500 mt-[1px]" size="32" />
+            <Icon name="material-symbols-light:list" @click="toggleMenu" class="text-gray-500 mt-[1px]" size="32" />
           </div>
         </div>
       </div>

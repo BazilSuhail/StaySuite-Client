@@ -101,7 +101,7 @@
         <button
           class="bg-rose-700 flex items-center text-white font-[600] px-[15px] py-[3px] rounded-[20px] hover:bg-rose-900 duration-200"
           @click="logValues">
-          <Icon name="material-symbols:search" class="text-[17px] mt-[3px] mr-[3px]" />
+          <Icon name="material-symbols-light:search" class="text-[17px] mt-[3px] mr-[3px]" />
           <span class="text-[14px]">Search</span>
         </button>
       </div>
@@ -200,7 +200,7 @@
           <button
             class="bg-rose-700 flex items-center text-white font-[600] px-[15px] py-[3px] rounded-[20px] hover:bg-rose-900 duration-200"
             @click="logValues">
-            <Icon name="material-symbols:search" class="text-[17px] mt-[3px] mr-[3px]" />
+            <Icon name="material-symbols-light:search" class="text-[17px] mt-[3px] mr-[3px]" />
             <span class="text-[14px]">Search</span>
           </button>
         </div>

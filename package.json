@@ -7,34 +7,34 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "lint": "oxlint ."
   },
   "dependencies": {
     "@pinia/nuxt": "1.0.3",
     "@popperjs/core": "2.11.8",
-    "@samk-dev/nuxt-vcalendar": "1.0.4",
     "@vueuse/motion": "3.0.3",
-    "axios": "1.21.1",
+    "axios": "1.22.0",
     "gsap": "^3.15.1",
-    "nuxt": "4.7.0",
-    "ogl": "1.0.11",
+    "nuxt": "4.7.1",
     "pinia": "4.1.0",
     "socket.io-client": "4.8.4",
-    "vue": "3.5.46",
+    "vue": "3.5.47",
     "vue-cal": "4.10.2",
-    "vue-router": "5.5.3"
+    "vue-router": "5.6.1",
+    "zustand": "^5.1.0"
   },
   "devDependencies": {
     "@iconify-json/fa": "1.2.2",
     "@iconify-json/fa6-solid": "1.2.4",
     "@iconify-json/flowbite": "1.2.7",
     "@iconify-json/ic": "1.2.4",
-    "@iconify-json/material-symbols-light": "1.2.102",
+    "@iconify-json/material-symbols-light": "1.2.103",
     "@iconify-json/tdesign": "1.2.20",
-    "@nuxt/icon": "2.6.3",
-    "@tailwindcss/postcss": "^4.3.5",
+    "@nuxt/icon": "2.6.5",
+    "@tailwindcss/vite": "4.3.5",
     "nuxt-icon": "^1.0.0-beta.7",
-    "postcss": "8.5.34",
+    "oxlint": "^1.96.0",
     "tailwindcss": "4.3.5"
   }
 }

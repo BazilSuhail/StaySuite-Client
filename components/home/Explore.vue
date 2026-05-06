@@ -15,7 +15,7 @@ const places = [
 <template>
   <section class="explore [padding:0_var(--frame)] lg:w-[90vw] lg:mx-auto" id="explore" aria-labelledby="explore-title">
     <div class="map isolate rounded-[var(--r-lg)] bg-dark [height:clamp(560px,90svh,920px)] text-on-dark relative overflow-hidden mob:[height:max(600px,88svh)]" data-map="">
-      <div class="map-ph absolute inset-0 after:content-[''] after:absolute after:inset-0 after:[background:radial-gradient(46%_40%,#141414c7,#0000_100%)]">
+      <div class="map-ph absolute inset-0 after:content-[''] after:absolute after:inset-0 after:[background:radial-gradient(46%_40%_at_50%_50%,#141414c7,#0000_100%)]">
         <img
           class="map-img object-cover [object-position:50%_22%] w-full h-full"
           :src="AIRBNB_IMAGES[0]"

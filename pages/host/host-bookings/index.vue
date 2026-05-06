@@ -68,7 +68,7 @@
 
           <p class="mt-[15px] ml-[53px] flex space-x-3 items-center text-rose-600 cursor-pointer underline"
             @click="fetchGuestDetails(booking.userID)">
-            <Icon name="material-symbols:phone-in-talk-rounded" class="text-[19px]" />
+            <Icon name="material-symbols-light:phone-in-talk-rounded" class="text-[19px]" />
             <span>User Contact/Info</span>
           </p>
 
@@ -153,7 +153,7 @@
 
           <div class="mt-4 border-t-[2px] pt-[8px]">
             <p class="flex items-center gap-2">
-              <Icon name="material-symbols:person-celebrate" class="text-purple-500  text-[22px]" />
+              <Icon name="material-symbols-light:person-celebrate" class="text-purple-500  text-[22px]" />
               <strong>Social Links:</strong>
             </p>
             <ul class="list-none mt-3 flex gap-[8px]">

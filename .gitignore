@@ -12,6 +12,7 @@ node_modules
 
 # Logs
 logs
+*.lock
 *.log
 
 # Misc

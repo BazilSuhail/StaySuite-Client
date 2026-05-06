@@ -10,7 +10,7 @@ export const isLoggedIn = () => {
       const isTokenExpired = payload.exp * 1000 < Date.now();
       return !isTokenExpired;
     }
-    catch (err) {
+    catch {
       console.warn('Invalid token structure');
       return false;
     }

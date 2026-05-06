@@ -1,10 +1,11 @@
+import tailwindcss from '@tailwindcss/vite'
+
 export default defineNuxtConfig({
   compatibilityDate: '2024-11-01', 
   modules: [
     '@nuxt/icon',
     '@vueuse/motion/nuxt',
     '@pinia/nuxt',
-    '@samk-dev/nuxt-vcalendar',
   ],
   devtools: { enabled: false },
   css: [
@@ -12,10 +13,8 @@ export default defineNuxtConfig({
     '@/assets/css/theme.css',
   ],
   
-  postcss: {
-    plugins: {
-      '@tailwindcss/postcss': {},
-    },
+  vite: {
+    plugins: [tailwindcss()],
   },
   plugins: [
     '~/plugins/pinia.js',
