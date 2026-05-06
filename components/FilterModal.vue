@@ -211,7 +211,7 @@
 <script>
 import { ref, onMounted, computed, watch } from "vue";
 import { useRouter } from "vue-router";
-import { useAuthStore } from "../store/auth";
+import { useSearchStore } from "../store/search";
 import { gsap } from "gsap";
 import PriceRange from "./PriceRange.vue";
 
@@ -342,7 +342,7 @@ export default {
         category: category.value,
       };
       console.log(searchFilters);
-      useAuthStore().setSearchFilters(searchFilters);
+      useSearchStore().setFilters(searchFilters);
 
       router.push("/listing/search-listing");
       toggleClose();

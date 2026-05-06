@@ -167,11 +167,11 @@
 import { ref, computed, onMounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import axios from 'axios';
-import { useAuthStore } from '@/store/auth.js';
+import { useToastStore } from '@/store/toast.js';
 
 const { listingId, hostId } = useRoute().params;
 const router = useRouter();
-const { showToast } = useAuthStore();
+const { show: showToast } = useToastStore();
 
 const listingDetails = ref(null);
 const listingPrice = ref(20);

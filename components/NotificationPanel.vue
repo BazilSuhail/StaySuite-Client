@@ -384,6 +384,7 @@
 <script>
 import { computed, watch } from 'vue';
 import { useAuthStore } from '../store/auth';
+import { useNotificationStore } from '../store/notifications';
 import axios from 'axios';
 import NotificationSkeletonLoader from '@/components/Loaders/NotificationSkeletonLoader.vue';
 
@@ -408,8 +409,9 @@ export default {
   },
   setup(props) {
     const authStore = useAuthStore();
-    const notifications = computed(() => authStore.notifications);
-    const userNotifications = computed(() => authStore.userNotifications);
+    const notificationStore = useNotificationStore();
+    const notifications = computed(() => notificationStore.notifications);
+    const userNotifications = computed(() => notificationStore.userNotifications);
     const userRole = computed(() => authStore.userRole);
 
     return {
@@ -417,6 +419,7 @@ export default {
       userNotifications,
       userRole,
       authStore,
+      notificationStore,
     };
   },
   watch: {
@@ -435,14 +438,14 @@ export default {
       if (this.isLoadingNotifications) return; // Prevent multiple simultaneous requests
 
       // Show loader if no notifications exist yet
-      if (this.authStore.notifications.length === 0 && this.authStore.userNotifications.length === 0) {
+      if (this.notificationStore.notifications.length === 0 && this.notificationStore.userNotifications.length === 0) {
         this.isLoadingNotifications = true;
       }
 
       try {
         const token = localStorage.getItem('token');
         if (token) {
-          await this.authStore.fetchUserNotifications(token);
+          await this.notificationStore.fetchUserNotifications();
         }
       } catch (error) {
         console.error('Error loading notifications:', error);

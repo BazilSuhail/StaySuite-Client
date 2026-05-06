@@ -21,8 +21,7 @@
     "socket.io-client": "4.8.4",
     "vue": "3.5.47",
     "vue-cal": "4.10.2",
-    "vue-router": "5.6.1",
-    "zustand": "^5.1.0"
+    "vue-router": "5.6.1"
   },
   "devDependencies": {
     "@iconify-json/fa": "1.2.2",

@@ -246,6 +246,7 @@
 <script>
 import { ref, onMounted, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
+import { storeToRefs } from 'pinia';
 import { useAuthStore } from '@/store/auth';
 import Reviews from '@/components/Reviews.vue';
 import AddRating from '@/components/AddRating.vue';
@@ -277,7 +278,7 @@ export default {
     const listingId = route.params.listingId;
     const router = useRouter();
     const authStore = useAuthStore();
-    const userRole = authStore.userRole;
+    const { userRole } = storeToRefs(authStore);
     //const { listingId } = route.params;
     const listing = ref(null);
     const hostListingId = ref(null);

@@ -267,7 +267,8 @@
 <script>
 import { ref } from 'vue';
 import { storeToRefs } from "pinia";
-import { useAuthStore } from "../store/auth.js"
+import { useAuthStore } from "../store/auth.js";
+import { useNotificationStore } from "../store/notifications.js";
 import FiltersModal from '@/components/FilterModal.vue';
 import NotificationPanel from '@/components/NotificationPanel.vue';
 import { useRouter } from "vue-router";
@@ -283,6 +284,8 @@ export default {
     const isFiltersModalOpen = ref(false);
     const userStore = useAuthStore();
     const userStored = storeToRefs(userStore);
+    const notificationStore = useNotificationStore();
+    const notificationStored = storeToRefs(notificationStore);
     const router = useRouter();
     
     return {
@@ -290,8 +293,8 @@ export default {
       isFiltersModalOpen,
       user: userStored.user,
       userRole: userStored.userRole,
-      notifications: userStored.notifications,
-      userNotifications: userStored.userNotifications,
+      notifications: notificationStored.notifications,
+      userNotifications: notificationStored.userNotifications,
       logout: userStore.logout,
     };
   },

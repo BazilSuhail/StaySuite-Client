@@ -2,10 +2,10 @@
 import { computed, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import axios from 'axios'
-import { useAuthStore } from '@/store/auth'
+import { useToastStore } from '@/store/toast'
 
 const router = useRouter()
-const { showToast } = useAuthStore()
+const { show: showToast } = useToastStore()
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const ROLES = ['Guest', 'Host']

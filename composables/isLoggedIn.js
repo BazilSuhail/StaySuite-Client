@@ -1,17 +1,3 @@
- 
-export const isLoggedIn = () => {
-    const token = localStorage.getItem('token');
-    if (!token) {
-      return false;
-    }
-  
-    try {
-      const payload = JSON.parse(atob(token.split('.')[1]));
-      const isTokenExpired = payload.exp * 1000 < Date.now();
-      return !isTokenExpired;
-    }
-    catch {
-      console.warn('Invalid token structure');
-      return false;
-    }
-  };
+import { getToken, isTokenValid } from '@/utils/session';
+
+export const isLoggedIn = () => isTokenValid(getToken());

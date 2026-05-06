@@ -59,11 +59,13 @@
 import { reactive, ref } from 'vue';
 import axios from 'axios';
 import { useAuthStore } from '@/store/auth';
+import { useToastStore } from '@/store/toast';
 import { useRouter } from 'vue-router';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const { login, showToast } = useAuthStore();
+const { login } = useAuthStore();
+const { show: showToast } = useToastStore();
 const router = useRouter();
 
 const form = reactive({ email: '', password: '', remember: false });

@@ -115,7 +115,7 @@
 <script>
 import axios from "axios";
 import { useRouter } from "vue-router";
-import { useAuthStore } from "@/store/auth.js";
+import { useSearchStore } from "@/store/search.js";
 
 export default {
     data() {
@@ -125,9 +125,9 @@ export default {
         };
     },
     setup() {
-        const auth = useAuthStore();
+        const search = useSearchStore();
         const router = useRouter();
-        return { auth, router };
+        return { search, router };
     },
     mounted() {
         this.loadFavorites();
@@ -138,7 +138,7 @@ export default {
             try {
                 const response = await axios.post(
                     `${import.meta.env.VITE_REACT_APP_API_BASE_URL}/air-bnb/home/filtered-listings`,
-                    this.auth.searchfilters
+                    this.search.filters
                 );
                 this.results = response.data;
             } catch (error) {
