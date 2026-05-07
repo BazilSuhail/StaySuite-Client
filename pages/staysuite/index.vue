@@ -115,7 +115,7 @@
     >
       <div class="mb-[30px]">
         <div class="w-[100px] h-[100px] rounded-full bg-linear-to-br from-rose-100 to-pink-100 flex items-center justify-center mx-auto mb-[20px] shadow-lg">
-          <Icon name="fa6-solid:search" class="text-rose-600 text-[48px]" />
+          <Icon name="fa6-solid:magnifying-glass" class="text-rose-600 text-[48px]" />
         </div>
       </div>
       <h3 class="text-[24px] font-[700] text-gray-800 mb-[8px]">No listings found</h3>
@@ -126,7 +126,7 @@
         @click="category = 'All'; updateCategory('All')"
         class="bg-linear-to-r from-rose-600 to-rose-700 hover:from-rose-700 hover:to-red-700 text-white font-[600] px-[24px] py-[12px] rounded-full transition-all duration-300 shadow-lg hover:shadow-xl flex items-center gap-2"
       >
-        <Icon name="fa6-solid:redo" class="text-[14px]" />
+        <Icon name="fa6-solid:rotate-right" class="text-[14px]" />
         Reset Filters
       </button>
     </div>
@@ -205,7 +205,7 @@ const fetchListings = async (page, category) => {
   loading.value = true;
   try {
     const response = await axios.get(
-      `${import.meta.env.VITE_REACT_APP_API_BASE_URL}/air-bnb/home/listings`,
+      `${useRuntimeConfig().public.apiBase}/air-bnb/home/listings`,
       {
         params: { page, limit: 10, category },
       }
@@ -243,7 +243,11 @@ const navigateToListing = (id) => {
 onMounted(() => {
   const saved = localStorage.getItem('favorites');
   if (saved) {
-    favorites.value = JSON.parse(saved);
+    try {
+      favorites.value = JSON.parse(saved);
+    } catch (e) {
+      favorites.value = [];
+    }
   }
   fetchListings(currentPage.value, category.value);
 });

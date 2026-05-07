@@ -212,7 +212,7 @@ export default {
       try {
         const token = localStorage.getItem('token');
         const response = await axios.get(
-          `${import.meta.env.VITE_REACT_APP_API_BASE_URL}/air-bnb/manage-bookings/host-listings-bookings`,
+          `${useRuntimeConfig().public.apiBase}/air-bnb/manage-bookings/host-listings-bookings`,
           {
             headers: { Authorization: `Bearer ${token}` },
           }
@@ -230,7 +230,7 @@ export default {
       try {
         const token = localStorage.getItem('token');
         await axios.put(
-          `${import.meta.env.VITE_REACT_APP_API_BASE_URL}/air-bnb/manage-bookings/update-booking-status`,
+          `${useRuntimeConfig().public.apiBase}/air-bnb/manage-bookings/update-booking-status`,
           { bookingID, status },
           { headers: { Authorization: `Bearer ${token}` } }
         );
@@ -247,7 +247,7 @@ export default {
       modalLoading.value = true;
       try {
         const response = await axios.get(
-          `${import.meta.env.VITE_REACT_APP_API_BASE_URL}/air-bnb/manage-bookings/get-reservers-details/${userId}`,
+          `${useRuntimeConfig().public.apiBase}/air-bnb/manage-bookings/get-reservers-details/${userId}`,
           { headers: { Authorization: `Bearer ${localStorage.getItem('token')}` } }
         );
         guestDetails.value = response.data;

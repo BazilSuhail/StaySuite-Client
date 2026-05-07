@@ -134,34 +134,6 @@
 
 /* ---------- Fonts: Questrial from Google Fonts (loaded by the @import at the top) ---------- */
 
-/* ---------- Keyframes ---------- */
-@keyframes ring {
-    0% {
-        opacity: 0.55;
-        transform: scale(1);
-    }
-    to {
-        opacity: 0;
-        transform: scale(3.4);
-    }
-}
-@keyframes sheet-up {
-    from {
-        transform: translateY(100%);
-    }
-    to {
-        transform: translateY(0);
-    }
-}
-@keyframes veil-in {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
-}
-
 /* ---------- Range input pseudo-elements (cannot be expressed as element utilities) ---------- */
 @layer components {
     .drb .range::-webkit-slider-runnable-track {

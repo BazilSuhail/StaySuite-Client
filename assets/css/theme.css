@@ -4,6 +4,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Questrial&display=swap');
 
 :root {
+  --ease: cubic-bezier(.2, .7, .2, 1);
   --paper: #e9edec;
   --card: #ffffff;
   --ph: #dfe4e3;

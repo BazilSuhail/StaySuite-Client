@@ -268,7 +268,7 @@ export default {
         async fetchUserProfile() {
             try {
                 const token = localStorage.getItem('token');
-                const response = await axios.get(`${import.meta.env.VITE_REACT_APP_API_BASE_URL}/air-bnb/profile/user-info`, {
+                const response = await axios.get(`${useRuntimeConfig().public.apiBase}/air-bnb/profile/user-info`, {
                     headers: { Authorization: `Bearer ${token}` },
                 });
                 this.userInfo = response.data;
@@ -327,7 +327,7 @@ export default {
                     ...this.updatedData,
                     profilePicture: this.selectedAvatar || this.userInfo.profilePicture, // Include avatar in profile update
                 };
-                const response = await axios.put(`${import.meta.env.VITE_REACT_APP_API_BASE_URL}/air-bnb/profile/update-info`, updatedProfile, {
+                const response = await axios.put(`${useRuntimeConfig().public.apiBase}/air-bnb/profile/update-info`, updatedProfile, {
                     headers: { Authorization: `Bearer ${token}` },
                 });
                 this.userInfo = response.data;

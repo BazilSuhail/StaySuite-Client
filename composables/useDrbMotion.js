@@ -3,10 +3,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { onMounted, onBeforeUnmount } from 'vue';
 
 
-const HERO_KEYFRAMES = [.1302, .6884, .2552, .6803, .1288, .6887, .2538, .6804, .1273, .6887, .2525, .6804, .126, .6887, .2512, .6805, .1245, .6887, .2499, .6805, .123, .6887, .2485, .6806, .1217, .6889, .2471, .6807, .12, .689, .2456, .6807, .1185, .689, .2442, .6807, .1169, .689, .2427, .6808, .1152, .6891, .2412, .6808, .1135, .6892, .2397, .6808, .1121, .6892, .2382, .6809, .1103, .6892, .2366, .681, .1087, .6894, .235, .681, .1068, .6895, .2333, .6811, .1051, .6896, .2317, .6811, .1032, .6895, .23, .6811, .1014, .6895, .2282, .6811, .0996, .6897, .2264, .6812, .0976, .6898, .2246, .6811, .0956, .6898, .2228, .6812, .0937, .6898, .2209, .6812, .0916, .6897, .219, .6812, .0895, .6897, .2171, .6812, .0874, .6898, .2152, .6812, .0854, .6898, .2132, .6812, .0833, .6898, .2112, .6812, .0811, .6897, .2092, .6812, .0789, .6897, .2071, .6812, .0767, .6896, .2051, .6811, .0746, .6896, .203, .681, .0724, .6895, .2008, .6809, .0701, .6894, .1987, .6809, .068, .6894, .1967, .6808, .0658, .6894, .1946, .6808, .0636, .6893, .1926, .6806, .0615, .6892, .1904, .6806, .0592, .6891, .1884, .6805, .0569, .6891, .1862, .6804, .0548, .6889, .1841, .6803, .0526, .6888, .182, .6801, .0503, .6887, .1799, .68, .048, .6887, .1778, .6798, .0458, .6884, .1757, .6796, .0438, .6883, .1737, .6794, .0416, .6881, .1717, .6792, .0394, .6879, .1697, .679, .0374, .6877, .1677, .6788, .0353, .6875, .1659, .6786, .0334, .6874, .1639, .6784, .0313, .6872, .1621, .6782, .0294, .6871, .1602, .678, .0273, .687, .1583, .6778, .0254, .6867, .1564, .6776, .0234, .6865, .1546, .6774, .0214, .6863, .1527, .6773, .0193, .6862, .1509, .677, .0175, .6859, .149, .6768, .0155, .6858, .1472, .6766, .0135, .6856, .1454, .6764, .0116, .6855, .1435, .6763, .0096, .6854, .1417, .6761, .0076, .6852, .1399, .676, .0054, .685, .1379, .6758, .0037, .685, .1361, .6757, .0017, .6848, .1343, .6755, -2e-4, .6848, .1325, .6754, -.0022, .6847, .1306, .6753, -.0042, .6845, .1287, .6751, -.0063, .6844, .1267, .6749, -.0084, .6843, .1248, .6748, -.0105, .6842, .1229, .6747, -.0126, .6841, .1209, .6746, -.0147, .6841, .1189, .6745, -.0169, .6841, .1169, .6744, -.019, .6841, .1149, .6743, -.0213, .684, .1127, .6742, -.0236, .684, .1106, .6742, -.0259, .6839, .1084, .6741, -.0281, .6839, .1062, .6742, -.0306, .684, .104, .6742, -.033, .6842, .1017, .6742, -.0354, .6842, .0994, .6742, -.0379, .6842, .0972, .6742, -.0404, .6842, .0948, .6742, -.043, .6843, .0925, .6742, -.0456, .6844, .0901, .6742, -.0481, .6845, .0877, .6743, -.0507, .6846, .0853, .6743, -.0533, .6847, .0829, .6743, -.0561, .6847, .0804, .6743, -.0587, .6848, .0779, .6744, -.0613, .6848, .0755, .6744, -.0639, .6849, .0732, .6744, -.0665, .6852, .0707, .6746, -.0678, .685, .0695, .6746];
 
 const SAVED_KEY = 'drbeen:saved';
-const HERO_TAG_OFFSET = 10;
 const REDUCED_QUERY = '(prefers-reduced-motion: reduce)';
 const DESK_QUERY = '(min-width: 821px) and (min-height: 561px), (min-width: 821px) and (orientation: portrait)';
 const MOB_QUERY = '(max-width: 820px), (max-height: 560px) and (orientation: landscape)';
@@ -44,12 +42,6 @@ function initErrorCapture(root, bag) {
   });
 }
 
-function initMenu() {
-  // The navbar menus live in React (<Navbar />) and manage their own state.
-  // Kept as a no-op so initAnchors still gets a closeMenu callback.
-  return () => {};
-}
-
 function initAnchors(reduced, closeMenu, bag) {
   bag.push(listen(document, 'click', e => {
     const a = e.target.closest('a[href^="#"]');
@@ -62,83 +54,6 @@ function initAnchors(reduced, closeMenu, bag) {
     history.replaceState(null, '', a.hash);
   }));
 }
-
-function initHeroTags(root, bag) {
-  const heroImg = root.querySelector('.hero-img');
-  const layer = root.querySelector('[data-hero-layer]');
-  const video = root.querySelector('.hero-video');
-  const tags = [...root.querySelectorAll('.ptag')];
-  // The current hero (M.jsx) has no .ptag markers; nothing to place.
-  if (!heroImg || !layer || !video || !tags.length) return { onVideoPlaying: noop };
-  const setX = tags.map(el => gsap.quickSetter(el, 'x', 'px'));
-  const setY = tags.map(el => gsap.quickSetter(el, 'y', 'px'));
-  const setOpacity = tags.map(el => gsap.quickSetter(el, 'opacity'));
-  const imgWidth = Number(heroImg.getAttribute('width'));
-  const imgHeight = Number(heroImg.getAttribute('height'));
-  let playing = false;
-
-  const mapFor = (w, h) => {
-    const lw = layer.offsetWidth;
-    const lh = layer.offsetHeight;
-    const scale = Math.max(lw / w, lh / h);
-    const iw = w * scale;
-    const ih = h * scale;
-    const ox = (parseFloat(getComputedStyle(heroImg).getPropertyValue('--ox')) || 50) / 100;
-    return (x, y) => [(lw - iw) * ox + x * iw, (lh - ih) / 2 + y * ih];
-  };
-
-  let mapImg = mapFor(imgWidth, imgHeight);
-  let mapVideo = mapFor(16, 9);
-
-  const place = (i, [x, y]) => {
-    setX[i](x);
-    setY[i](y - HERO_TAG_OFFSET);
-    setOpacity[i](gsap.utils.clamp(0, 1, (x - 24) / 70));
-  };
-
-  const placeStill = () => {
-    tags.forEach((el, i) => place(i, mapImg(Number(el.dataset.x), Number(el.dataset.y))));
-  };
-
-  const placeVideo = () => {
-    const d = video.duration || 16;
-    const half = d / 2;
-    const t = video.currentTime % d;
-    const r = (t < half ? t : d - t) / half * 8;
-    const i = Math.min(r * 12, HERO_KEYFRAMES.length / 4 - 1.001);
-    const a = Math.floor(i);
-    const o = i - a;
-    tags.forEach((_, e) => {
-      const at = k => HERO_KEYFRAMES[a * 4 + e * 2 + k] + (HERO_KEYFRAMES[(a + 1) * 4 + e * 2 + k] - HERO_KEYFRAMES[a * 4 + e * 2 + k]) * o;
-      place(e, mapVideo(at(0), at(1)));
-    });
-  };
-
-  const refresh = () => {
-    mapImg = mapFor(imgWidth, imgHeight);
-    mapVideo = mapFor(video.videoWidth || 16, video.videoHeight || 9);
-    if (playing) placeVideo();
-    else placeStill();
-  };
-
-  const tick = () => {
-    if (!video.paused) placeVideo();
-  };
-
-  gsap.set(tags, { left: 0, top: 0, xPercent: -50, yPercent: -100 });
-  placeStill();
-  bag.push(listen(window, 'resize', refresh));
-  bag.push(() => gsap.ticker.remove(tick));
-
-  return {
-    onVideoPlaying() {
-      playing = true;
-      refresh();
-      gsap.ticker.add(tick);
-    }
-  };
-}
-
 
 function initCarousel(root, reduced, bag) {
   const track = root.querySelector('[data-track]');
@@ -693,9 +608,7 @@ function initDrb(root) {
 
   const ctx = gsap.context(() => {
     initErrorCapture(root, bag);
-    const closeMenu = initMenu(root, reduced, bag);
-    initAnchors(reduced, closeMenu, bag);
-    const heroTags = initHeroTags(root, bag);
+    initAnchors(reduced, () => {}, bag);
 
     const [back, front] = root.querySelectorAll('[data-hcard]');
     if (back) gsap.set(back, BACK_REST);
@@ -715,7 +628,7 @@ function initDrb(root) {
     bag.push(onLoad(() => {
       const hero = root.querySelector('.hero');
       const band = root.querySelector('[data-band]');
-      bag.push(lazyVideo(root.querySelector('.hero-video'), hero, heroTags?.onVideoPlaying, reduced, isMobile));
+      bag.push(lazyVideo(root.querySelector('.hero-video'), hero, null, reduced, isMobile));
       bag.push(lazyVideo(root.querySelector('.band-video'), band, null, reduced, isMobile));
       ScrollTrigger.refresh();
       const target = location.hash && document.getElementById(location.hash.slice(1));

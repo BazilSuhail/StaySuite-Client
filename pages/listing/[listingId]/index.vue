@@ -279,7 +279,6 @@ export default {
     const router = useRouter();
     const authStore = useAuthStore();
     const { userRole } = storeToRefs(authStore);
-    //const { listingId } = route.params;
     const listing = ref(null);
     const hostListingId = ref(null);
     const userLoginStatus = ref(null);
@@ -288,7 +287,6 @@ export default {
     const loading = ref(true);
     const error = ref(null);
     const ratingerror = ref(null);
-    //const showModal = ref(false);
     const isListingPicturesModalOpen = ref(false);
     const ratingReviews = ref([]);
 
@@ -301,8 +299,7 @@ export default {
 
     const fetchReviewCountAndRating = async () => {
       try {
-        //const response = await useAxios(`/air-bnb/listing-rating/rating-review-count/${listingId}`);
-        const response = await axios.get(`${import.meta.env.VITE_REACT_APP_API_BASE_URL}/air-bnb/listing-rating/rating-review-count/${listingId}`);
+        const response = await axios.get(`${useRuntimeConfig().public.apiBase}/air-bnb/listing-rating/rating-review-count/${listingId}`);
         ratingReviews.value = response.data;
       } catch (err) {
         ratingerror.value = 'Failed to fetch reviews. Please try again.';
@@ -313,8 +310,7 @@ export default {
     const fetchListingDetails = async () => {
       try {
         const token = userLoginStatus.value ? localStorage.getItem('token') : null;
-        //const response = await useAxios(`/air-bnb/home/${userLoginStatus.value ? 'listings' : 'listing-details'}/${listingId}`);
-        const response = await axios.get(`${import.meta.env.VITE_REACT_APP_API_BASE_URL}/air-bnb/home/${userLoginStatus.value ? 'listings' : 'listing-details'}/${listingId}`, {
+        const response = await axios.get(`${useRuntimeConfig().public.apiBase}/air-bnb/home/${userLoginStatus.value ? 'listings' : 'listing-details'}/${listingId}`, {
           headers: token ? { Authorization: `Bearer ${token}` } : {},
         });
 

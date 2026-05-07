@@ -194,7 +194,7 @@
           <!-- Property Info -->
           <div class="border-b-2 border-rose-200 pb-[20px]">
             <p class="text-rose-700 text-[11px] font-[700] uppercase tracking-wider mb-[8px]">
-              <Icon name="fa6-solid:home" class="mr-[4px]" inline />
+              <Icon name="fa6-solid:house" class="mr-[4px]" inline />
               Property
             </p>
             <h3 class="text-[20px] font-[700] text-gray-900 mb-[6px]">{{ selectedBooking.listing.name }}</h3>
@@ -332,7 +332,7 @@ export default {
     async fetchBookings() {
       try {
         const token = localStorage.getItem('token');
-        const response = await axios.get(`${import.meta.env.VITE_REACT_APP_API_BASE_URL}/air-bnb/reservation/made-reservations`, {
+        const response = await axios.get(`${useRuntimeConfig().public.apiBase}/air-bnb/reservation/made-reservations`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         this.bookings = response.data.bookings;
@@ -346,7 +346,7 @@ export default {
     async finalizeBooking() {
       try {
         const token = localStorage.getItem('token');
-        await axios.post(`${import.meta.env.VITE_REACT_APP_API_BASE_URL}/air-bnb/reservation/finalize-booking`, {
+        await axios.post(`${useRuntimeConfig().public.apiBase}/air-bnb/reservation/finalize-booking`, {
           bookingId: this.selectedBooking._id
         }, {
           headers: { Authorization: `Bearer ${token}` }

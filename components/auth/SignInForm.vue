@@ -95,7 +95,7 @@ async function handleSubmit() {
   loading.value = true;
   try {
     const response = await axios.post(
-      `${import.meta.env.VITE_REACT_APP_API_BASE_URL}/air-bnb/auth/login`,
+      `${useRuntimeConfig().public.apiBase}/air-bnb/auth/login`,
       { email: form.email.trim(), password: form.password }
     );
     await login(response.data.token);

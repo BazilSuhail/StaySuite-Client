@@ -39,25 +39,25 @@ export default {
     components: { Step1, Step2, Step3, Step4, Step5, Step6, Step7, Step8, Step9 },
 
     setup() {
-        const currentStep = ref(5);
+        const currentStep = ref(1);
         const uploadMethod = ref("url");
         const formData = reactive({
-            name: "11",
-            summary: "a",
-            property_type: "a",
-            maxGuests: 2,
+            name: "",
+            summary: "",
+            property_type: "",
+            maxGuests: 1,
             bedrooms: 1,
             bathrooms: 1,
-            category: "Apartment",
-            price: 11100,
-            address: { street: "1", suburb: "1", country: "1" },
-            amenities: ["1"],
+            category: "",
+            price: 0,
+            address: { street: "", suburb: "", country: "" },
+            amenities: [""],
             images: { placePicture: "", coverPicture: "", additionalPictures: [] },
             additionalImages: Array(5).fill(null), // Initialize the array
         });
 
-        const setFormData = (newData) => {
-            Object.assign(formData, newData);
+        const setFormData = (d) => {
+            Object.assign(formData, typeof d === "function" ? d(formData) : d);
         };
 
         const handleChange = (e) => {
@@ -91,10 +91,9 @@ export default {
 
         const handleSubmit = async () => {
             try {
-                console.log(formData)
                 const token = localStorage.getItem("token");
                 const response = await axios.post(
-                    `${import.meta.env.VITE_REACT_APP_API_BASE_URL}/air-bnb/hosting/add-listing`,
+                    `${useRuntimeConfig().public.apiBase}/air-bnb/hosting/add-listing`,
                     formData,
                     { headers: { Authorization: `Bearer ${token}` } }
                 );
@@ -135,7 +134,6 @@ export default {
             formDataToSend.append('amenities', formData.amenities);
 
             // Create an image object
-            //const images = {};// Append images properly as FormData fields
 if (formData.placeImage) {
     formDataToSend.append('images[placeImage]', formData.placeImage);
 }
@@ -150,7 +148,7 @@ if (formData.additionalImages && formData.additionalImages.length > 0) {
             try {
                 const token = localStorage.getItem("token");
                 const response = await axios.post(
-                    `${import.meta.env.VITE_REACT_APP_API_BASE_URL}/air-bnb/hosting/add-listing-with-images`,
+                    `${useRuntimeConfig().public.apiBase}/air-bnb/hosting/add-listing-with-images`,
                     formDataToSend,
                     {
                         headers: { 

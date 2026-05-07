@@ -294,7 +294,6 @@ export default {
       user: userStored.user,
       userRole: userStored.userRole,
       notifications: notificationStored.notifications,
-      userNotifications: notificationStored.userNotifications,
       logout: userStore.logout,
     };
   },
@@ -302,9 +301,6 @@ export default {
     totalNotificationsCount() {
       // Only count LIVE socket notifications, not historical ones
       return this.notifications?.length || 0;
-    },
-    isHomePath() {
-      return this.$route.path === '/';
     },
     getNavbarClasses() {
       if (import.meta.client) {
@@ -322,8 +318,6 @@ export default {
   data() {
     return {
       isOpen: false,
-      showSearchBar: false,
-      homePath: true,
       scrollPosition: 0,
       isScrollingUp: true,
       prevScrollPosition: 0,
@@ -332,11 +326,6 @@ export default {
       navLastY: 0,
       //showFilterModal: false,
     };
-  },
-  watch: {
-    $route(newRoute) {
-      this.homePath = newRoute.path === '/';
-    },
   },
   methods: {
     toggleMenu() {
@@ -351,13 +340,6 @@ export default {
       //toggleMenu();
       this.isOpen = false;
       this.router.push('/authentication/signIn');
-    },
-    handleScroll() {
-      if (window.scrollY > 50) {
-        this.showSearchBar = true;
-      } else {
-        this.showSearchBar = false;
-      }
     },
     handleScrollDirection() {
       const currentScrollPos = window.scrollY;
@@ -388,18 +370,13 @@ export default {
       this.navHidden = hide;
       gsap.to(this.$refs.desktopNav, { yPercent: hide ? -150 : 0, duration: 0.45, ease: 'power3.out', overwrite: true });
     },
-    closeFilterModal() {
-      this.isFiltersModalOpen = false;
-    },
   },
   mounted() {
     this.navLastY = window.scrollY;
-    window.addEventListener('scroll', this.handleScroll);
     window.addEventListener('scroll', this.handleScrollDirection);
     window.addEventListener('scroll', this.handleNavVisibility, { passive: true });
   },
   beforeUnmount() {
-    window.removeEventListener('scroll', this.handleScroll);
     window.removeEventListener('scroll', this.handleScrollDirection);
     window.removeEventListener('scroll', this.handleNavVisibility);
   },

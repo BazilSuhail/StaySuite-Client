@@ -8,6 +8,8 @@ export default defineNuxtConfig({
     '@pinia/nuxt',
   ],
   devtools: { enabled: false },
+  runtimeConfig: { public: { apiBase: '' } },
+  icon: { serverBundle: { collections: ['fa', 'fa6-solid', 'flowbite', 'ic', 'material-symbols-light'] } },
   css: [
     '@/assets/global.css',
     '@/assets/css/theme.css',
@@ -16,9 +18,6 @@ export default defineNuxtConfig({
   vite: {
     plugins: [tailwindcss()],
   },
-  plugins: [
-    '~/plugins/pinia.js',
-  ],
   app: {
     head: {
       title: 'StaySuite',

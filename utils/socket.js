@@ -5,7 +5,7 @@ let socket = null;
 
 export function connectSocket(token, onNotification) {
   disconnectSocket();
-  socket = io(import.meta.env.VITE_REACT_APP_API_BASE_URL, {
+  socket = io(useRuntimeConfig().public.apiBase, {
     auth: { token, userId: decodeToken(token)?.id },
   });
   socket.on('notification', onNotification);

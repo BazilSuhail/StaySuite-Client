@@ -56,13 +56,13 @@
                             <template v-for="(review, index) in reviews" :key="index">
                                 <div class="mb-6 p-2 lg:p-4 bg-white">
                                     <div class="mb-[8px] flex items-center">
-                                        <img :src="`/Avatars/${review.user.profilePicture}.jpg`" alt="No Profile Avatar"
+                                        <img :src="`/Avatars/${review.user?.profilePicture}.jpg`" alt="No Profile Avatar"
                                             class="w-10 h-10 rounded-full mr-4 border border-gray-300 shadow-md" />
                                         <div>
                                             <h4 class="text-[16px] font-medium">{{ review.user?.username || 'Anonymous'
                                                 }}</h4>
                                             <p class="text-gray-500 text-[12px] font-[500]">
-                                                {{ review.user?.location.city || '' }}, {{ review.user?.location.country
+                                                {{ review.user?.location?.city || '' }}, {{ review.user?.location?.country
                                                     || '' }}
                                             </p>
                                         </div>
@@ -72,7 +72,7 @@
                                             <Icon name="ant-design:star-filled"
                                                 v-for="index in Math.floor(review.rating)" :key="'full-' + index"
                                                 size="15" class="text-yellow-500" />
-                                            <Icon name="fa:star-half-alt" v-if="review.rating % 1 >= 0.5" size="15"
+                                            <Icon name="fa:star-half-o" v-if="review.rating % 1 >= 0.5" size="15"
                                                 class="text-yellow-500" />
                                             <Icon name="ant-design:star-filled"
                                                 v-for="index in 5 - Math.floor(review.rating) - (review.rating % 1 >= 0.5 ? 1 : 0)"
@@ -134,9 +134,8 @@ const error = ref('');
 const fetchReviews = async (page) => {
     try {
         loading.value = true;
-        console.log(props.listingId)
         const response = await axios.get(
-            `${import.meta.env.VITE_REACT_APP_API_BASE_URL}/air-bnb/listing-rating/get-reviews/${props.listingId}`,
+            `${useRuntimeConfig().public.apiBase}/air-bnb/listing-rating/get-reviews/${props.listingId}`,
             { params: { page, limit: 5 } }
         );
 

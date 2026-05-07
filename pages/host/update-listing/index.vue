@@ -48,7 +48,7 @@
           <div class="space-y-4 md:col-span-1 col-span-3">
             <div>
               <label class="text-gray-600 mb-1 flex items-center">
-                <Icon name="fa:dollar-sign" class="mr-2" />
+                <Icon name="fa:dollar" class="mr-2" />
                 Category
               </label>
               <div
@@ -60,7 +60,7 @@
             </div>
             <div>
               <label class="text-gray-600 mb-1 flex items-center">
-                <Icon name="fa:dollar-sign" class="mr-2" />
+                <Icon name="fa:dollar" class="mr-2" />
                 Price
               </label>
               <input
@@ -161,7 +161,7 @@
                 class="w-full p-2 border border-gray-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-blue-500"
               />
               <button @click="removeAmenity(index)" type="button" class="text-red-500 hover:text-red-700">
-                <Icon name="fa:trash-alt" />
+                <Icon name="fa:trash-o" />
               </button>
             </div>
             <button @click="addAmenity" type="button" class="bg-green-700 flex items-center mt-[15px] text-white px-3 py-1 rounded-xl hover:bg-green-600">
@@ -207,7 +207,7 @@
       const fetchListingDetails = async () => {
         try {
           const token = localStorage.getItem('token');
-          const { data } = await axios.get(`${import.meta.env.VITE_API_URL}/listing/${route.params.id}`, {
+          const { data } = await axios.get(`${useRuntimeConfig().public.apiBase}/listing/${route.params.id}`, {
             headers: { Authorization: `Bearer ${token}` },
           });
           Object.assign(formData.value, data);
@@ -228,7 +228,7 @@
         try {
           const token = localStorage.getItem('token');
           await axios.put(
-            `${import.meta.env.VITE_API_URL}/listing/update/${route.params.id}`,
+            `${useRuntimeConfig().public.apiBase}/listing/update/${route.params.id}`,
             formData.value,
             {
               headers: { Authorization: `Bearer ${token}` },

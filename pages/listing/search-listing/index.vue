@@ -137,7 +137,7 @@ export default {
         async fetchListings() {
             try {
                 const response = await axios.post(
-                    `${import.meta.env.VITE_REACT_APP_API_BASE_URL}/air-bnb/home/filtered-listings`,
+                    `${useRuntimeConfig().public.apiBase}/air-bnb/home/filtered-listings`,
                     this.search.filters
                 );
                 this.results = response.data;
@@ -151,7 +151,11 @@ export default {
         loadFavorites() {
             const saved = localStorage.getItem('favorites');
             if (saved) {
-                this.favorites = JSON.parse(saved);
+                try {
+                    this.favorites = JSON.parse(saved);
+                } catch (e) {
+                    this.favorites = [];
+                }
             }
         },
         isFavored(listingId) {

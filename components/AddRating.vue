@@ -74,7 +74,7 @@ const handleSubmit = async () => {
   try {
     const token = localStorage.getItem('token');
     await axios.post(
-      `${import.meta.env.VITE_REACT_APP_API_BASE_URL}/air-bnb/listing-rating/add-review`,
+      `${useRuntimeConfig().public.apiBase}/air-bnb/listing-rating/add-review`,
       { listingId: props.listingId, rating: rating.value, review: review.value },
       { headers: { Authorization: `Bearer ${token}` } }
     );

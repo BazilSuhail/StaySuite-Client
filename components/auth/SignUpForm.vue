@@ -57,7 +57,7 @@ async function onSubmit() {
   }
   loading.value = true
   try {
-    await axios.post(`${import.meta.env.VITE_REACT_APP_API_BASE_URL}/air-bnb/auth/register`, {
+    await axios.post(`${useRuntimeConfig().public.apiBase}/air-bnb/auth/register`, {
       fullName: form.fullName.trim(),
       email: form.email.trim(),
       password: form.password,

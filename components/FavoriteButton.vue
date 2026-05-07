@@ -36,7 +36,7 @@
     try {
       const token = localStorage.getItem('token');
       await axios.post(
-        `${import.meta.env.VITE_REACT_APP_API_BASE_URL}/air-bnb/home/listings/${props.listingId}/toggle-favorite`,
+        `${useRuntimeConfig().public.apiBase}/air-bnb/home/listings/${props.listingId}/toggle-favorite`,
         {},
         {
           headers: { Authorization: `Bearer ${token}` },

@@ -76,11 +76,11 @@
       setCurrentStep: Function,
       categories: Array,
     },
-    setup() {
+    setup(props) {
       const isModalOpen = ref(false);
-  
+
       const handleCategoryClick = (category) => {
-        this.handleChange({ target: { name: "category", value: category } });
+        props.handleChange({ target: { name: "category", value: category } });
         isModalOpen.value = false;
       };
   

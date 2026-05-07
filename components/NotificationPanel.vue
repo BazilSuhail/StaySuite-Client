@@ -468,7 +468,7 @@ export default {
       try {
         const token = localStorage.getItem('token');
         const response = await axios.get(
-          `${import.meta.env.VITE_REACT_APP_API_BASE_URL}/air-bnb/manage-bookings/booking-details/${bookingId}`,
+          `${useRuntimeConfig().public.apiBase}/air-bnb/manage-bookings/booking-details/${bookingId}`,
           { headers: { Authorization: `Bearer ${token}` } }
         );
         this.bookingDetails = response.data;

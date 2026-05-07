@@ -29,7 +29,12 @@
     setup() {
       const route = useRoute();
       const router = useRouter();
-      const booking = route.query.booking ? JSON.parse(route.query.booking) : null;
+      let booking = null;
+      try {
+        booking = route.query.booking ? JSON.parse(route.query.booking) : null;
+      } catch (e) {
+        booking = null;
+      }
   
       const formatDate = (date) => {
         return new Date(date).toDateString();
@@ -39,7 +44,7 @@
         try {
           const token = localStorage.getItem('token');
           await axios.post(
-            `${import.meta.env.VITE_REACT_APP_API_BASE_URL}/air-bnb/reservation/finalize-booking`,
+            `${useRuntimeConfig().public.apiBase}/air-bnb/reservation/finalize-booking`,
             { bookingId: booking._id },
             { headers: { Authorization: `Bearer ${token}` } }
           );

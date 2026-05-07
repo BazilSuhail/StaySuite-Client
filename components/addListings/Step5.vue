@@ -17,7 +17,7 @@
           :class="{ 'border-rose-600 bg-rose-100': uploadMethod === 'file', 'border-gray-300': uploadMethod !== 'file' }"
           @click="setUploadMethod('file')"
         >
-          <Icon name="fa:regular-image" class="text-rose-600 mr-2" />
+          <Icon name="fa:image" class="text-rose-600 mr-2" />
           <span>Upload Property Info via Image Files</span>
         </label>
       </div>

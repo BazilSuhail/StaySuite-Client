@@ -81,7 +81,7 @@ export default {
         if (!token) throw new Error("Authentication token not found.");
 
         const response = await axios.get(
-          `${import.meta.env.VITE_REACT_APP_API_BASE_URL}/air-bnb/reservation/reservations-history`,
+          `${useRuntimeConfig().public.apiBase}/air-bnb/reservation/reservations-history`,
           { headers: { Authorization: `Bearer ${token}` } }
         );
 

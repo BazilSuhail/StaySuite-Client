@@ -76,7 +76,7 @@
           error.value = '';
           const token = localStorage.getItem('token');
           const response = await axios.get(
-            `${import.meta.env.VITE_REACT_APP_API_BASE_URL}/air-bnb/profile/guest-favourites?page=${currentPage.value}`,
+            `${useRuntimeConfig().public.apiBase}/air-bnb/profile/guest-favourites?page=${currentPage.value}`,
             {
               headers: { Authorization: `Bearer ${token}` },
             }

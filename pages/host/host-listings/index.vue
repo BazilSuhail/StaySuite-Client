@@ -81,8 +81,6 @@ import { ref, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 import axios from 'axios';
 import Loader from '../../../components/Loaders/Loader.vue';
-//  import MyLoader from '~/assets/MyLoader.vue';
-//import noReservations from '~/assets/PhotosAssets/noReservations.webp';
 
 const router = useRouter();
 
@@ -95,7 +93,7 @@ const showModal = ref(false);
 const fetchHostedListings = async () => {
     try {
         const response = await axios.get(
-            `${import.meta.env.VITE_REACT_APP_API_BASE_URL}/air-bnb/hosting/hosted-listings`,
+            `${useRuntimeConfig().public.apiBase}/air-bnb/hosting/hosted-listings`,
             {
                 headers: {
                     Authorization: `Bearer ${localStorage.getItem('token')}`,
@@ -119,7 +117,7 @@ const handleDeleteClick = (listingId) => {
 const handleDeleteConfirm = async () => {
     try {
         await axios.delete(
-            `${import.meta.env.VITE_REACT_APP_API_BASE_URL}/air-bnb/hosting/delete-listing/${deleteListingId.value}`,
+            `${useRuntimeConfig().public.apiBase}/air-bnb/hosting/delete-listing/${deleteListingId.value}`,
             {
                 headers: {
                     Authorization: `Bearer ${localStorage.getItem('token')}`,

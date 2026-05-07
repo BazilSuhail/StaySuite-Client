@@ -203,7 +203,7 @@ const fetchListingDetails = async () => {
   error.value = null;
   try {
     const token = localStorage.getItem('token');
-    const response = await axios.get(`${import.meta.env.VITE_REACT_APP_API_BASE_URL}/air-bnb/home/listing-details/${listingId}`, {
+    const response = await axios.get(`${useRuntimeConfig().public.apiBase}/air-bnb/home/listing-details/${listingId}`, {
       headers: { Authorization: `Bearer ${token}` },
     });
     listingDetails.value = response.data.listing;
@@ -218,7 +218,7 @@ const fetchListingDetails = async () => {
 
 const fetchBlockedDates = async () => {
   try {
-    const response = await axios.get(`${import.meta.env.VITE_REACT_APP_API_BASE_URL}/air-bnb/reservation/get-reserved-bookings/${listingId}`);
+    const response = await axios.get(`${useRuntimeConfig().public.apiBase}/air-bnb/reservation/get-reserved-bookings/${listingId}`);
     blockedDates.value = response.data.blockedDates.map((date) => new Date(date));
   } catch (err) {
     console.error('Error fetching blocked dates:', err);
@@ -240,7 +240,7 @@ const handleBooking = async () => {
   try {
     const token = localStorage.getItem('token');
     await axios.post(
-      `${import.meta.env.VITE_REACT_APP_API_BASE_URL}/air-bnb/reservation/create-booking`,
+      `${useRuntimeConfig().public.apiBase}/air-bnb/reservation/create-booking`,
       {
         listingId,
         checkIn: dateRange.value.start,

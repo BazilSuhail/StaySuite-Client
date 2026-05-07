@@ -232,12 +232,9 @@ export default {
     const beds = ref(0);
     const bathrooms = ref(0);
     const category = ref("Apartment");
-    const isCategoryModalOpen = ref(false);
     // Fixed histogram: one bar per $5 step from $10, so it no longer changes on every open.
     const heights = Array.from({ length: 50 }, (_, i) => 30 + Math.round(35 * Math.abs(Math.sin(i * 0.7)) + 25 * Math.abs(Math.cos(i * 0.23))));
     const isDesktop = ref(false);
-    const barWidth = ref(6.5);
-    const containerWidth = ref(500);
 
     const categories = [
       { name: 'All', icon: 'fa-solid:border-all' },
@@ -283,19 +280,6 @@ export default {
       },
     }));
 
-    const desktopAnimation = {
-      initial: { x: 600, opacity: 0 },
-      enter: {
-        x: 0,
-        opacity: 1,
-        transition: {
-          type: 'tween',
-          duration: 400,
-          ease: 'easeOut',
-        },
-      },
-    };
-
     const mobileAnimation = {
       initial: { y: 900, opacity: 0 },
       enter: {
@@ -314,20 +298,15 @@ export default {
       window.addEventListener('resize', checkScreenSize);
     });
 
-    const handleCategoryClick = (selectedCategory) => {
-      category.value = selectedCategory;
-      isCategoryModalOpen.value = false;
-    };
-
     const resetFilters = () => {
       title.value = "";
       suburb.value = "";
       country.value = "";
-      minPrice.value = 10;
-      maxPrice.value = 130;
+      minPrice.value = 20;
+      maxPrice.value = 250;
       category.value = "Apartment";
-      beds.value = "Any";
-      bathrooms.value = "Any";
+      beds.value = 0;
+      bathrooms.value = 0;
     };
 
     const logValues = () => {
@@ -341,7 +320,6 @@ export default {
         bathrooms: bathrooms.value,
         category: category.value,
       };
-      console.log(searchFilters);
       useSearchStore().setFilters(searchFilters);
 
       router.push("/listing/search-listing");
@@ -373,21 +351,16 @@ export default {
       beds,
       bathrooms,
       category,
-      isCategoryModalOpen,
       heights,
       categories,
-      handleCategoryClick,
       resetFilters,
       logValues,
       closeModal,
       isInRange,
       isDesktop,
       desktopPanel,
-      desktopAnimation,
       mobileAnimation,
       backdropAnimation,
-      barWidth,
-      containerWidth,
     };
   },
 };
