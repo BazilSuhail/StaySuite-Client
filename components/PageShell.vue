@@ -11,7 +11,7 @@ defineProps({
 
 <template>
   <main class="min-h-screen w-full bg-slate-100 pt-28 pb-20 px-[15px] text-gray-900">
-    <div class="lg:w-[90vw] mx-auto grid gap-10 lg:grid-cols-2 items-start">
+    <div class="wrap lg:w-[90vw] lg:mx-auto grid gap-10 lg:grid-cols-2 items-start">
       <aside class="lg:sticky lg:top-28">
         <p v-if="eyebrow" class="text-rose-600 uppercase tracking-[0.12em] text-sm font-semibold">{{ eyebrow }}</p>
         <h1 class="mt-3 text-[clamp(2.5rem,5vw,3.75rem)] font-bold leading-tight">

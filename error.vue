@@ -30,17 +30,17 @@ onMounted(() => {
 
 <template>
   <NuxtLayout>
-    <main class="min-h-screen w-full bg-slate-100 flex items-center justify-center px-6 pt-28 pb-16">
-      <div class="w-full max-w-xl flex flex-col items-center text-center">
+    <main class="min-h-screen w-full bg-slate-100 flex items-center justify-center px-[var(--gutter)] pt-[clamp(112px,9vw,150px)] pb-[calc(var(--sec)*.6)]">
+      <div class="w-full max-w-xl lg:max-w-none lg:w-[90vw] flex flex-col items-center text-center">
         <img ref="art" src="/illustrations/404-house.svg" alt="" width="400" height="300"
           class="w-[min(360px,80vw)] h-auto" />
-        <div ref="copy" class="mt-6">
-          <p class="text-rose-600 font-semibold tracking-[0.12em] uppercase text-sm">Error {{ error.statusCode }}</p>
-          <h1 class="mt-2 text-[clamp(1.75rem,4vw,2.5rem)] font-bold text-gray-900">{{ title }}</h1>
-          <p class="mt-3 text-gray-600">{{ message }}</p>
+        <div ref="copy" class="mt-8">
+          <p class="inline-flex items-center gap-2 text-rose-700 font-medium tracking-[0.08em] uppercase text-[length:var(--fs-xs)]"><Icon name="fa6-solid:triangle-exclamation" class="text-[1em]" aria-hidden="true" />Error {{ error.statusCode }}</p>
+          <h1 class="mt-2 text-[clamp(1.75rem,4vw,2.5rem)] font-medium tracking-[-0.03em] leading-[1.1] text-ink">{{ title }}</h1>
+          <p class="mt-4 text-dim leading-relaxed">{{ message }}</p>
           <button @click="clearError({ redirect: '/' })"
-            class="mt-8 inline-flex items-center bg-rose-600 hover:bg-rose-700 text-white px-6 py-3 rounded-full font-semibold transition-colors">
-            Back to home
+            class="mt-8 btn bg-rose-600 text-white hover:bg-rose-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600 disabled:opacity-50 disabled:cursor-not-allowed">
+            <Icon name="fa6-solid:house" class="text-[1em]" aria-hidden="true" />Back to home
           </button>
         </div>
       </div>

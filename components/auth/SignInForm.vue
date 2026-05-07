@@ -1,7 +1,7 @@
 <template>
   <form novalidate class="sign-in-form" aria-label="Sign in" @submit.prevent="handleSubmit">
     <div class="field">
-      <label for="signin-email">Email</label>
+      <label for="signin-email"><Icon name="fa6-solid:envelope" class="text-dim text-[14px]" aria-hidden="true" />Email</label>
       <input
         id="signin-email"
         ref="emailInput"
@@ -14,11 +14,11 @@
         :aria-describedby="errors.email ? 'signin-email-error' : undefined"
         @input="errors.email = ''"
       />
-      <p v-if="errors.email" id="signin-email-error" class="field-error">{{ errors.email }}</p>
+      <p v-if="errors.email" id="signin-email-error" class="field-error"><Icon name="fa6-solid:circle-exclamation" class="text-[14px] shrink-0" aria-hidden="true" />{{ errors.email }}</p>
     </div>
 
     <div class="field">
-      <label for="signin-password">Password</label>
+      <label for="signin-password"><Icon name="fa6-solid:lock" class="text-dim text-[14px]" aria-hidden="true" />Password</label>
       <input
         id="signin-password"
         ref="passwordInput"
@@ -31,7 +31,7 @@
         :aria-describedby="errors.password ? 'signin-password-error' : undefined"
         @input="errors.password = ''"
       />
-      <p v-if="errors.password" id="signin-password-error" class="field-error">{{ errors.password }}</p>
+      <p v-if="errors.password" id="signin-password-error" class="field-error"><Icon name="fa6-solid:circle-exclamation" class="text-[14px] shrink-0" aria-hidden="true" />{{ errors.password }}</p>
     </div>
 
     <div class="row">
@@ -42,10 +42,11 @@
       <span class="dim">Forgot password? (coming soon)</span>
     </div>
 
-    <p v-if="formError" class="field-error" role="alert">{{ formError }}</p>
+    <p v-if="formError" class="field-error" role="alert"><Icon name="fa6-solid:circle-exclamation" class="text-[14px] shrink-0" aria-hidden="true" />{{ formError }}</p>
 
     <button type="submit" class="submit" :disabled="loading">
       {{ loading ? 'Signing in...' : 'Sign in' }}
+      <Icon name="fa6-solid:right-to-bracket" class="text-[1em]" aria-hidden="true" />
     </button>
 
     <p class="signup">
@@ -113,7 +114,7 @@ async function handleSubmit() {
 <style scoped>
 .sign-in-form {
   display: grid;
-  gap: 14px;
+  gap: 20px;
   font-family: var(--font);
   color: var(--ink);
 }
@@ -121,24 +122,28 @@ async function handleSubmit() {
 .field {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 input[type='email'],
 input[type='password'] {
   width: 100%;
-  padding: 10px 12px;
+  height: 48px;
+  padding: 0 16px;
   font: inherit;
   font-size: 16px;
   color: var(--ink);
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 7px;
+  border-radius: 14px;
 }
 
 input[aria-invalid='true'] {
@@ -153,6 +158,9 @@ a:focus-visible {
 }
 
 .field-error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   margin: 0;
   font-size: 13px;
   font-weight: 600;
@@ -173,11 +181,12 @@ a:focus-visible {
   align-items: center;
   gap: 8px;
   font-weight: 400;
+  min-height: 44px;
 }
 
 .remember input {
-  width: 16px;
-  height: 16px;
+  width: 20px;
+  height: 20px;
   accent-color: var(--brand);
 }
 
@@ -200,14 +209,18 @@ a:focus-visible {
 
 .submit {
   justify-self: start;
-  padding: 12px 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 50px;
+  padding: 0 26px;
   font: inherit;
   font-size: 16px;
   font-weight: 600;
   color: var(--card);
   background: var(--ink);
   border: 0;
-  border-radius: 10px;
+  border-radius: 14px;
   cursor: pointer;
 }
 

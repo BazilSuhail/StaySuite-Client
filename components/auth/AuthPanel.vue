@@ -38,7 +38,7 @@ defineProps({
   display: flex;
   flex-direction: column;
   min-height: 560px;
-  padding: 2rem;
+  padding: clamp(28px, 3.2vw, 56px);
   border-radius: var(--r-md);
   background: var(--brand-gradient);
   color: #fff;
@@ -82,10 +82,17 @@ defineProps({
 .auth-panel__eyebrow {
   margin: 0;
   font-size: var(--fs-xs);
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  display: inline-flex;
+  align-items: center;
+  height: 2rem;
+  padding: 0 0.75rem;
+  border: 1px solid #ffffff40;
+  border-radius: 9999px;
+  background: #ffffff26;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--lime);
+  color: #fff;
 }
 .auth-panel__title {
   margin: 0.75rem 0 0;
@@ -95,7 +102,8 @@ defineProps({
   color: #fff;
 }
 .auth-panel__lead {
-  max-width: 24rem;
+  max-width: 34ch;
+  line-height: 1.6;
   margin: 0.75rem 0 0;
   font-size: var(--fs-md);
   color: var(--on-dark-dim);

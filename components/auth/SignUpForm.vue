@@ -9,11 +9,12 @@ const { show: showToast } = useToastStore()
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const ROLES = ['Guest', 'Host']
+const ROLE_ICONS = { Guest: 'fa6-solid:suitcase-rolling', Host: 'fa6-solid:house-user' }
 const TEXT_FIELDS = [
-  { key: 'fullName', label: 'Full name', type: 'text', autocomplete: 'name' },
-  { key: 'email', label: 'Email', type: 'email', autocomplete: 'email' },
-  { key: 'password', label: 'Password', type: 'password', autocomplete: 'new-password', hint: 'At least 8 characters.' },
-  { key: 'confirm', label: 'Confirm password', type: 'password', autocomplete: 'new-password' },
+  { key: 'fullName', label: 'Full name', type: 'text', autocomplete: 'name', icon: 'fa6-solid:id-card' },
+  { key: 'email', label: 'Email', type: 'email', autocomplete: 'email', icon: 'fa6-solid:envelope' },
+  { key: 'password', label: 'Password', type: 'password', autocomplete: 'new-password', hint: 'At least 8 characters.', icon: 'fa6-solid:lock' },
+  { key: 'confirm', label: 'Confirm password', type: 'password', autocomplete: 'new-password', icon: 'fa6-solid:lock' },
 ]
 
 const form = reactive({ fullName: '', email: '', password: '', confirm: '', terms: false })
@@ -86,12 +87,12 @@ async function onSubmit() {
         :aria-pressed="role === r ? 'true' : 'false'"
         @click="role = r"
       >
-        {{ r }}
+        <Icon :name="ROLE_ICONS[r]" class="text-[1.1em]" aria-hidden="true" />{{ r }}
       </button>
     </div>
 
     <div v-for="f in TEXT_FIELDS" :key="f.key" class="field">
-      <label :for="`su-${f.key}`">{{ f.label }} <span aria-hidden="true">*</span></label>
+      <label :for="`su-${f.key}`"><Icon :name="f.icon" class="text-dim text-[14px]" aria-hidden="true" />{{ f.label }} <span aria-hidden="true">*</span></label>
       <input
         :id="`su-${f.key}`"
         :ref="(el) => (inputs[f.key] = el)"
@@ -104,7 +105,7 @@ async function onSubmit() {
         :aria-describedby="describedBy(f)"
       />
       <p v-if="f.hint" :id="`su-${f.key}-hint`" class="hint">{{ f.hint }}</p>
-      <p v-if="errors[f.key]" :id="`su-${f.key}-error`" class="error">{{ errors[f.key] }}</p>
+      <p v-if="errors[f.key]" :id="`su-${f.key}-error`" class="error"><Icon name="fa6-solid:circle-exclamation" class="text-[14px] shrink-0" aria-hidden="true" />{{ errors[f.key] }}</p>
     </div>
 
     <div class="field">
@@ -120,13 +121,14 @@ async function onSubmit() {
         />
         <span>I agree to the Terms and Conditions <span aria-hidden="true">*</span></span>
       </label>
-      <p v-if="errors.terms" id="su-terms-error" class="error">{{ errors.terms }}</p>
+      <p v-if="errors.terms" id="su-terms-error" class="error"><Icon name="fa6-solid:circle-exclamation" class="text-[14px] shrink-0" aria-hidden="true" />{{ errors.terms }}</p>
     </div>
 
-    <p v-if="formError" role="alert" class="error">{{ formError }}</p>
+    <p v-if="formError" role="alert" class="error"><Icon name="fa6-solid:circle-exclamation" class="text-[14px] shrink-0" aria-hidden="true" />{{ formError }}</p>
 
     <button type="submit" class="submit" :disabled="loading">
       {{ loading ? 'Creating account...' : 'Create account' }}
+      <Icon name="fa6-solid:user-plus" class="text-[1em]" aria-hidden="true" />
     </button>
 
     <p class="switch">
@@ -139,7 +141,7 @@ async function onSubmit() {
 <style scoped>
 .signup {
   display: grid;
-  gap: 14px;
+  gap: 20px;
   width: 100%;
   max-width: 420px;
   font-family: var(--font);
@@ -153,9 +155,14 @@ async function onSubmit() {
 }
 
 .role {
-  padding: 10px 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 14px 16px;
   border: 2px solid var(--line);
-  border-radius: 10px;
+  border-radius: 14px;
   background: var(--card);
   color: var(--ink);
   font: inherit;
@@ -174,14 +181,19 @@ async function onSubmit() {
 }
 
 label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-size: 15px;
+  font-weight: 500;
 }
 
 .field input:not([type='checkbox']) {
   width: 100%;
-  padding: 10px 12px;
+  height: 48px;
+  padding: 0 16px;
   border: 1px solid var(--line);
-  border-radius: 7px;
+  border-radius: 14px;
   background: var(--card);
   color: var(--ink);
   font: inherit;
@@ -233,6 +245,9 @@ a:focus-visible {
 }
 
 .error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   margin: 0;
   font-size: 13px;
   font-weight: 500;
@@ -240,9 +255,13 @@ a:focus-visible {
 }
 
 .submit {
-  padding: 12px 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 50px;
+  padding: 0 26px;
   border: 0;
-  border-radius: 10px;
+  border-radius: 14px;
   background: var(--ink);
   color: var(--paper);
   font: inherit;
@@ -252,7 +271,7 @@ a:focus-visible {
 }
 
 .submit:hover:not(:disabled) {
-  opacity: 0.88;
+  background: var(--brand);
 }
 
 .submit:disabled {

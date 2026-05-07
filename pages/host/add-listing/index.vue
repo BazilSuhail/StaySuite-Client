@@ -1,14 +1,17 @@
 <template>
-    <main class="bg-gray-100 p-4 min-h-screen flex flex-col justify-center items-center pt-[100px] w-full h-full">
-        <div class="max-w-2xl">
-            <h3 class="text-[38px] text-rose-600 font-[700] text-center">Add Listing</h3>
-            <p class="text-rose-900 mb-[20px] font-[600] px-[25px] lg:px-[85px] text-center text-[13px]">
+    <main class="bg-slate-100 px-0 min-h-screen flex flex-col justify-center items-center pt-[clamp(112px,9vw,150px)] pb-[calc(var(--sec)*.6)] w-full h-full">
+        <div class="wrap lg:w-[90vw] mb-[clamp(24px,3vw,40px)]">
+            <h3 class="flex items-center justify-center gap-3 text-ink text-[clamp(1.75rem,1.1rem+1.9vw,2.75rem)] font-medium tracking-[-0.03em] leading-[1.1] text-center">
+                <Icon name="fa6-solid:circle-plus" class="text-rose-600 text-[0.8em] shrink-0" aria-hidden="true" />
+                Add Listing
+            </h3>
+            <p class="mt-3 mx-auto max-w-[60ch] text-dim text-[length:var(--fs-sm)] leading-relaxed text-center">
                 Create your property listing by providing all the necessary details with accurate information to attract
                 potential guests, include captivating descriptions, amenities, and high-quality images to make your
                 listing stand out.
             </p>
         </div>
-        <div class="max-w-2xl overflow-hidden p-6 h-[460px] bg-white shadow-sm border border-gray-200 rounded-[25px]">
+        <div class="wrap lg:w-[90vw] lg:mx-auto overflow-hidden p-[clamp(20px,2vw,32px)] h-[460px] bg-card rounded-[var(--r-md)] border border-line shadow-[var(--shadow)]">
             <component :is="currentComponent" :form-data="formData" :set-form-data="setFormData"
                 :handle-change="handleChange" :set-current-step="setCurrentStep" :handle-submit="handleSubmit"
                 :handle-amenity-add="handleAmenityAdd" :handle-amenity-change="handleAmenityChange"

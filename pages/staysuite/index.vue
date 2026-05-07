@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen mt-[75px] md:mt-[85px] bg-linear-to-br from-white via-rose-50/30 to-pink-50/40">
+  <div class="min-h-screen mt-[75px] md:mt-[85px] bg-slate-100 text-ink">
     <!-- Category Selection -->
     <CategoryList
       :selectedCategory="category"
@@ -7,24 +7,24 @@
     />
 
     <!-- Header Section -->
-    <div v-if="listings.length > 0 && !loading" class="px-4 xl:px-[75px] py-[20px] border-b border-rose-100">
+    <div v-if="listings.length > 0 && !loading" class="wrap lg:w-[90vw] pt-[clamp(28px,3vw,48px)] pb-6 border-b border-line">
       <div class="flex items-center gap-2">
-        <Icon name="fa6-solid:house-chimney" class="text-rose-600 text-[20px] mb-0.75" />
-        <h2 class="text-[16px] md:text-[20px] font-[600] text-gray-800">
+        <Icon name="fa6-solid:house-chimney" class="text-rose-600 text-[20px] mb-0.75" aria-hidden="true" />
+        <h2 class="text-[16px] md:text-[20px] font-medium text-ink">
           Explore Stays
         </h2>
-        <span class="text-[13px] font-[600] text-gray-500 ml-auto">{{ listings.length }} properties available</span>
+        <span class="text-[length:var(--fs-xs)] font-medium text-dim ml-auto">{{ listings.length }} properties available</span>
       </div>
     </div>
 
     <!-- Listings Loading -->
-    <div v-if="loading" class="px-4 xl:px-[75px] py-[20px] space-y-8">
+    <div v-if="loading" class="wrap lg:w-[90vw] pt-[clamp(28px,3vw,48px)] pb-6 space-y-8">
   <div class="flex items-center gap-2">
-        <Icon name="fa6-solid:house-chimney" class="text-rose-600 text-[20px] mb-0.75" />
-        <h2 class="text-[16px] md:text-[20px] font-[600] text-gray-800">
+        <Icon name="fa6-solid:house-chimney" class="text-rose-600 text-[20px] mb-0.75" aria-hidden="true" />
+        <h2 class="text-[16px] md:text-[20px] font-medium text-ink">
           Explore Stays
         </h2>
-        <span class="text-[13px] font-[600] text-gray-500 ml-auto">{{ listings.length }} properties available</span>
+        <span class="text-[length:var(--fs-xs)] font-medium text-dim ml-auto">{{ listings.length }} properties available</span>
       </div>
 
       <ListingsLoader/>
@@ -35,74 +35,75 @@
     <!-- Listings Grid -->
     <div
       v-else
-      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-[18px] xl:px-[75px] pb-[45px] px-4 py-[20px]"
+      class="wrap lg:w-[90vw] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-[clamp(16px,1.6vw,28px)] pt-8 pb-[calc(var(--sec)*.5)]"
     >
       <div
         v-for="listing in listings"
         :key="listing._id"
         @click="navigateToListing(listing._id)"
-        class="group overflow-hidden cursor-pointer rounded-[16px] bg-white border border-rose-100 hover:border-rose-300 shadow-md hover:shadow-2xl transition-all duration-300 transform hover:scale-[1.02]"
+        class="group overflow-hidden p-0 cursor-pointer rounded-[var(--r-md)] bg-card border border-line shadow-[var(--shadow)] hover:border-rose-200 hover:shadow-[0_2px_4px_#0000000a,0_14px_32px_-12px_#00000024] transition-[border-color,box-shadow] duration-300"
       >
         <!-- Image Container with Overlay -->
-        <div class="relative overflow-hidden h-[260px] sm:h-[240px] lg:h-[200px] xl:h-[220px] bg-gray-100">
+        <div class="relative overflow-hidden h-[260px] sm:h-[240px] lg:h-[200px] xl:h-[220px] bg-ph">
           <img
             :src="listing.images.placePicture || 'https://via.placeholder.com/300'"
             :alt="listing.name"
             loading="lazy"
-            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+            class="w-full h-full object-cover transition-[scale] duration-700 ease-[cubic-bezier(.2,.7,.2,1)] group-hover:scale-[1.04]"
           />
           
           <!-- Gradient Overlay -->
-          <div class="absolute inset-0 bg-linear-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          <div class="absolute inset-0 bg-linear-to-t from-black/25 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
 
           <!-- Favorite Button -->
           <button 
             @click.stop="toggleFavorite(listing._id)"
-            class="absolute top-3 right-3 w-[36px] h-[36px] rounded-full bg-white/90 backdrop-blur-xs flex items-center justify-center hover:bg-white hover:scale-110 transition-all duration-200 shadow-lg">
+            :aria-label="isFavored(listing._id) ? 'Remove from favourites' : 'Add to favourites'"
+            class="absolute top-3 right-3 size-11 rounded-full bg-white/95 backdrop-blur-xs grid place-items-center text-ink border border-white/60 shadow-[var(--shadow)] hover:bg-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600">
             <Icon name="fa6-solid:heart" class="text-[16px]" :class="isFavored(listing._id) ? 'text-rose-600' : 'text-gray-400'" />
           </button>
 
           <!-- Rating Badge -->
-          <div v-if="listing.rating > 0" class="absolute bottom-3 left-3 bg-white/95 backdrop-blur-xs px-[10px] py-[5px] rounded-full flex items-center gap-1 shadow-lg">
-            <Icon name="fa-solid:star" class="text-yellow-400 text-[13px]" />
-            <span class="text-[12px] font-[700] text-gray-900">{{ listing.rating }}</span>
+          <div v-if="listing.rating > 0" class="absolute bottom-3 left-3 inline-flex items-center gap-1.5 h-7 px-3 rounded-full bg-white/95 backdrop-blur-xs text-ink border border-white/60 shadow-[var(--shadow)] text-[length:var(--fs-xs)] font-medium whitespace-nowrap">
+            <Icon name="fa6-solid:star" class="text-yellow-400 text-[13px]" aria-hidden="true" />
+            <span class="text-[length:var(--fs-xs)] font-medium text-ink">{{ listing.rating }}</span>
           </div>
         </div>
 
         <!-- Content -->
-        <div class="p-[14px] h-[140px] sm:h-[150px] flex flex-col justify-between">
-          
+        <div class="p-4 h-[160px] sm:h-[168px] flex flex-col justify-between">
+
           <!-- Property Type and Location Row -->
           <div>
-            <div class="flex items-center justify-between mb-[8px]">
-              <p class="text-rose-600 font-[700] text-[11px] uppercase tracking-wide flex items-center gap-1">
-                <Icon name="fa6-solid:door-open" class="text-[12px]" />
+            <div class="flex items-center justify-between mb-3">
+              <p class="text-rose-700 font-medium text-[length:var(--fs-xs)] uppercase tracking-wide flex items-center gap-1">
+                <Icon name="fa6-solid:door-open" class="text-[12px]" aria-hidden="true" />
                 {{ listing.property_type }}
               </p>
-              <div class="bg-linear-to-r from-rose-600/10 to-rose-700/10 text-rose-700 px-[8px] py-[3px] rounded-full text-[10px] font-[700] flex items-center gap-1 border border-rose-200">
-                <Icon :name="getCategoryIcon(listing.category)" class="text-[11px]" />
+              <div class="inline-flex items-center gap-1.5 h-7 px-3 rounded-full bg-rose-50 text-rose-700 border border-rose-100 text-[length:var(--fs-xs)] font-medium whitespace-nowrap">
+                <Icon :name="getCategoryIcon(listing.category)" class="text-[11px]" aria-hidden="true" />
                 {{ listing.category.substring(0, 8) }}
               </div>
             </div>
             
-            <h2 class="font-[700] text-[14px] text-gray-900 line-clamp-2 mb-[8px]">
+            <h2 class="font-medium text-[15px] text-ink leading-snug line-clamp-2 mb-2">
               {{ listing.name }}
             </h2>
 
             <!-- Location with slicing -->
-            <p class="text-gray-600 text-[12px] font-[500] flex items-center gap-1">
-              <Icon name="fa6-solid:location-dot" class="text-rose-500 text-[11px] shrink-0" />
+            <p class="text-dim text-[length:var(--fs-xs)] font-medium flex items-center gap-1">
+              <Icon name="fa6-solid:location-dot" class="text-dim text-[11px] shrink-0" aria-hidden="true" />
               <span class="truncate">{{ truncateLocation(listing.address.suburb + ', ' + listing.address.country, 30) }}</span>
             </p>
           </div>
 
           <!-- Price -->
-          <div class="flex items-baseline justify-between pt-[8px] border-t border-rose-100">
+          <div class="flex items-baseline justify-between pt-3 border-t border-line">
             <div>
-              <span class="text-[16px] font-[800] text-gray-900">${{ listing.price }}</span>
-              <span class="text-gray-500 text-[11px] font-[500]">/night</span>
+              <span class="text-[16px] font-medium text-ink tabular-nums">${{ listing.price }}</span>
+              <span class="text-dim text-[length:var(--fs-xs)] font-medium">/night</span>
             </div>
-            <Icon name="fa6-solid:arrow-right" class="text-rose-600 text-[13px] group-hover:translate-x-1 transition-transform" />
+            <Icon name="fa6-solid:arrow-right" class="text-rose-600 text-[13px] group-hover:translate-x-1 transition-transform" aria-hidden="true" />
           </div>
         </div>
       </div>
@@ -111,22 +112,22 @@
     <!-- No Listings Found -->
     <div
       v-if="listings.length === 0 && !loading"
-      class="mt-[100px] mb-[100px] w-full flex flex-col justify-center items-center"
+      class="w-full flex flex-col items-center text-center gap-4 py-[clamp(64px,8vw,120px)]"
     >
       <div class="mb-[30px]">
-        <div class="w-[100px] h-[100px] rounded-full bg-linear-to-br from-rose-100 to-pink-100 flex items-center justify-center mx-auto mb-[20px] shadow-lg">
-          <Icon name="fa6-solid:magnifying-glass" class="text-rose-600 text-[48px]" />
+        <div class="grid place-items-center size-20 rounded-full bg-rose-50 border border-rose-100 mx-auto">
+          <Icon name="fa6-solid:magnifying-glass" class="text-rose-600 text-[32px]" aria-hidden="true" />
         </div>
       </div>
-      <h3 class="text-[24px] font-[700] text-gray-800 mb-[8px]">No listings found</h3>
-      <p class="text-gray-500 text-[14px] mb-[24px] text-center">
+      <h3 class="text-ink text-[1.5rem] font-medium tracking-[-0.02em]">No listings found</h3>
+      <p class="max-w-[44ch] text-dim text-[length:var(--fs-sm)] leading-relaxed">
         Try adjusting your filters or explore other categories
       </p>
       <button
         @click="category = 'All'; updateCategory('All')"
-        class="bg-linear-to-r from-rose-600 to-rose-700 hover:from-rose-700 hover:to-red-700 text-white font-[600] px-[24px] py-[12px] rounded-full transition-all duration-300 shadow-lg hover:shadow-xl flex items-center gap-2"
+        class="btn btn-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600 disabled:opacity-50 disabled:cursor-not-allowed"
       >
-        <Icon name="fa6-solid:rotate-right" class="text-[14px]" />
+        <Icon name="fa6-solid:rotate-right" class="text-[14px]" aria-hidden="true" />
         Reset Filters
       </button>
     </div>
@@ -135,10 +136,10 @@
     <div v-if="hasMore && !loading" class="flex justify-center py-[30px]">
       <button
         @click="loadMore"
-        class="border-2 border-rose-600 text-rose-600 hover:bg-rose-50 font-[700] py-[12px] px-[32px] rounded-full transition-all duration-300 flex items-center gap-2 shadow-md hover:shadow-lg"
+        class="btn bg-card text-ink border border-line hover:border-ink hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600 disabled:opacity-50 disabled:cursor-not-allowed"
         :disabled="loading"
       >
-        <Icon name="fa6-solid:arrow-down" class="text-[14px]" />
+        <Icon name="fa6-solid:arrow-down" class="text-[14px]" aria-hidden="true" />
         {{ loading ? 'Loading...' : 'Show More Stays' }}
       </button>
     </div>

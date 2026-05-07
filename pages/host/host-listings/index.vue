@@ -4,68 +4,81 @@
 <Loader/>
         </div>
 
-        <div v-else-if="error" class="bg-gray-50 pt-[90px] min-h-screen pb-[65px] flex justify-center items-center">
-            <div class="max-w-[950px] mx-auto px-6">
-                <h3 class="text-[18px] md:text-[24px] text-rose-600 font-[700]">Your Property Listings</h3>
-                <div class="bg-rose-600 mt-[15px] mb-[35px] rounded-xl h-[2px]"></div>
+        <div v-else-if="error" class="bg-slate-100 pt-[clamp(112px,9vw,150px)] min-h-screen pb-[calc(var(--sec)*.6)] flex justify-center items-center">
+            <div class="wrap lg:w-[90vw]">
+                <h3 class="flex items-center gap-3 text-ink text-[clamp(1.75rem,1.1rem+1.9vw,2.75rem)] font-medium tracking-[-0.03em] leading-[1.1]">
+                    <Icon name="fa6-solid:building" class="text-rose-600 text-[0.8em] shrink-0" aria-hidden="true" />
+                    Your Property Listings
+                </h3>
+                <div class="h-px bg-line mt-5 mb-[clamp(28px,3.5vw,48px)]"></div>
                 <div class="flex flex-col space-y-[15px]">
                     <div
-                        class="min-h-screen w-full flex flex-col justify-center items-center mix-blend-multiply mt-[-150px]">
+                        class="w-full flex flex-col items-center text-center gap-4 py-[clamp(64px,8vw,120px)]">
                         <img src="/assets/noReservations.webp" alt="No Reservations" class="scale-[0.4]" />
-                        <p class="text-rose-800 font-[400] text-[15px] text-center mt-[-45px] md:mt-[-100px]">You haven't made any listings.</p>
+                        <p class="inline-flex items-center gap-2 max-w-[44ch] text-dim text-[length:var(--fs-sm)] leading-relaxed text-center">
+                            <Icon name="fa6-solid:inbox" class="text-rose-600 text-[1.25em] shrink-0" aria-hidden="true" />
+                            You haven't made any listings.
+                        </p>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div v-else class="bg-gray-100 pt-[100px] border-b-[2px] pb-[15px] min-h-screen justify-center items-center">
-            <div class="md:px-[25px] px-[15px] xl:px-[150px]">
-                <h3 class="text-[18px] md:text-[24px] text-rose-600 font-[700]">Your Property Listings</h3>
-                <div class="bg-rose-600 mt-[15px] rounded-xl h-[2px]"></div>
+        <div v-else class="bg-slate-100 pt-[clamp(112px,9vw,150px)] pb-[calc(var(--sec)*.6)] min-h-screen justify-center items-center">
+            <div class="wrap lg:w-[90vw]">
+                <h3 class="flex items-center gap-3 text-ink text-[clamp(1.75rem,1.1rem+1.9vw,2.75rem)] font-medium tracking-[-0.03em] leading-[1.1]">
+                    <Icon name="fa6-solid:building" class="text-rose-600 text-[0.8em] shrink-0" aria-hidden="true" />
+                    Your Property Listings
+                </h3>
+                <div class="h-px bg-line mt-5 mb-[clamp(28px,3.5vw,48px)]"></div>
 
-                <div class="mt-[25px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-[clamp(16px,1.6vw,28px)]">
                     <div v-for="listing in listings" :key="listing._id"
-                        class="border border-gray-200 rounded-lg px-[25px] py-8 shadow-xs bg-white relative">
+                        class="bg-card rounded-[var(--r-md)] border border-line shadow-[var(--shadow)] px-[clamp(20px,2vw,32px)] py-[clamp(20px,2vw,32px)] relative">
                         <div class="flex items-center justify-between">
                             <div class="flex items-center">
-                                <img :src="listing.images.placePicture" alt="Listing Image" class="h-[50px] border border-gray-200 w-[50px] rounded-lg" />
+                                <img :src="listing.images.placePicture" alt="Listing Image" class="size-14 rounded-[14px] object-cover border border-line" />
                                 <p class="ml-[8px]">
-                                    <span class="text-lg font-semibold">{{ listing.name.slice(0, 18) }}{{ listing.name.length > 18 && "..." }}</span><br />
-                                    <span class="text-[12px] font-[600] mt-[-4px] text-gray-500">{{ listing.address.suburb }}, {{listing.address.country }}</span>
+                                    <span class="text-[1.0625rem] font-medium text-ink">{{ listing.name.slice(0, 18) }}{{ listing.name.length > 18 && "..." }}</span><br />
+                                    <span class="inline-flex items-center gap-1.5 text-[length:var(--fs-xs)] leading-relaxed text-dim"><Icon name="fa6-solid:location-dot" class="text-[12px]" aria-hidden="true" />{{ listing.address.suburb }}, {{listing.address.country }}</span>
                                 </p>
                             </div>
-                            <button @click="handleDeleteClick(listing._id)"
-                                class="absolute top-3 right-3 text-red-500 hover:text-red-700">
-                                <Icon name="ic:baseline-delete-outline" class="text-[21px] bg-red-700 hover:text-red-300" />
+                            <button @click="handleDeleteClick(listing._id)" aria-label="Delete listing"
+                                class="absolute top-3 right-3 inline-grid place-items-center size-11 rounded-full text-red-700 hover:bg-red-50 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600">
+                                <Icon name="fa6-solid:trash-can" class="text-[18px]" aria-hidden="true" />
                             </button>
-                            <button @click="navigateToEdit(listing._id)"
-                                class="absolute top-3 right-9 text-blue-500 hover:text-blue-700">
-                                <Icon name="fa:edit" class="text-blue-500 hover:text-blue-700" />
+                            <button @click="navigateToEdit(listing._id)" aria-label="Edit listing"
+                                class="absolute top-3 right-[60px] inline-grid place-items-center size-11 rounded-full text-dim hover:text-ink hover:bg-slate-100 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600">
+                                <Icon name="fa6-solid:pen-to-square" class="text-[16px]" aria-hidden="true" />
                             </button>
                         </div>
-                        <div class="h-[2px] bg-gray-200 w-full rounded-xl mt-[15px]"></div>
-                        <p class="text-[12px] break-words mt-[4px] text-gray-500 font-[600]">{{ listing.summary.slice(0, 150) }}
+                        <div class="h-px bg-line w-full mt-4"></div>
+                        <p class="text-[length:var(--fs-xs)] break-words mt-1 text-dim leading-relaxed">{{ listing.summary.slice(0, 150) }}
                         </p>
-                        <p class="mt-2 text-[14px] text-green-700 font-medium">${{ listing.price }} /night</p>
+                        <p class="mt-3 text-[length:var(--fs-sm)] text-ink font-medium tabular-nums inline-flex items-center gap-1.5"><Icon name="fa6-solid:tag" class="text-dim text-[12px]" aria-hidden="true" />${{ listing.price }} /night</p>
                     </div>
                 </div>
 
-                <div v-if="!listings.length" class="mt-[350px] text-center bg-red-500 text-gray-500">
+                <div v-if="!listings.length" class="flex flex-col items-center text-center gap-4 py-[clamp(64px,8vw,120px)] text-dim text-[length:var(--fs-sm)] leading-relaxed">
+                    <Icon name="fa6-solid:inbox" class="text-rose-600 text-[40px]" aria-hidden="true" />
                     You have no hosted listings.
                 </div>
 
                 <div v-if="showModal"
-                    class="fixed inset-0 flex items-center justify-center bg-black/50 z-50">
-                    <div class="bg-white px-6 py-[15px] rounded-md shadow-md w-96">
-                        <h3 class="text-xl text-red-700 font-[600] mb-1">Are you sure?</h3>
-                        <p class="mb-8">Are you sure you want to delete this listing?</p>
-                        <div class="flex justify-end mt-[20px]">
+                    class="fixed inset-0 flex items-center justify-center bg-ink/50 backdrop-blur-xs z-50">
+                    <div class="bg-card rounded-[var(--r-lg)] border border-line shadow-[0_24px_64px_-24px_#00000040] p-[clamp(20px,2.4vw,36px)] w-[min(100%_-_2rem,26rem)]">
+                        <h3 class="flex items-center gap-2.5 text-ink text-[clamp(1.2rem,1rem+.6vw,1.6rem)] font-medium tracking-[-0.02em] leading-tight mb-2">
+                            <Icon name="fa6-solid:triangle-exclamation" class="text-red-700 text-[1.05em] shrink-0" aria-hidden="true" />
+                            Are you sure?
+                        </h3>
+                        <p class="mb-8 text-dim leading-relaxed">Are you sure you want to delete this listing?</p>
+                        <div class="flex justify-end gap-3 mt-5">
                             <button @click="handleDeleteConfirm"
-                                class="bg-red-500 text-white font-[600] text-[13px] px-4 py-1 rounded-md mr-[8px] hover:bg-red-600">
+                                class="btn bg-card text-red-700 border border-red-200 hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600">
                                 Yes, Delete
                             </button>
                             <button @click="handleDeleteCancel"
-                                class="bg-gray-300 text-gray-800 font-[600] text-[13px] px-4 py-1 rounded-md hover:bg-gray-800 hover:text-gray-50">
+                                class="btn bg-card text-ink border border-line hover:border-ink hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600">
                                 Cancel
                             </button>
                         </div>

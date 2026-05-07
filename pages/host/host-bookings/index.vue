@@ -3,82 +3,86 @@
     <Loader/>
   </div>
 
-  <div v-else class="bg-gray-100 pt-[85px] lg:pt-[115px] px-4 lg:px-6 min-h-screen justify-center items-center">
-    <div class="max-w-[1350px] mx-auto">
-      <h3 class="text-[18px] md:text-[24px] mb-[15px] text-rose-600 font-[700]">
+  <div v-else class="bg-slate-100 pt-[clamp(112px,9vw,150px)] pb-[calc(var(--sec)*.6)] min-h-screen justify-center items-center">
+    <div class="wrap lg:w-[90vw]">
+      <h3 class="flex items-center gap-3 text-ink text-[clamp(1.75rem,1.1rem+1.9vw,2.75rem)] font-medium tracking-[-0.03em] leading-[1.1] mb-4">
+        <Icon name="fa6-solid:calendar-check" class="text-rose-600 text-[0.8em] shrink-0" aria-hidden="true" />
         Applied Bookings On Your Properties:
       </h3>
-      <div class="h-[2.5px] bg-rose-600 mb-[35px] lg:mb-[55px]"></div>
+      <div class="h-px bg-line mb-[clamp(28px,3.5vw,48px)]"></div>
 
       <div v-if="error">
-        <div class="flex flex-col space-y-[15px] min-h-screen justify-center items-center">
+        <div class="flex flex-col gap-4 py-[clamp(64px,8vw,120px)] min-h-screen justify-center items-center text-center">
           <img src="/assets/noReservations.webp" alt="" class="scale-[0.4]" />
-          <p class="text-rose-800 font-[400] text-[15px] text-center">
+          <p class="inline-flex items-center gap-2 max-w-[44ch] text-dim text-[length:var(--fs-sm)] leading-relaxed">
+            <Icon name="fa6-solid:triangle-exclamation" class="text-rose-600 text-[1.25em] shrink-0" aria-hidden="true" />
             No reservations made on any of your listings.
           </p>
         </div>
       </div>
 
-      <div v-else class="grid gap-6 grid-cols-1 md:grid-cols-2 xl:grid-cols-3">
+      <div v-else class="grid gap-[clamp(16px,1.6vw,28px)] grid-cols-1 md:grid-cols-2 xl:grid-cols-3">
         <div v-for="booking in bookings" :key="booking._id"
-          class="bg-white flex flex-col border border-gray-200 rounded-lg overflow-hidden pb-4 hover:shadow-md transition duration-300 ease-in-out">
+          class="bg-card flex flex-col rounded-[var(--r-md)] border border-line shadow-[var(--shadow)] overflow-hidden pb-4 transition-shadow duration-300 ease-in-out hover:shadow-[0_2px_4px_#0000000a,0_14px_32px_-12px_#00000024]">
           <div
             class="flex px-4 pt-3 bg-rose-700 items-center md:mb-0 mb-[15px] space-x-2 pb-[8px] border-b-[2px] border-rose-700">
             <div
               class="w-[28px] h-[28px] md:w-[28px] md:h-[28px] rounded-full flex items-center justify-center text-[28px] bg-rose-50 text-rose-600">
-              <Icon name="fa:calendar" class="text-[15px]"/>
+              <Icon name="fa6-solid:calendar-days" class="text-[15px]" aria-hidden="true"/>
             </div>
             <div class="flex w-[95%] pb-[4px] justify-between items-center">
-              <div class="font-[600] text-[14px] md:text-[18px] text-rose-50">
+              <div class="font-medium text-[14px] md:text-[18px] text-rose-50">
                 <p>{{ booking.listingDetails.name.slice(0, 20) || 'N/A' }}</p>
               </div>
               <NuxtLink :to="`/listing/${booking.listingId}`"
                 class="text-rose-50 w-[110px] text-[14px] hover:text-red-300 hover:underline cursor-pointer flex items-center">
                 See Listings
-                <Icon name="lucide:arrow-right" class="ml-[5px] scale-x-[1.2] text-[17px] mt-[2px]" />
+                <Icon name="fa6-solid:arrow-right" class="ml-[5px] text-[15px] mt-[2px]" aria-hidden="true" />
               </NuxtLink>
             </div>
           </div>
 
           <div class="ml-[53px] md:mt-[15px]">
-            <div class="flex items-center space-x-2">
-              <Icon name="flowbite:calendar-month-solid" class="text-rose-800 text-[18px]" />
-              <p class="text-[13px] font-[600] text-gray-500">Check-In</p>
-              <p class="font-[600] text-[14px] text-green-700">{{ new Date(booking.checkIn).toDateString() }}</p>
+            <div class="flex items-center gap-2.5 py-1.5">
+              <Icon name="fa6-solid:arrow-right-to-bracket" class="text-dim text-[15px] w-5 shrink-0" aria-hidden="true" />
+              <p class="text-dim text-[length:var(--fs-xs)] font-medium">Check-In</p>
+              <p class="ml-auto font-medium text-[length:var(--fs-sm)] text-green-700 tabular-nums">{{ new Date(booking.checkIn).toDateString() }}</p>
             </div>
-            <div class="flex items-center space-x-2">
-              <Icon name="flowbite:calendar-month-solid" class="text-rose-800 text-[18px]" />
-              <p class="text-[13px] font-[600] text-gray-500">Check-Out</p>
-              <p class="font-[600] text-[14px] text-rose-800">{{ new Date(booking.checkOut).toDateString() }}</p>
+            <div class="flex items-center gap-2.5 py-1.5">
+              <Icon name="fa6-solid:arrow-right-from-bracket" class="text-dim text-[15px] w-5 shrink-0" aria-hidden="true" />
+              <p class="text-dim text-[length:var(--fs-xs)] font-medium">Check-Out</p>
+              <p class="ml-auto font-medium text-[length:var(--fs-sm)] text-ink tabular-nums">{{ new Date(booking.checkOut).toDateString() }}</p>
             </div>
-            <div class="flex items-center space-x-2">
-              <Icon name="flowbite:home-solid" class="text-rose-800 text-[18px]" />
-              <p class="text-[13px] font-[600] text-gray-500">Property Type</p>
-              <p class="font-[600] text-[14px] text-rose-800">{{ booking.listingDetails.property_type }}</p>
+            <div class="flex items-center gap-2.5 py-1.5">
+              <Icon name="fa6-solid:house" class="text-dim text-[15px] w-5 shrink-0" aria-hidden="true" />
+              <p class="text-dim text-[length:var(--fs-xs)] font-medium">Property Type</p>
+              <p class="ml-auto font-medium text-[length:var(--fs-sm)] text-ink">{{ booking.listingDetails.property_type }}</p>
             </div>
-            <div class="flex mt-[8px] items-center space-x-2">
-              <Icon name="flowbite:adjustments-vertical-outline" class="text-rose-800 text-[18px]" />
-              <p class="text-[14px] font-[600] text-gray-500">Status</p>
+            <div class="flex mt-2 items-center gap-2.5 py-1.5">
+              <Icon name="fa6-solid:hourglass-half" class="text-dim text-[15px] w-5 shrink-0" aria-hidden="true" />
+              <p class="text-dim text-[length:var(--fs-xs)] font-medium">Status</p>
               <p
-                :class="`${getStatusClass(booking.status)} text-[10px] font-[600] px-[12px] rounded-[15px] pt-[1px] pb-[2px] text-white`">
+                :class="`${getStatusClass(booking.status)} ml-auto inline-flex items-center h-7 px-3 rounded-full text-[length:var(--fs-xs)] font-medium whitespace-nowrap text-white`">
                 {{ booking.status }}
               </p>
             </div>
           </div>
 
-          <p class="mt-[15px] ml-[53px] flex space-x-3 items-center text-rose-600 cursor-pointer underline"
+          <p class="mt-[15px] ml-[53px] flex gap-3 items-center text-rose-700 cursor-pointer underline underline-offset-4"
             @click="fetchGuestDetails(booking.userID)">
-            <Icon name="material-symbols-light:phone-in-talk-rounded" class="text-[19px]" />
+            <Icon name="fa6-solid:phone" class="text-[15px]" aria-hidden="true" />
             <span>User Contact/Info</span>
           </p>
 
-          <div class="mt-5 md:mt-4 ml-auto mr-[8px]">
+          <div class="flex gap-3 mx-4 mt-4 pt-4 border-t border-line">
             <button @click="updateStatus(booking._id, 'rejected')"
-              class="px-4 py-[4px] mr-2 bg-red-700 text-[13px] text-white rounded-md hover:bg-red-600">
+              class="btn bg-card text-red-700 border border-red-200 hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600">
+              <Icon name="fa6-solid:xmark" aria-hidden="true" />
               Reject
             </button>
             <button @click="updateStatus(booking._id, 'approved')"
-              class="px-4 py-[4px] bg-green-700 text-[13px] text-white rounded-md hover:bg-green-600">
+              class="btn btn-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600">
+              <Icon name="fa6-solid:check" aria-hidden="true" />
               Approve
             </button>
           </div>
@@ -89,8 +93,8 @@
     <!-- Guest Details Modal -->
 
     <div v-if="showModal"
-      class="fixed inset-0 bg-black/50 flex items-center justify-center  px-[18px] sm:px-[95px] md:px-[145px] lg:px-[280px] xl:px-0 z-50">
-      <div class="bg-white rounded-lg shadow-lg p-6 w-full xl:w-[460px]" v-motion="{
+      class="fixed inset-0 bg-ink/50 backdrop-blur-xs flex items-center justify-center  px-[18px] sm:px-[95px] md:px-[145px] lg:px-[280px] xl:px-0 z-50">
+      <div class="bg-card rounded-[var(--r-lg)] border border-line shadow-[0_24px_64px_-24px_#00000040] p-[clamp(20px,2.4vw,36px)] w-full xl:w-[460px]" v-motion="{
         initial: { y: 900, opacity: 0, scale: 0 },
         enter: {
           y: 0,
@@ -108,80 +112,83 @@
         </div>
         <div v-else-if="guestDetails" class="relative">
           <button @click="showModal = false"
-            class="absolute top-[-5px] right-0 scale-x-[1.4] text-gray-500 hover:text-gray-700"
+            class="absolute -top-3 -right-3 inline-grid place-items-center size-11 rounded-full text-ink hover:bg-slate-100 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600"
             aria-label="Close Modal">
-            X
+            <Icon name="fa6-solid:xmark" aria-hidden="true" />
           </button>
 
           <div class="flex items-center pt-[5px] mb-4">
             <div class="rounded-full shrink-0 flex items-center justify-center">
-              <Icon name="flowbite:user-circle-solid" class="text-gray-500 text-[50px]" />
+              <Icon name="fa6-solid:circle-user" class="text-dim text-[50px]" aria-hidden="true" />
             </div>
-            <h2 class="text-xl font-semibold ml-4">{{ guestDetails.username }}</h2>
+            <h2 class="text-xl font-medium text-ink ml-4">{{ guestDetails.username }}</h2>
           </div>
 
           <div class="space-y-[13px]">
             <p class="flex items-center gap-2">
               <label
                 class="w-[34px] h-[34px] rounded-full flex items-center justify-center text-[17px] text-rose-100 bg-rose-600">
-                <Icon name="ic:twotone-mark-email-unread" />
+                <Icon name="fa6-solid:envelope" aria-hidden="true" />
               </label>
               {{ guestDetails.email }}
             </p>
             <p class="flex items-center text-[14px] gap-2">
               <label
                 class="w-[34px] h-[34px] rounded-full flex items-center justify-center text-[17px] text-rose-100 bg-rose-600">
-                <Icon name="ic:twotone-mark-email-unread" />
+                <Icon name="fa6-solid:phone" aria-hidden="true" />
               </label>
               {{ guestDetails.phoneNumber || `No Phone number added by ${guestDetails.username}` }}
             </p>
             <p class="flex items-center gap-2">
               <label
                 class="w-[34px] h-[34px] rounded-full flex items-center justify-center text-[17px] text-rose-100 bg-rose-600">
-                <Icon name="ic:baseline-edit-location-alt" />
+                <Icon name="fa6-solid:map-location-dot" aria-hidden="true" />
               </label>
               <strong>Lives In:</strong> {{ guestDetails.location.city }}, {{ guestDetails.location.country }}
             </p>
             <p class="flex items-center gap-2">
               <label
                 class="w-[34px] h-[34px] rounded-full flex items-center justify-center text-[17px] text-rose-100 bg-rose-600">
-                <Icon name="ic:baseline-contact-page" />
+                <Icon name="fa6-solid:id-card" aria-hidden="true" />
               </label>
               <strong>Bio:</strong> {{ guestDetails.bio }}
             </p>
           </div>
 
-          <div class="mt-4 border-t-[2px] pt-[8px]">
+          <div class="mt-4 border-t border-line pt-3">
             <p class="flex items-center gap-2">
-              <Icon name="material-symbols-light:person-celebrate" class="text-purple-500  text-[22px]" />
+              <Icon name="material-symbols-light:person-celebrate" class="text-rose-600 text-[22px]" aria-hidden="true" />
               <strong>Social Links:</strong>
             </p>
-            <ul class="list-none mt-3 flex gap-[8px]">
+            <ul class="list-none mt-3 flex gap-2">
               <li v-if="guestDetails.socialLinks?.facebook"
-                class="w-[30px] h-[30px] rounded-full text-white flex items-center justify-center overflow-hidden bg-blue-600">
-                <NuxtLink :to="guestDetails.socialLinks.facebook" target="_blank" rel="noopener noreferrer">
-                  <Icon name="fa:facebook" class="text-[16px] mt-[6px]" />
+                class="size-11 rounded-full text-ink border border-line bg-card flex items-center justify-center overflow-hidden hover:bg-slate-100 transition-colors">
+                <NuxtLink :to="guestDetails.socialLinks.facebook" target="_blank" rel="noopener noreferrer"
+                  class="grid place-items-center size-full rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600">
+                  <Icon name="fa:facebook" class="text-[16px]" aria-hidden="true" />
                 </NuxtLink>
               </li>
               <li v-if="guestDetails.socialLinks?.instagram"
-                class="w-[30px] h-[30px] rounded-full text-white flex items-center justify-center overflow-hidden bg-pink-700">
-                <NuxtLink :to="guestDetails.socialLinks.instagram" target="_blank" rel="noopener noreferrer">
-                  <Icon name="fa:instagram" class="text-[16px] mt-[6px]" />
+                class="size-11 rounded-full text-ink border border-line bg-card flex items-center justify-center overflow-hidden hover:bg-slate-100 transition-colors">
+                <NuxtLink :to="guestDetails.socialLinks.instagram" target="_blank" rel="noopener noreferrer"
+                  class="grid place-items-center size-full rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600">
+                  <Icon name="fa:instagram" class="text-[16px]" aria-hidden="true" />
                 </NuxtLink>
               </li>
               <li v-if="guestDetails.socialLinks?.linkedin"
-                class="w-[30px] h-[30px] rounded-full text-white flex items-center justify-center overflow-hidden bg-blue-700">
-                <NuxtLink :to="guestDetails.socialLinks.linkedin" target="_blank" rel="noopener noreferrer">
-                  <Icon name="fa6-brands:linkedin-in" class="text-[16px] mt-[6px]" />
+                class="size-11 rounded-full text-ink border border-line bg-card flex items-center justify-center overflow-hidden hover:bg-slate-100 transition-colors">
+                <NuxtLink :to="guestDetails.socialLinks.linkedin" target="_blank" rel="noopener noreferrer"
+                  class="grid place-items-center size-full rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600">
+                  <Icon name="fa:linkedin" class="text-[16px]" aria-hidden="true" />
                 </NuxtLink>
               </li>
             </ul>
           </div>
         </div>
         <div v-else class="relative">
-          <button @click="closeModal" class="absolute top-[-5px] right-4 text-gray-500 hover:text-gray-700"
+          <button @click="closeModal" class="absolute -top-3 -right-3 inline-grid place-items-center size-11 rounded-full text-ink hover:bg-slate-100 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600"
             aria-label="Close Modal">
-            <Icon name="fa6-solid/xmar" class="text-[18px]" />
+            <Icon name="fa6-solid:xmark" class="text-[18px]" aria-hidden="true" />
           </button>
           <p>No details available.</p>
         </div>

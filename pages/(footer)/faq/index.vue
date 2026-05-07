@@ -1,16 +1,16 @@
 <template>
   <PageShell eyebrow="Help" title="Frequently Asked" accent="Questions" :toc="toc"
     intro="Quick answers to the most common questions about booking, hosting and your account.">
-    <div class="space-y-4">
-      <details v-for="item in faqs" :id="slug(item.q)" :key="item.q" class="group bg-white rounded-2xl p-5 md:p-6 shadow-sm">
-        <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-gray-900">
+    <div class="space-y-3">
+      <details v-for="item in faqs" :id="slug(item.q)" :key="item.q" class="group bg-card rounded-[var(--r-md)] border border-line shadow-[var(--shadow)] p-[clamp(20px,2vw,28px)]">
+        <summary class="flex items-center justify-between gap-4 min-h-11 rounded-[12px] cursor-pointer list-none font-medium text-ink text-[length:var(--fs-md)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600">
           <span class="flex items-center gap-3">
             <Icon :name="item.icon" class="text-rose-600 text-[18px]" />
             {{ item.q }}
           </span>
-          <Icon name="fa6-solid:chevron-down" class="text-gray-400 text-[14px] transition-transform duration-200 group-open:rotate-180" />
+          <Icon name="fa6-solid:chevron-down" class="text-dim text-[14px] transition-transform duration-200 group-open:rotate-180" />
         </summary>
-        <p class="mt-4 pl-[30px] text-gray-600 leading-relaxed">{{ item.a }}</p>
+        <p class="mt-3 pl-[30px] text-dim leading-relaxed">{{ item.a }}</p>
       </details>
     </div>
   </PageShell>

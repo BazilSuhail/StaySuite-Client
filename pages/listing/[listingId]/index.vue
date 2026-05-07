@@ -5,19 +5,19 @@
   <div v-else-if="error" class="text-center text-red-600">
     <span>{{ error }}</span>
   </div>
-  <div v-else class="w-full overflow-x-hidden px-[18px] sm:px-6 xl:px-[160px] min-h-screen pb-[80px] lg:py-6 bg-white">
+  <div v-else class="wrap lg:w-[90vw] overflow-x-hidden min-h-screen pb-[calc(var(--sec)*.6)] lg:py-6 text-ink">
 
-    <div class="mt-[85px] mb-[10px] flex items-center">
-      <Icon name="fa6-brands:font-awesome" class="md:text-[22px] text-[16px] md:mr-[12px] mr-[5px] text-gray-400" />
-      <div class="md:text-[24px] text-[18px] font-semibold">{{ listing.name }}</div>
+    <div class="mt-[clamp(96px,8vw,120px)] mb-5 flex items-center">
+      <Icon name="fa6-solid:house-chimney" class="md:text-[22px] text-[16px] md:mr-[12px] mr-[5px] text-rose-600 shrink-0" aria-hidden="true" />
+      <div class="text-ink text-[clamp(1.75rem,1.1rem+1.9vw,2.75rem)] font-medium tracking-[-0.03em] leading-[1.1]">{{ listing.name }}</div>
     </div>
 
     <Reviews v-if="showModal" :listingId="listingId" :ratingReviews="ratingReviews" @close="handleCloseReviews" />
 
     <div v-if="isListingPicturesModalOpen"
-      class="fixed inset-0 bg-black/50 flex justify-center items-center z-50">
+      class="fixed inset-0 bg-ink/50 backdrop-blur-xs flex justify-center items-center z-50">
       <div
-        class="bg-white rounded-lg overflow-y-auto pb-[25px] no-scrollbar h-[80vh] w-[95vw] px-[8px] space-y-[8px] flex flex-col md:w-[90vw] mx-4 md:mx-auto shadow-lg"
+        class="bg-card rounded-[var(--r-lg)] border border-line shadow-[0_24px_64px_-24px_#00000040] overflow-y-auto pb-[25px] no-scrollbar h-[80vh] w-[95vw] px-[8px] space-y-[8px] flex flex-col md:w-[90vw] mx-4 md:mx-auto"
         v-motion="{
           initial: { y: 900, opacity: 0, scale: 0 },
           enter: {
@@ -31,27 +31,27 @@
             },
           },
         }">
-        <button @click="isListingPicturesModalOpen = false" class="sticky bg-white pt-[15px] top-0 flex justify-end">
-          <Icon name="mdi-close" class="text-[22px] mr-[8px] mb-[8px] text-gray-500 hover:text-gray-800" />
+        <button @click="isListingPicturesModalOpen = false" aria-label="Close photos" class="sticky top-0 ml-auto size-11 grid place-items-center rounded-full bg-card text-ink hover:bg-slate-100 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600">
+          <Icon name="fa6-solid:xmark" class="text-[22px]" aria-hidden="true" />
         </button>
         <div class="h-[210px] sm:h-[350px]">
-          <img :src="listing.images.coverPicture" :alt="listing.title" class="w-full rounded-xl h-full object-cover" />
+          <img :src="listing.images.coverPicture" :alt="listing.title" class="w-full rounded-[var(--r-md)] h-full object-cover" />
         </div>
         <div class="flex flex-col space-y-[8px]">
           <div v-for="(url, index) in listing.images.additionalPictures.slice(0, 4)" :key="index"
             class="h-[210px] sm:h-[350px]">
-            <img :src="url" :alt="'Additional ' + (index + 1)" class="w-full rounded-xl h-full object-cover" />
+            <img :src="url" :alt="'Additional ' + (index + 1)" class="w-full rounded-[var(--r-md)] h-full object-cover" />
           </div>
         </div>
       </div>
     </div>
 
-    <div class="relative grid w-full overflow-hidden gap-[6px] grid-cols-5 rounded-[12px] lg:rounded-[18px]">
+    <div class="relative grid w-full overflow-hidden gap-[6px] grid-cols-5 rounded-[var(--r-md)]">
       <button @click="isListingPicturesModalOpen = true"
-        class="lg:hidden absolute top-[10px] right-[15px] px-[12px] rounded-2xl bg-white text-black">See Photos</button>
+        class="lg:hidden absolute top-[10px] right-[15px] inline-flex items-center gap-2 h-11 px-4 rounded-full bg-white/95 text-ink border border-line shadow-[var(--shadow)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600"><Icon name="fa6-solid:images" class="text-[14px]" aria-hidden="true" />See Photos</button>
 
-      <div class="col-span-5 h-[250px] sm:h-[350px] md:h-[430px] md:col-span-3">
-        <img :src="listing.images.coverPicture" :alt="listing.title" class="w-full h-full object-cover" />
+      <div class="group col-span-5 h-[250px] sm:h-[350px] md:h-[430px] md:col-span-3 bg-ph overflow-hidden">
+        <img :src="listing.images.coverPicture" :alt="listing.title" class="w-full h-full object-cover transition-[scale] duration-700 ease-[cubic-bezier(.2,.7,.2,1)] group-hover:scale-[1.04]" />
       </div>
 
       <div class="hidden h-[430px] col-span-2 md:grid grid-cols-2 grid-rows-2 gap-[6px]">
@@ -62,93 +62,93 @@
       </div>
     </div>
 
-    <div class="mt-[15px] mx-auto md:p-2 space-y-6 md:space-y-8 lg:grid lg:grid-cols-3 lg:gap-6 lg:space-y-0">
+    <div class="mt-[clamp(28px,3vw,48px)] mx-auto md:p-2 space-y-6 md:space-y-8 lg:grid lg:grid-cols-3 lg:gap-[clamp(32px,4vw,64px)] lg:space-y-0">
       <div class="lg:col-span-2 space-y-4">
         <div class="flex md:flex-row flex-col md:justify-between md:items-center space-y-4">
           <div>
-            <h2 class="text-[18px] lg:text-2xl font-semibold">{{ listing.property_type || '' }} In {{
+            <h2 class="text-[18px] lg:text-2xl font-medium tracking-[-0.02em] text-ink">{{ listing.property_type || '' }} In {{
               listing.address.suburb || '' }},
               {{ listing.address.country || '' }}</h2>
-            <p class="text-gray-600">{{ listing.bedrooms }} beds · {{ listing.bathrooms }} Shared bathroom</p>
+            <p class="text-dim">{{ listing.bedrooms }} beds · {{ listing.bathrooms }} Shared bathroom</p>
           </div>
           <FavoriteButton v-if="userRole === 'Guest'" :listingId="listingId"
             :isInitiallyFavorited="isInitiallyFavorited" />
         </div>
 
         <div
-          class="grid grid-cols-3 md:grid-cols-3 lg:grid-cols-5 border border-gray-200 shadow-md px-[8px] md:px-[45px] py-[15px] rounded-[20px] space-y-2 md:space-y-0 md:flex-row md:items-center md:space-x-4">
-          <div class="flex border-r-[2px] flex-col items-center justify-center">
-            <Icon name="bi:trophy-fill" class="text-[22px] lg:text-[30px]" />
-            <div class="mt-[5px] text-[10px] flex md:text-[15px] font-[500]">Guest <div class="ml-[4px]">Favourite</div>
+          class="grid grid-cols-3 md:grid-cols-3 lg:grid-cols-5 bg-card border border-line shadow-[var(--shadow)] px-[8px] md:px-[45px] py-[15px] rounded-[var(--r-md)] space-y-2 md:space-y-0 md:flex-row md:items-center md:space-x-4">
+          <div class="flex flex-col items-center justify-center gap-1 px-4 py-3 border-r border-line last:border-r-0">
+            <Icon name="fa6-solid:trophy" class="text-[22px] lg:text-[30px]" aria-hidden="true" />
+            <div class="mt-[5px] text-[length:var(--fs-xs)] flex md:text-[15px] font-medium text-ink">Guest <div class="ml-[4px]">Favourite</div>
             </div>
           </div>
 
-          <p class="text-[14px] font-[600] border-r-[2px] col-span-2 lg:block hidden text-center">
+          <p class="text-[length:var(--fs-sm)] font-medium text-dim leading-relaxed border-r border-line col-span-2 lg:block hidden text-center">
             One of the most loved homes on Airbnb, according to guests
           </p>
 
-          <div class="flex flex-col items-center border-r-[2px] justify-center">
-            <p class="font-semibold text-[15px] mt-[6px] md:text-[18px]">{{ ratingReviews.averageRating }}</p>
+          <div class="flex flex-col items-center justify-center gap-1 px-4 py-3 border-r border-line last:border-r-0">
+            <p class="text-ink text-[1.375rem] font-medium tracking-[-0.03em] tabular-nums leading-none">{{ ratingReviews.averageRating }}</p>
             <div class="flex">
-              <Icon name="ant-design:star-filled" v-for="index in Math.floor(ratingReviews.averageRating)"
+              <Icon name="fa6-solid:star" v-for="index in Math.floor(ratingReviews.averageRating)"
                 :key="'full-' + index" size="15" class="text-yellow-500" />
-              <Icon name="mdi:star-half" v-if="ratingReviews.averageRating % 1 >= 0.5" size="15"
+              <Icon name="fa6-solid:star-half-stroke" v-if="ratingReviews.averageRating % 1 >= 0.5" size="15"
                 class="text-yellow-500" />
-              <Icon name="ant-design:star-filled"
+              <Icon name="fa6-solid:star"
                 v-for="index in 5 - Math.floor(ratingReviews.averageRating) - (ratingReviews.averageRating % 1 >= 0.5 ? 1 : 0)"
                 :key="'empty-' + index" size="15" class="text-gray-300" />
             </div>
           </div>
 
-          <button @click="showModal = true" class="flex flex-col items-center justify-center">
-            <span class="text-[20px] md:text-[24px] text-rose-700 font-[600]">{{ ratingReviews.reviewCount }}</span>
-            <span class="text-rose-800 mt-[-8px] font-[600] text-[14px] md:text-[15px] underline">Review{{
+          <button @click="showModal = true" class="flex flex-col items-center justify-center gap-1 px-4 py-3 rounded-[10px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600">
+            <span class="text-rose-700 text-[1.375rem] font-medium tracking-[-0.03em] tabular-nums leading-none">{{ ratingReviews.reviewCount }}</span>
+            <span class="text-rose-700 font-medium text-[length:var(--fs-sm)] underline underline-offset-4">Review{{
               ratingReviews.reviewCount === 1 ? "" : "s" }}</span>
           </button>
         </div>
 
         <div class="flex items-center space-x-3">
-          <div class="w-10 h-10 rounded-full bg-gray-600"></div>
+          <div class="grid place-items-center size-10 rounded-full bg-ph text-dim"><Icon name="fa6-solid:circle-user" class="text-[22px]" aria-hidden="true" /></div>
           <div>
-            <p class="font-semibold text-red-700">{{ hostdetails.name }}</p>
-            <p class="text-gray-500 text-sm">{{ calculateHostTime() }}</p>
+            <p class="font-medium text-ink">{{ hostdetails.name }}</p>
+            <p class="text-dim text-[length:var(--fs-sm)]">{{ calculateHostTime() }}</p>
           </div>
         </div>
 
         <div>
           <div class="flex items-start space-x-2 text-[17px] mb-[32px]">
-            <Icon name="fa-solid:medal" class="text-yellow-500 mt-[12px] text-[28px] mr-[15px]" />
+            <Icon name="fa6-solid:medal" class="text-rose-600 mt-[3px] text-[22px] mr-[15px] shrink-0" aria-hidden="true" />
             <div>
-              <p class="font-semibold">Top 5% of homes</p>
-              <p class="text-gray-700">This home is highly ranked based on ratings, reviews, and reliability.</p>
+              <p class="font-medium text-ink">Top 5% of homes</p>
+              <p class="text-dim leading-relaxed">This home is highly ranked based on ratings, reviews, and reliability.</p>
             </div>
           </div>
 
           <div class="flex items-start space-x-2 text-[17px] mb-[32px]">
-            <Icon name="akar-icons:home-alt1" class="text-gray-700 mt-[12px] text-[28px] mr-[15px]" />
+            <Icon name="fa6-solid:bed" class="text-rose-600 mt-[3px] text-[22px] mr-[15px] shrink-0" aria-hidden="true" />
             <div>
-              <p class="font-semibold">{{ listing.bedrooms || '' }} Bed Room{{ listing.bedrooms > 1 && 's' }}</p>
-              <p class="text-gray-700">Your own {{ listing.bedrooms || '' }} bedroom{{ listing.bedrooms > 1 && 's' }} in
+              <p class="font-medium text-ink">{{ listing.bedrooms || '' }} Bed Room{{ listing.bedrooms > 1 && 's' }}</p>
+              <p class="text-dim leading-relaxed">Your own {{ listing.bedrooms || '' }} bedroom{{ listing.bedrooms > 1 && 's' }} in
                 the {{ listing.property_type }}, plus access to shared spaces.</p>
             </div>
           </div>
 
           <div class="flex items-start space-x-2 text-[17px] mb-[32px]">
-            <Icon name="fa-solid:toilet" class="text-gray-700 mt-[12px] text-[28px] mr-[15px]" />
+            <Icon name="fa6-solid:bath" class="text-rose-600 mt-[3px] text-[22px] mr-[15px] shrink-0" aria-hidden="true" />
             <div>
-              <p class="font-semibold">{{ listing.bathrooms || '' }} Bath Room{{ listing.bathrooms > 1 && 's' }}</p>
-              <p class="text-gray-700">Your own {{ listing.bathrooms || '' }} bathroom{{ listing.bathrooms > 1 && 's' }}
+              <p class="font-medium text-ink">{{ listing.bathrooms || '' }} Bath Room{{ listing.bathrooms > 1 && 's' }}</p>
+              <p class="text-dim leading-relaxed">Your own {{ listing.bathrooms || '' }} bathroom{{ listing.bathrooms > 1 && 's' }}
                 in the {{ listing.property_type }} and access to shared spaces.</p>
             </div>
           </div>
 
           <div class="flex items-start space-x-2 text-[17px] mb-[32px]">
-            <Icon name="fa-solid:door-open" class="text-gray-700 mt-[12px] text-[28px] mr-[15px]" />
+            <Icon name="fa6-solid:list-check" class="text-rose-600 mt-[3px] text-[22px] mr-[15px] shrink-0" aria-hidden="true" />
             <div>
-              <p class="font-semibold">Amenities</p>
+              <p class="font-medium text-ink">Amenities</p>
               <div class="flex flex-wrap items-center">
                 <p v-for="(amenity, index) in listing.amenities" :key="index"
-                  class="text-gray-800 mt-[8px] break-words px-[7px] py-[1px] text-[13px] font-[500] border-[2px] border-gray-500 rounded-xl mr-[10px] flex items-center">
+                  class="mt-[8px] mr-[10px] inline-flex items-center gap-1.5 min-h-7 px-3 py-1 break-words rounded-full bg-slate-50 text-dim border border-line text-[length:var(--fs-xs)] font-medium">
                   {{ amenity }}</p>
               </div>
             </div>
@@ -156,83 +156,84 @@
         </div>
 
         <div>
-          <h3 class="font-semibold text-lg">About this place</h3>
-          <p class="text-sm break-words text-gray-600">{{ listing.summary }}</p>
+          <h3 class="flex items-center gap-2.5 text-ink text-[clamp(1.2rem,1rem+.6vw,1.6rem)] font-medium tracking-[-0.02em] leading-tight mb-4"><Icon name="fa6-solid:align-left" class="text-rose-600 text-[1.05em] shrink-0" aria-hidden="true" />About this place</h3>
+          <p class="text-[length:var(--fs-sm)] leading-relaxed break-words text-dim">{{ listing.summary }}</p>
         </div>
 
         <AddRating v-if="userLoginStatus" :listingId="listingId" />
       </div>
 
-      <div className="space-y-4">
-        <div className="border bg-white shadow-lg rounded-lg py-[30px] px-4 border-[#e7e7e7] space-y-[18px]">
-          <div className="flex justify-between items-center">
-            <p className="text-2xl font-semibold">{{ listing.price }}</p>
-            <p className="text-sm text-gray-600 font-[600]">/ night</p>
+      <div class="space-y-4">
+        <div class="bg-card rounded-[var(--r-md)] border border-line shadow-[var(--shadow)] p-[clamp(20px,2vw,32px)] space-y-[18px]">
+          <div class="flex justify-between items-center">
+            <p class="text-[1.75rem] font-medium tracking-[-0.03em] tabular-nums text-ink">{{ listing.price }}</p>
+            <p class="text-dim text-[length:var(--fs-sm)] font-medium">/ night</p>
           </div>
 
-          <div className="border border-[#818181] rounded-lg py-4 w-full">
-            <div className="grid grid-cols-2 px-[15px] border-b border-[#818181] pb-4 gap-4">
-              <div className="space-y-1">
-                <p className="text-xs font-semibold text-gray-600">CHECK-IN</p>
-                <p className="text-sm font-medium text-gray-800">6/25/2025</p>
+          <div class="rounded-[14px] border border-line py-4 w-full">
+            <div class="grid grid-cols-2 px-[15px] border-b border-line pb-4 gap-4">
+              <div class="space-y-1">
+                <p class="inline-flex items-center gap-1.5 text-dim text-[length:var(--fs-xs)] font-medium"><Icon name="fa6-solid:calendar-days" class="text-[14px]" aria-hidden="true" />CHECK-IN</p>
+                <p class="text-ink text-[length:var(--fs-sm)] font-medium">6/25/2025</p>
               </div>
-              <div className="space-y-1">
-                <p className="text-xs font-semibold text-gray-600">CHECKOUT</p>
-                <p className="text-sm font-medium text-gray-800">7/4/2025</p>
+              <div class="space-y-1">
+                <p class="inline-flex items-center gap-1.5 text-dim text-[length:var(--fs-xs)] font-medium"><Icon name="fa6-solid:calendar-days" class="text-[14px]" aria-hidden="true" />CHECKOUT</p>
+                <p class="text-ink text-[length:var(--fs-sm)] font-medium">7/4/2025</p>
               </div>
             </div>
-            <div className="px-4 pt-4">
-              <div className="space-y-1">
-                <p className="text-xs font-semibold text-gray-600">Max Accomodation</p>
-                <p className="text-sm font-medium text-gray-800">{{ listing.maxGuests }} {{ listing.maxGuests > 1 ?
+            <div class="px-4 pt-4">
+              <div class="space-y-1">
+                <p class="inline-flex items-center gap-1.5 text-dim text-[length:var(--fs-xs)] font-medium"><Icon name="fa6-solid:users" class="text-[14px]" aria-hidden="true" />Max Accomodation</p>
+                <p class="text-ink text-[length:var(--fs-sm)] font-medium">{{ listing.maxGuests }} {{ listing.maxGuests > 1 ?
                   'Guests' : 'Guest' }}</p>
               </div>
             </div>
           </div>
           <div>
             <button v-if="userRole === 'Guest'" @click="handleBooking(listingId)"
-              class="w-full py-2 bg-linear-to-r from-pink-600 to-pink-800 text-white font-semibold rounded-lg">
+              class="btn bg-rose-600 text-white hover:bg-rose-700 w-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600 disabled:opacity-50 disabled:cursor-not-allowed">
               Reserve
+              <Icon name="fa6-solid:calendar-check" class="text-[14px]" aria-hidden="true" />
             </button>
             <div v-else class="w-full flex flex-col">
-              <div class="w-full py-2 bg-rose-300 text-center text-rose-100 cursor-pointer font-semibold rounded-lg">
+              <div class="w-full h-12 grid place-items-center bg-rose-100 text-rose-700 border border-rose-200 font-medium rounded-[14px]">
                 Reserve
               </div>
               <NuxtLink to="/authentication/signIn"
-                class="text-rose-700 underline font-[500] w-full text-[14px] text-center mt-[8px]">
+                class="text-rose-700 underline underline-offset-4 font-medium w-full text-[length:var(--fs-sm)] text-center mt-2 rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600">
                 Login as a Guest To Reserve a booking
               </NuxtLink>
             </div>
           </div>
 
-          <p className="text-center text-gray-600 font-[500] text-[15px]">You won't be charged yet</p>
+          <p class="text-center text-dim font-medium text-[length:var(--fs-sm)]">You won't be charged yet</p>
 
-          <div className="space-y-1 text-gray-600 font-[500] underline text-[15px]">
-            <div className="flex justify-between">
+          <div class="space-y-1 text-dim font-medium text-[length:var(--fs-sm)]">
+            <div class="flex justify-between">
               <p>${{ listing.price }} x 7 nights</p>
               <p>${{ listing.price * 7 }}</p>
             </div>
-            <div className="flex justify-between">
+            <div class="flex justify-between">
               <p>Cleaning fee</p>
               <p>$29</p>
             </div>
-            <div className="flex justify-between">
+            <div class="flex justify-between">
               <p>Airbnb service fee</p>
               <p>$89</p>
             </div>
           </div>
-          <div className='mx-auto h-[2px] bg-gray-300'></div>
-          <div className="flex justify-between font-semibold">
+          <div class="mx-auto h-px bg-line"></div>
+          <div class="flex justify-between font-medium text-ink">
             <p>Total before taxes</p>
             <p>${{ (listing.price * 7) + 29 + 89 }}</p>
           </div>
         </div>
 
-        <div className="border border-gray-200 rounded-lg p-4 shadow-xs">
-          <p className="text-pink-800 font-semibold">
+        <div class="bg-card border border-line rounded-[var(--r-md)] p-4 shadow-[var(--shadow)]">
+          <p class="text-rose-700 font-medium">
             {{ listing.bookingsMade > 20 ? 'This is a rare find' : 'Seize this exclusive opportunity now.' }}
           </p>
-          <p className="text-sm text-gray-600">{{ listing.bookingsMade || "" }} booking made {{ listing.bookingsMade > 1
+          <p class="text-dim text-[length:var(--fs-sm)]">{{ listing.bookingsMade || "" }} booking made {{ listing.bookingsMade > 1
             && 's' }} till now</p>
         </div>
 

@@ -45,17 +45,17 @@ onBeforeUnmount(() => ctx?.revert())
   display: flex;
 }
 .auth-grid {
-  width: 100%;
-  max-width: 1200px;
-  margin: auto;
+  width: min(100% - 2 * var(--gutter), var(--max));
+  margin-inline: auto;
   display: grid;
-  gap: 16px;
+  gap: clamp(12px, 1.2vw, 20px);
 }
 .auth-card {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--r-md);
   padding: 32px 24px;
+  box-shadow: var(--shadow);
 }
 .auth-logo {
   display: flex;
@@ -75,7 +75,7 @@ onBeforeUnmount(() => ctx?.revert())
 @media (min-width: 768px) {
   .auth-page { padding-top: 104px; }
   .auth-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: 620px; }
-  .auth-card { padding: 40px; }
+  .auth-card { padding: clamp(28px, 3vw, 48px); }
 }
 .auth-page {
   --brand: #be123c;

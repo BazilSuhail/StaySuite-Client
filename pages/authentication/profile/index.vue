@@ -2,50 +2,50 @@
     <main v-if="loading" class="text-center min-h-screen pt-[250px]">
         <Loader />
     </main>
-    <main v-else-if="error" class="text-center text-red-600">
-        <span>{{ error }}</span>
+    <main v-else-if="error" class="text-center text-red-700">
+        <span class="inline-flex items-center gap-2"><Icon name="fa6-solid:triangle-exclamation" class="text-[1em]" aria-hidden="true" />{{ error }}</span>
     </main>
-    <main v-else className='px-6 sm:pb-0 pb-[70px] min-h-screen bg-gray-100 pt-[110px] lg:pt-[150px]'>
-        <div v-if="isEditing" class="lg:flex lg:space-x-8 lg:items-start max-w-5xl mx-auto">
+    <main v-else class="min-h-screen bg-slate-100 text-ink pt-[clamp(112px,9vw,150px)] pb-[calc(var(--sec)*.6)]">
+        <div v-if="isEditing" class="wrap lg:w-[90vw] lg:flex lg:space-x-[clamp(32px,4vw,64px)] lg:items-start">
             <!-- Left Section -->
             <div class="lg:w-1/3 mb-6 lg:mb-0">
-                <div class="flex justify-between py-6 p-[35px] bg-white rounded-[28px] shadow-xs">
+                <div class="flex justify-between bg-card rounded-[var(--r-md)] border border-line shadow-[var(--shadow)] p-[clamp(20px,2vw,32px)]">
                     <div class="flex flex-col justify-center items-center mb-4">
                         <img :src="`/Avatars/${selectedAvatar || userInfo.profilePicture}.jpg`" alt="Profile Avatar"
-                            class="w-24 h-24 rounded-full border border-gray-300 shadow-md" />
+                            class="w-24 h-24 rounded-full border border-line shadow-md" />
                         <button type="button" @click="openAvatarModal"
-                            class="bg-rose-800 ml-[10px] text-white px-4 py-[2px] text-[12px] mt-[5px] rounded-md hover:bg-gray-600">
-                            Change Avatar
+                            class="btn bg-card text-ink border border-line hover:border-ink hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600 ml-[10px] mt-[5px]">
+                            <Icon name="fa6-solid:camera" class="text-[1em]" aria-hidden="true" />Change Avatar
                         </button>
-                        <h2 class="text-[25px] font-semibold">{{ userInfo.username }}</h2>
+                        <h2 class="text-[25px] font-medium text-ink">{{ userInfo.username }}</h2>
                         <p
-                            class="bg-gray-500 text-gray-100 text-center py-[1px] mt-[8px] text-[13px] rounded-[35px] w-[70px]">
+                            class="bg-rose-50 text-rose-700 border border-rose-100 text-center py-[1px] mt-[8px] text-[13px] rounded-[35px] w-[70px]">
                             {{ userInfo.role }}
                         </p>
                     </div>
-                    <div class="flex flex-col mr-[25px] items-center justify-center text-gray-500">
+                    <div class="flex flex-col mr-[25px] items-center justify-center text-dim">
                         <p class="text-[18px]">
                             {{ formatDate(userInfo.createdAt) }}
                         </p>
-                        <p class="text-rose-700 font-[700]">On AirBnb</p>
+                        <p class="text-rose-700 font-medium">On AirBnb</p>
                     </div>
                 </div>
 
-                <div class="mt-8 p-6 border border-gray-200 bg-white rounded-[24px]">
-                    <h3 class="text-[17px] font-semibold mb-4">Bazil's confirmed information status</h3>
+                <div class="mt-8 bg-card rounded-[var(--r-md)] border border-line shadow-[var(--shadow)] p-[clamp(20px,2vw,32px)]">
+                    <h3 class="flex items-center gap-2.5 text-ink text-[clamp(1.2rem,1rem+.6vw,1.6rem)] font-medium tracking-[-0.02em] leading-tight mb-4"><Icon name="fa6-solid:circle-check" class="text-rose-600 text-[1.05em] shrink-0" aria-hidden="true" />{{ userInfo.fullName?.split(" ")[0] ? userInfo.fullName.split(" ")[0] + "'s" : "Your" }} confirmed information status</h3>
                     <div class="flex items-center space-x-2 mb-2">
-                        <Icon name="fa:check-circle" class="text-green-500" />
-                        <p class="text-sm text-gray-600">Phone number: <span class="font-[500]">{{ userInfo.phoneNumber
+                        <Icon name="fa6-solid:circle-check" class="text-green-700 text-[1.05em] shrink-0" aria-hidden="true" />
+                        <p class="text-[length:var(--fs-sm)] text-dim leading-relaxed">Phone number: <span class="font-[500]">{{ userInfo.phoneNumber
                             || 'Not Available' }}</span></p>
                     </div>
 
                     <hr class="my-4" />
                     <div>
-                        <h3 class="text-lg font-semibold mb-2">Verify your identity</h3>
-                        <p class="text-sm text-gray-500 mb-4">
+                        <h3 class="flex items-center gap-2.5 text-ink text-[clamp(1.2rem,1rem+.6vw,1.6rem)] font-medium tracking-[-0.02em] leading-tight mb-4"><Icon name="fa6-solid:user-shield" class="text-rose-600 text-[1.05em] shrink-0" aria-hidden="true" />Verify your identity</h3>
+                        <p class="text-[length:var(--fs-sm)] text-dim leading-relaxed mb-4">
                             Before you book or host on Airbnb, you must complete this step.
                         </p>
-                        <button class="px-4 py-2 lg:pb-[24px] text-white text-sm rounded-md">
+                        <button class="btn btn-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600 disabled:opacity-50 disabled:cursor-not-allowed">
                             Verify Now
                         </button>
                     </div>
@@ -54,11 +54,11 @@
 
             <!-- Right Section -->
             <div class="lg:flex-1">
-                <div class="bg-white p-6 rounded-[22px] border border-gray-200">
+                <div class="bg-card rounded-[var(--r-md)] border border-line shadow-[var(--shadow)] p-[clamp(20px,2vw,32px)]">
                     <div class="flex items-center justify-between mb-8">
-                        <h3 class="text-[20px] font-semibold">About {{ userInfo.fullName.split(" ")[0] }}</h3>
+                        <h3 class="flex items-center gap-2.5 text-ink text-[clamp(1.2rem,1rem+.6vw,1.6rem)] font-medium tracking-[-0.02em] leading-tight"><Icon name="fa6-solid:circle-user" class="text-rose-600 text-[1.05em] shrink-0" aria-hidden="true" />About {{ userInfo.fullName.split(" ")[0] }}</h3>
                         <button @click="handleSubmit"
-                            class="text-sm font-medium border-[2px] text-gray-50 bg-gray-800 px-2 py-[4px] rounded-lg">
+                            class="btn btn-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600 disabled:opacity-50 disabled:cursor-not-allowed"><Icon name="fa6-solid:check" class="text-[1em]" aria-hidden="true" />
                             Done
                         </button>
                     </div>
@@ -66,141 +66,141 @@
                 </div>
 
                 <div v-if="isAvatarModalOpen"
-                    class="fixed inset-0 flex items-center justify-center bg-black/50">
-                    <div class="bg-white p-6 rounded-lg shadow-lg">
-                        <h2 class="text-xl font-bold mb-4">Select an Avatar</h2>
+                    class="fixed inset-0 flex items-center justify-center bg-ink/50 backdrop-blur-xs">
+                    <div class="bg-card rounded-[var(--r-lg)] border border-line shadow-[0_24px_64px_-24px_#00000040] p-[clamp(20px,2.4vw,36px)]">
+                        <h2 class="text-xl font-medium text-ink mb-4">Select an Avatar</h2>
                         <div class="grid grid-cols-3 lg:grid-cols-4 gap-4">
                             <img v-for="index in 12" :key="index" :src="`/Avatars/${index}.jpg`"
                                 :alt="'Avatar ' + index"
-                                class="w-24 h-24 rounded-full border border-gray-300 shadow-md cursor-pointer hover:opacity-75"
+                                class="w-24 h-24 rounded-[var(--r-md)] border border-line shadow-md cursor-pointer hover:border-rose-300"
                                 @click="selectAvatar(index)" />
                         </div>
                         <button @click="closeAvatarModal"
-                            class="mt-4 bg-red-500 text-white px-4 py-2 rounded-md hover:bg-red-600">
+                            class="btn bg-card text-ink border border-line hover:border-ink hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600 mt-4">
                             Close
                         </button>
                     </div>
                 </div>
             </div>
         </div>
-        <div v-else class="lg:flex lg:space-x-8 lg:items-start max-w-5xl mx-auto">
+        <div v-else class="wrap lg:w-[90vw] lg:flex lg:space-x-[clamp(32px,4vw,64px)] lg:items-start">
             <!-- Left Section -->
             <div class="lg:w-1/3 mb-6 lg:mb-0">
-                <div class="flex justify-between py-6 p-[35px] bg-white rounded-[28px] shadow-xs">
+                <div class="flex justify-between bg-card rounded-[var(--r-md)] border border-line shadow-[var(--shadow)] p-[clamp(20px,2vw,32px)]">
                     <div class="flex flex-col items-center justify-center">
                         <img :src="`/avatars/${selectedAvatar || userInfo.profilePicture}.jpg`" alt="Profile Avatar"
-                            class="w-24 h-24 rounded-full border border-gray-300 shadow-md" />
+                            class="w-24 h-24 rounded-full border border-line shadow-md" />
                         <div class="sm:block hidden">
-                            <h2 class="text-[25px] font-semibold">{{ userInfo.username.split(" ")[0] }}</h2>
+                            <h2 class="text-[25px] font-medium text-ink">{{ userInfo.username.split(" ")[0] }}</h2>
                             <p
-                                class="bg-gray-500 text-gray-100 text-center py-[1px] mt-[8px] text-[13px] rounded-[35px] w-[70px]">
+                                class="bg-rose-50 text-rose-700 border border-rose-100 text-center py-[1px] mt-[8px] text-[13px] rounded-[35px] w-[70px]">
                                 {{ userInfo.role }}
                             </p>
                         </div>
                     </div>
-                    <div class="flex flex-col mr-[25px] items-center justify-center text-gray-500">
+                    <div class="flex flex-col mr-[25px] items-center justify-center text-dim">
                         <div class="sm:hidden flex items-center">
-                            <h2 class="text-[25px] font-semibold">{{ userInfo.username.split(" ")[0] }}</h2>
+                            <h2 class="text-[25px] font-medium text-ink">{{ userInfo.username.split(" ")[0] }}</h2>
                             <p
-                                class="bg-gray-500 ml-[15px] text-gray-100 text-center pb-[1px] text-[12px] rounded-[35px] w-[65px]">
+                                class="bg-rose-50 text-rose-700 border border-rose-100 ml-[15px] text-center pb-[1px] text-[length:var(--fs-xs)] rounded-[35px] w-[65px]">
                                 {{ userInfo.role }}
                             </p>
                         </div>
                         <p class="text-[15px] sm:text-[18px]">{{ formattedReviewDate }}</p>
-                        <p class="text-rose-700 sm:text-[15px] text-[13px] font-[700]">On Airbnb</p>
+                        <p class="text-rose-700 sm:text-[15px] text-[13px] font-medium">On Airbnb</p>
                     </div>
                 </div>
 
-                <div class="mt-8 p-6 border border-gray-200 bg-white rounded-[24px]">
-                    <h3 class="text-[17px] font-semibold mb-4">
+                <div class="mt-8 bg-card rounded-[var(--r-md)] border border-line shadow-[var(--shadow)] p-[clamp(20px,2vw,32px)]">
+                    <h3 class="flex items-center gap-2.5 text-ink text-[clamp(1.2rem,1rem+.6vw,1.6rem)] font-medium tracking-[-0.02em] leading-tight mb-4"><Icon name="fa6-solid:circle-check" class="text-rose-600 text-[1.05em] shrink-0" aria-hidden="true" />
                         {{ userInfo.username }}'s confirmed information status
                     </h3>
                     <div v-if="userInfo.phoneNumber" class="flex items-center space-x-2 mb-2">
-                        <Icon name="fa:check-circle" class="text-green-500" />
-                        <p class="text-sm text-gray-600">
+                        <Icon name="fa6-solid:circle-check" class="text-green-700 text-[1.05em] shrink-0" aria-hidden="true" />
+                        <p class="text-[length:var(--fs-sm)] text-dim leading-relaxed">
                             Phone number:
                             <span class="font-[500]">{{ userInfo.phoneNumber }}</span>
                         </p>
                     </div>
                     <div v-else class="flex items-center space-x-2 mb-2">
-                        <Icon name="fa:check-circle" class="text-green-500" />
-                        <p class="text-sm text-gray-600">Phone number</p>
+                        <Icon name="fa6-solid:circle-check" class="text-green-700 text-[1.05em] shrink-0" aria-hidden="true" />
+                        <p class="text-[length:var(--fs-sm)] text-dim leading-relaxed">Phone number</p>
                     </div>
 
                     <hr class="my-4" />
                     <div>
-                        <h3 class="text-lg font-semibold mb-2">Verify your identity</h3>
-                        <p class="text-sm text-gray-500 mb-4">
+                        <h3 class="flex items-center gap-2.5 text-ink text-[clamp(1.2rem,1rem+.6vw,1.6rem)] font-medium tracking-[-0.02em] leading-tight mb-4"><Icon name="fa6-solid:user-shield" class="text-rose-600 text-[1.05em] shrink-0" aria-hidden="true" />Verify your identity</h3>
+                        <p class="text-[length:var(--fs-sm)] text-dim leading-relaxed mb-4">
                             Before you book or host on Airbnb, you must complete this step.
                         </p>
-                        <button class="px-4 py-2 lg:pb-[24px] text-white text-sm rounded-md">Verify</button>
+                        <button class="btn btn-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600 disabled:opacity-50 disabled:cursor-not-allowed">Verify</button>
                     </div>
                 </div>
             </div>
 
             <!-- Right Section -->
             <div class="lg:flex-1">
-                <div class="bg-white p-6 rounded-[22px] border border-gray-200">
+                <div class="bg-card rounded-[var(--r-md)] border border-line shadow-[var(--shadow)] p-[clamp(20px,2vw,32px)]">
                     <div class="flex items-center justify-between mb-2">
-                        <h3 class="text-[22px] sm:text-[24px] font-[600]"><span
-                                class="text-gray-500 text-[16px] sm:text-[18px]">About</span> {{
+                        <h3 class="flex items-center gap-2.5 text-ink text-[clamp(1.2rem,1rem+.6vw,1.6rem)] font-medium tracking-[-0.02em] leading-tight"><Icon name="fa6-solid:circle-user" class="text-rose-600 text-[1.05em] shrink-0" aria-hidden="true" /><span
+                                class="text-dim text-[16px] sm:text-[18px]">About</span> {{
                                     userInfo.fullName.split(" ")[0] }}</h3>
                         <button @click="toggleEditing"
-                            class="text-[13px] font-medium border-[2px] border-gray-700 text-gray-800 px-2 pb-[2px] rounded-lg">Edit
+                            class="btn bg-card text-ink border border-line hover:border-ink hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600"><Icon name="fa6-solid:user-pen" class="text-[1em]" aria-hidden="true" />Edit
                             profile</button>
                     </div>
 
-                    <div class="h-[3px] bg-gray-200 w-full mb-[15px]"></div>
+                    <div class="h-px bg-line w-full mb-5"></div>
 
-                    <p><span class="font-[700] mr-[4px]">Fullname:</span> {{ userInfo.fullName }}</p>
-                    <p><span class="font-[700] mr-[4px]">Email:</span> {{ userInfo.email }}</p>
-                    <p><span class="font-[700] mr-[4px]">About:</span> {{ userInfo.about }}</p>
-                    <p><span class="font-[700] mr-[4px]">Occupation:</span> {{ userInfo.occupation }}</p>
+                    <p><span class="font-medium text-dim mr-[4px]">Fullname:</span> {{ userInfo.fullName }}</p>
+                    <p><span class="font-medium text-dim mr-[4px]">Email:</span> {{ userInfo.email }}</p>
+                    <p><span class="font-medium text-dim mr-[4px]">About:</span> {{ userInfo.about }}</p>
+                    <p><span class="font-medium text-dim mr-[4px]">Occupation:</span> {{ userInfo.occupation }}</p>
                     <p>
-                        <span class="font-[700] mr-[4px]">Location:</span>
+                        <span class="font-medium text-dim mr-[4px]">Location:</span>
                         {{ userInfo.location.city }}, {{ userInfo.location.country }}
                     </p>
                 </div>
 
-                <div class="mt-8 bg-white p-6 rounded-[22px] border border-gray-200">
-                    <h3 class="text-[17px] font-semibold underline underline-offset-2 mb-[4px]">Ask Me In:</h3>
+                <div class="mt-8 bg-card rounded-[var(--r-md)] border border-line shadow-[var(--shadow)] p-[clamp(20px,2vw,32px)]">
+                    <h3 class="flex items-center gap-2.5 text-ink text-[clamp(1.2rem,1rem+.6vw,1.6rem)] font-medium tracking-[-0.02em] leading-tight mb-4"><Icon name="fa6-solid:comment" class="text-rose-600 text-[1.05em] shrink-0" aria-hidden="true" />Ask Me In:</h3>
                     <div class="list-disc list-inside space-y-2">
                         <p v-for="(language, index) in userInfo.languages" :key="index"
-                            class="inline-block px-[15px] text-[12px] pb-[1px] mr-[4px] bg-gray-600 text-white rounded-[25px]">
+                            class="inline-flex items-center gap-1.5 h-7 px-3 rounded-full border text-[length:var(--fs-xs)] font-medium whitespace-nowrap bg-slate-50 text-dim border-line mr-[4px]">
                             {{ language }}
                         </p>
-                        <p v-if="!userInfo.languages || userInfo.languages.length === 0" class="text-gray-500">No
+                        <p v-if="!userInfo.languages || userInfo.languages.length === 0" class="text-dim">No
                             languages available.</p>
                     </div>
 
-                    <h3 class="text-[17px] mt-[25px] mb-[8px] underline underline-offset-2 font-semibold">Interests</h3>
+                    <h3 class="flex items-center gap-2.5 text-ink text-[clamp(1.2rem,1rem+.6vw,1.6rem)] font-medium tracking-[-0.02em] leading-tight mt-8 mb-3"><Icon name="fa6-solid:heart" class="text-rose-600 text-[1.05em] shrink-0" aria-hidden="true" />Interests</h3>
                     <div class="list-disc list-inside space-y-2">
                         <p v-for="(interest, index) in userInfo.interests" :key="index"
-                            class="inline-block px-[15px] font-[600] text-[13px] pb-[1px] mr-[4px] bg-gray-200 text-gray-600 rounded-[25px]">
+                            class="inline-flex items-center gap-1.5 h-7 px-3 rounded-full border text-[length:var(--fs-xs)] font-medium whitespace-nowrap bg-slate-50 text-dim border-line mr-[4px]">
                             {{ interest }}
                         </p>
-                        <p v-if="!userInfo.interests || userInfo.interests.length === 0" class="text-gray-500">No
+                        <p v-if="!userInfo.interests || userInfo.interests.length === 0" class="text-dim">No
                             interests added.</p>
                     </div>
                     <div class="flex mt-[18px] items-center">
-                        <p class="text-rose-900 font-[500]">Found Me at:</p>
+                        <p class="text-ink font-medium">Found Me at:</p>
                         <ul v-if="userInfo.socialLinks" class="list-none mt-[4px] ml-[35px] flex gap-[8px]">
                             <li v-if="userInfo.socialLinks.facebook"
-                                class="w-[28px] h-[28px] rounded-full text-white flex items-center justify-center overflow-hidden pt-[1px]  bg-rose-600">
-                                <NuxtLink :to="userInfo.socialLinks.facebook" target="_blank" rel="noopener noreferrer">
+                                class="size-11 rounded-full text-white flex items-center justify-center overflow-hidden bg-rose-600">
+                                <NuxtLink :to="userInfo.socialLinks.facebook" target="_blank" rel="noopener noreferrer" class="grid place-items-center size-full rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600">
                                     <Icon name="fa:facebook" class="text-[14px]" />
                                 </NuxtLink>
                             </li>
                             <li v-if="userInfo.socialLinks.instagram"
-                                class="w-[28px] h-[28px] rounded-full text-white flex items-center justify-center overflow-hidden pt-[1px]  bg-pink-700">
-                                <a :href="userInfo.socialLinks.instagram" target="_blank" rel="noopener noreferrer">
+                                class="size-11 rounded-full text-white flex items-center justify-center overflow-hidden bg-rose-700">
+                                <a :href="userInfo.socialLinks.instagram" target="_blank" rel="noopener noreferrer" class="grid place-items-center size-full rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600">
                                     <Icon name="fa:instagram" class="text-[14px]" />
                                 </a>
                             </li>
                             <li v-if="userInfo.socialLinks.linkedin"
-                                class="w-[28px] h-[28px] rounded-full text-white flex items-center justify-center overflow-hidden pt-[1px] pl-[1px]  bg-rose-600">
-                                <a :href="userInfo.socialLinks.linkedin" target="_blank" rel="noopener noreferrer">
-                                    <Icon name="fa6-brands:linkedin-in" class="text-[14px]" />
+                                class="size-11 rounded-full text-white flex items-center justify-center overflow-hidden bg-rose-600">
+                                <a :href="userInfo.socialLinks.linkedin" target="_blank" rel="noopener noreferrer" class="grid place-items-center size-full rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600">
+                                    <Icon name="fa:linkedin" class="text-[14px]" aria-hidden="true" />
                                 </a>
                             </li>
                         </ul>

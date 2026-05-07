@@ -1,8 +1,11 @@
 <template>
-  <div class="bg-gray-100 pt-[90px] md:pt-[115px] p-6 min-h-screen justify-center items-center">
-    <div class="max-w-[1150px] mx-auto">
-      <h3 class="text-[20px] md:text-[24px] mb-[15px] text-rose-600 font-[650]">Visited Places</h3>
-      <div class="h-[2px] md:h-[2.5px] bg-rose-600 mb-[25px] lg:mb-[55px]"></div>
+  <div class="min-h-screen bg-slate-100 text-ink pt-[clamp(112px,9vw,150px)] pb-[calc(var(--sec)*.6)] justify-center items-center">
+    <div class="wrap lg:w-[90vw]">
+      <h3 class="flex items-center gap-3 mb-5 text-ink text-[clamp(1.75rem,1.1rem+1.9vw,2.75rem)] font-medium tracking-[-0.03em] leading-[1.1]">
+        <Icon name="fa6-solid:clock-rotate-left" class="text-rose-600 text-[0.8em] shrink-0" aria-hidden="true" />
+        Visited Places
+      </h3>
+      <div class="h-px bg-line mb-[clamp(28px,3.5vw,48px)]"></div>
 
       <!-- Display loading or error states -->
       <div v-if="loading" class="flex justify-center items-center">
@@ -10,46 +13,47 @@
       </div>
 
       <div v-else-if="error || bookings.length === 0"
-        class="min-h-screen w-full flex flex-col justify-center items-center mix-blend-multiply mt-[-150px]">
+        class="min-h-screen w-full flex flex-col justify-center items-center mt-[-150px]">
         <img src="/assets/noReservations.webp" alt="No Reservations" class="scale-[0.4]" />
-        <p class="text-rose-800 font-[400] text-[15px] text-center mt-[-45px] md:mt-[-100px]">
+        <p class="text-dim leading-relaxed text-[length:var(--fs-sm)] text-center mt-[-45px] md:mt-[-100px]">
+          <Icon name="fa6-solid:suitcase-rolling" class="text-rose-600 text-[1.1em] align-[-0.15em] mr-1" aria-hidden="true" />
           You haven't visited any place, make a Booking <br />
-          <NuxtLink to="/" class="text-rose-600 underline font-[600]">Start Exploring</NuxtLink>
+          <NuxtLink to="/" class="text-rose-700 underline underline-offset-4 font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600">Start Exploring</NuxtLink>
         </p>
       </div>
 
       <!-- Show bookings -->
-      <div v-else class="grid gap-6 mx-auto sm:grid-cols-2 lg:grid-cols-3">
+      <div v-else class="grid gap-[clamp(16px,1.6vw,28px)] mx-auto sm:grid-cols-2 lg:grid-cols-3">
         <div v-for="booking in bookings" :key="booking._id" @click="goToListing(booking.listingId)"
-          class="overflow-hidden mx-auto w-full cursor-pointer bg-white border border-gray-200 rounded-xl hover:shadow-md transition duration-200">
+          class="group overflow-hidden mx-auto w-full cursor-pointer bg-card rounded-[var(--r-md)] border border-line shadow-[var(--shadow)] transition-[border-color,box-shadow] duration-300 hover:border-rose-200 hover:shadow-[0_2px_4px_#0000000a,0_14px_32px_-12px_#00000024]">
           <img :src="booking.listingImage || 'https://via.placeholder.com/300'" alt="Booking" loading="lazy"
-            class="h-[220px] w-full" />
-          <h2 class="font-semibold ml-[18px] mt-[4px] text-[15px] md:text-[18px]">
+            class="h-[220px] w-full object-cover bg-ph transition-[scale] duration-700 ease-[cubic-bezier(.2,.7,.2,1)] group-hover:scale-[1.04]" />
+          <h2 class="font-medium text-ink px-5 pt-4 text-[1.0625rem]">
             {{ booking.listingSuburb.substring(0, 8) }}, {{ booking.listingCountry.substring(0, 8) }}
           </h2>
-          <div class="h-[2px] bg-gray-200 mx-auto w-[90%] mt-[5px]"></div>
-          <div class="ml-[53px] mx-[8px] pb-[15px] flex flex-col space-y-[4px] md:mt-[10px]">
-            <div class="flex items-center space-x-2">
+          <div class="h-px bg-line mx-5 mt-3"></div>
+          <div class="px-5 pt-3 pb-5 flex flex-col">
+            <div class="flex items-center gap-3 py-2 border-b border-line last:border-b-0 text-[length:var(--fs-sm)]">
               <!-- Using Font Awesome Icon with Nuxt Icon -->
-              <Icon name="fa:calendar" class="text-rose-800 text-[14px]" />
-              <p class="text-[12px] font-[600] text-gray-500">Check-In</p>
-              <p class="font-[600] text-[13px] text-green-700">{{ new Date(booking.checkIn).toDateString() }}</p>
+              <Icon name="fa6-solid:arrow-right-to-bracket" class="text-dim text-[15px] w-5 shrink-0" aria-hidden="true" />
+              <p class="text-dim">Check-In</p>
+              <p class="ml-auto text-ink font-medium tabular-nums">{{ new Date(booking.checkIn).toDateString() }}</p>
             </div>
-            <div class="flex items-center space-x-2">
-              <Icon name="fa:calendar" class="text-rose-800 text-[14px]" />
-              <p class="text-[12px] font-[600] text-gray-500">Check-Out</p>
-              <p class="font-[600] text-[13px] text-rose-800">{{ new Date(booking.checkOut).toDateString() }}</p>
+            <div class="flex items-center gap-3 py-2 border-b border-line last:border-b-0 text-[length:var(--fs-sm)]">
+              <Icon name="fa6-solid:arrow-right-from-bracket" class="text-dim text-[15px] w-5 shrink-0" aria-hidden="true" />
+              <p class="text-dim">Check-Out</p>
+              <p class="ml-auto text-ink font-medium tabular-nums">{{ new Date(booking.checkOut).toDateString() }}</p>
             </div>
-            <div class="flex items-center space-x-2">
-              <Icon name="fa:user" class="text-rose-800 text-[14px]" />
-              <p class="text-[12px] font-[600] text-gray-500">Guests:</p>
-              <p class="font-[600] text-[13px] text-rose-800">{{ booking.guests.adults + booking.guests.children +
+            <div class="flex items-center gap-3 py-2 border-b border-line last:border-b-0 text-[length:var(--fs-sm)]">
+              <Icon name="fa6-solid:users" class="text-dim text-[15px] w-5 shrink-0" aria-hidden="true" />
+              <p class="text-dim">Guests:</p>
+              <p class="ml-auto text-ink font-medium tabular-nums">{{ booking.guests.adults + booking.guests.children +
                 booking.guests.infants }}</p>
             </div>
-            <div class="flex mb-[8px] items-center space-x-2">
-              <Icon name="fa:user" class="text-rose-800 text-[14px]" />
-              <p class="text-[12px] font-[600] text-gray-500">Total Bill:</p>
-              <p class="font-[600] text-[13px] text-rose-800">{{ booking.totalAmount || '100' }}</p>
+            <div class="flex items-center gap-3 py-2 border-b border-line last:border-b-0 text-[length:var(--fs-sm)]">
+              <Icon name="fa6-solid:receipt" class="text-dim text-[15px] w-5 shrink-0" aria-hidden="true" />
+              <p class="text-dim">Total Bill:</p>
+              <p class="ml-auto text-ink font-medium tabular-nums">{{ booking.totalAmount || '100' }}</p>
             </div>
           </div>
         </div>

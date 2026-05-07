@@ -1,28 +1,28 @@
 <template>
   <PageShell eyebrow="Legal" title="Privacy" accent="Policy" :toc="toc"
     intro="At StaySuite, we value your trust and are committed to safeguarding your personal information. This page explains how we handle and protect your data.">
-    <section v-for="s in sections" :id="slug(s.title)" :key="s.title" class="bg-white rounded-3xl p-6 md:p-8 shadow-sm mb-6">
-      <h2 class="flex items-center gap-3 text-xl font-semibold text-gray-900 mb-3">
-        <span class="flex items-center justify-center w-9 h-9 rounded-full bg-rose-50 text-rose-600">
+    <section v-for="s in sections" :id="slug(s.title)" :key="s.title" class="bg-card rounded-[var(--r-md)] border border-line shadow-[var(--shadow)] p-[clamp(24px,2.6vw,40px)] mb-5">
+      <h2 class="flex items-center gap-3 text-[clamp(1.2rem,1rem+.6vw,1.5rem)] font-medium tracking-[-0.02em] text-ink mb-4">
+        <span class="flex items-center justify-center size-10 rounded-full bg-rose-50 text-rose-700 border border-rose-100">
           <Icon :name="s.icon" class="text-[18px]" />
         </span>
         {{ s.title }}
       </h2>
-      <p class="text-gray-600 leading-relaxed">
+      <p class="text-dim leading-relaxed">
         {{ s.body }}
       </p>
     </section>
 
-    <section id="contact" class="bg-white rounded-3xl p-6 md:p-8 shadow-sm">
-      <h2 class="flex items-center gap-3 text-xl font-semibold text-gray-900 mb-3">
-        <span class="flex items-center justify-center w-9 h-9 rounded-full bg-rose-50 text-rose-600">
+    <section id="contact" class="bg-card rounded-[var(--r-md)] border border-line shadow-[var(--shadow)] p-[clamp(24px,2.6vw,40px)]">
+      <h2 class="flex items-center gap-3 text-[clamp(1.2rem,1rem+.6vw,1.5rem)] font-medium tracking-[-0.02em] text-ink mb-4">
+        <span class="flex items-center justify-center size-10 rounded-full bg-rose-50 text-rose-700 border border-rose-100">
           <Icon name="fa6-solid:envelope" class="text-[16px]" />
         </span>
         Contact StaySuite
       </h2>
-      <p class="text-gray-600 leading-relaxed">
+      <p class="text-dim leading-relaxed">
         For any questions about our privacy practices, email
-        <a href="mailto:privacy@staysuite.com" class="text-rose-600 underline">privacy@staysuite.com</a>.
+        <a href="mailto:privacy@staysuite.com" class="text-rose-700 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600">privacy@staysuite.com</a>.
       </p>
     </section>
   </PageShell>
